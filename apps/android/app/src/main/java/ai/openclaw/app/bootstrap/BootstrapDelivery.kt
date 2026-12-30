@@ -8,6 +8,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -187,6 +188,8 @@ private const val HANDOFF_ENV_FILE_NAME = "bootstrap.env"
 private const val HANDOFF_EVENTS_FILE_NAME = "handoff.events"
 private const val SUPERVISOR_COMMAND_FILE_NAME = "supervisor.command"
 private const val SUPERVISOR_STATUS_FILE_NAME = "supervisor.status"
+private const val BOOTSTRAP_LOG_TAG = "ClawBootstrapDelivery"
+private const val BOOTSTRAP_MEDIA_STORE_MIME_TYPE = "application/octet-stream"
 private const val BOOTSTRAP_BUNDLE_ID_LENGTH = 32
 private const val BOOTSTRAP_ROOT_RELATIVE_PATH = "Download/ClawInOne"
 
@@ -206,8 +209,12 @@ internal fun bootstrapPublication(
   sourceContents: Map<String, ByteArray>,
   handoffId: String,
   release: OpenClawReleaseManifest = PINNED_OPENCLAW_RELEASE,
+  bundleIdOverride: String? = null,
 ): BootstrapPublication {
   require(handoffId.matches(Regex("[0-9a-f]{32}"))) { "Invalid Bootstrap handoff ID" }
+  require(bundleIdOverride == null || bundleIdOverride.matches(Regex("[0-9a-f]{32}"))) {
+    "Invalid Bootstrap bundle ID"
+  }
   val identity =
     buildString {
       append("protocol=").append(BOOTSTRAP_HANDOFF_PROTOCOL_VERSION).append('\n')
@@ -232,7 +239,8 @@ internal fun bootstrapPublication(
       }
     }
   val bundleId =
-    sha256(identity.toByteArray(StandardCharsets.UTF_8)).take(BOOTSTRAP_BUNDLE_ID_LENGTH)
+    bundleIdOverride
+      ?: sha256(identity.toByteArray(StandardCharsets.UTF_8)).take(BOOTSTRAP_BUNDLE_ID_LENGTH)
   val relativePath = "$BOOTSTRAP_ROOT_RELATIVE_PATH/bootstrap-$bundleId/"
   val handoffRelativePath = "$BOOTSTRAP_ROOT_RELATIVE_PATH/handoff-$handoffId/"
   val supervisorRelativePath = "$BOOTSTRAP_ROOT_RELATIVE_PATH/supervisor-$handoffId/"
@@ -288,6 +296,7 @@ internal sealed interface BootstrapPublishResult {
 
   data class Failed(
     val error: BootstrapDeliveryError,
+    val detail: String? = null,
   ) : BootstrapPublishResult
 }
 
@@ -303,6 +312,7 @@ internal sealed interface BootstrapDeliveryState {
 
   data class Failed(
     val error: BootstrapDeliveryError,
+    val detail: String? = null,
   ) : BootstrapDeliveryState
 }
 
@@ -323,8 +333,6 @@ internal class MediaStoreBootstrapPublisher(
       }
       repository.discardActive()
 
-      val resolver = appContext.contentResolver
-      val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
       val bundleSources = bootstrapSources()
       val supervisorBinarySha256 =
         sha256(bundleSources.single { it.fileName == SUPERVISOR_BINARY_FILE_NAME }.content)
@@ -334,92 +342,165 @@ internal class MediaStoreBootstrapPublisher(
       while (supervisorSecret == handoffSecret) {
         supervisorSecret = generateSupervisorSecret()
       }
-      val publication =
-        bootstrapPublication(
-          sourceContents = bundleSources.associate { (it.relativePath + it.fileName) to it.content },
-          handoffId = requestId,
-        )
-      val inserted = mutableListOf<Uri>()
 
-      try {
-        var bootstrapUri: Uri? = null
-        bundleSources.forEach { source ->
-          val uri = publishImmutableSource(source.copy(relativePath = publication.relativePath + source.relativePath))
-          if (source.fileName == BOOTSTRAP_FILE_NAME) bootstrapUri = uri
-        }
-
-        val environmentUri =
-          publishNewSource(
-            BootstrapSource(
-              relativePath = publication.handoffRelativePath,
-              fileName = HANDOFF_ENV_FILE_NAME,
-              mimeType = "application/octet-stream",
-              content =
-                supervisorEnvironment(
-                  requestId = requestId,
-                  handoffSecretHex = handoffSecret,
-                  supervisorSecretHex = supervisorSecret,
-                  linuxSharedDirectory = publication.linuxSharedDirectory,
-                  linuxEventsFile = publication.linuxEventsFile,
-                  linuxSupervisorCommandFile = publication.linuxSupervisorCommandFile,
-                  linuxSupervisorStatusFile = publication.linuxSupervisorStatusFile,
-                  supervisorBinarySha256 = supervisorBinarySha256,
-                ).toByteArray(StandardCharsets.UTF_8),
-            ),
-          ).also(inserted::add)
-        val eventsUri =
-          publishNewSource(
-            BootstrapSource(
-              relativePath = publication.handoffRelativePath,
-              fileName = HANDOFF_EVENTS_FILE_NAME,
-              mimeType = "application/x-ndjson",
-              content = ByteArray(0),
-            ),
-          ).also(inserted::add)
-        val supervisorCommandUri =
-          publishNewSource(
-            BootstrapSource(
-              relativePath = publication.supervisorRelativePath,
-              fileName = SUPERVISOR_COMMAND_FILE_NAME,
-              mimeType = "application/octet-stream",
-              content = ByteArray(0),
-            ),
-          ).also(inserted::add)
-        val supervisorStatusUri =
-          publishNewSource(
-            BootstrapSource(
-              relativePath = publication.supervisorRelativePath,
-              fileName = SUPERVISOR_STATUS_FILE_NAME,
-              mimeType = "application/octet-stream",
-              content = ByteArray(0),
-            ),
-          ).also(inserted::add)
-        val session =
-          BootstrapHandoffSession(
+      val attempt =
+        try {
+          publishAttempt(
+            bundleSources = bundleSources,
+            supervisorBinarySha256 = supervisorBinarySha256,
             requestId = requestId,
-            handoffSecretHex = handoffSecret,
-            supervisorSecretHex = supervisorSecret,
-            bootstrapUri = checkNotNull(bootstrapUri).toString(),
-            environmentUri = environmentUri.toString(),
-            eventsUri = eventsUri.toString(),
-            supervisorCommandUri = supervisorCommandUri.toString(),
-            supervisorStatusUri = supervisorStatusUri.toString(),
-            command = publication.command,
-            createdAtEpochSeconds = System.currentTimeMillis() / 1_000,
+            handoffSecret = handoffSecret,
+            supervisorSecret = supervisorSecret,
+            bundleIdOverride = null,
           )
-        check(repository.saveActive(session)) { "Could not persist Bootstrap handoff" }
-        BootstrapPublishResult.Published(session.bootstrapUri, session.command)
-      } catch (_: BootstrapStorageUnavailable) {
-        inserted.forEach { uri -> runCatching { resolver.delete(uri, null, null) } }
-        BootstrapPublishResult.Failed(BootstrapDeliveryError.StorageUnavailable)
-      } catch (_: Exception) {
-        inserted.forEach { uri -> runCatching { resolver.delete(uri, null, null) } }
-        repository.discardActive(requestId)
-        BootstrapPublishResult.Failed(BootstrapDeliveryError.WriteFailed)
-      }
+        } catch (collision: BootstrapDirectoryCollision) {
+          Log.w(
+            BOOTSTRAP_LOG_TAG,
+            "Immutable Bootstrap directory collided; retrying with a fresh directory: ${collision.message}",
+          )
+          val fallbackBundleId = generateBootstrapHandoffId()
+          try {
+            publishAttempt(
+              bundleSources = bundleSources,
+              supervisorBinarySha256 = supervisorBinarySha256,
+              requestId = requestId,
+              handoffSecret = handoffSecret,
+              supervisorSecret = supervisorSecret,
+              bundleIdOverride = fallbackBundleId,
+            )
+          } catch (retryError: BootstrapStorageUnavailable) {
+            Log.w(BOOTSTRAP_LOG_TAG, "Android Downloads unavailable during Bootstrap fallback", retryError)
+            BootstrapPublishResult.Failed(
+              BootstrapDeliveryError.StorageUnavailable,
+              detail = formatBootstrapDeliveryFailureDetail(retryError),
+            )
+          } catch (retryError: Exception) {
+            Log.e(BOOTSTRAP_LOG_TAG, "Failed to publish Bootstrap in fallback directory", retryError)
+            repository.discardActive(requestId)
+            BootstrapPublishResult.Failed(
+              BootstrapDeliveryError.WriteFailed,
+              detail = formatBootstrapDeliveryFailureDetail(retryError),
+            )
+          }
+        } catch (error: BootstrapStorageUnavailable) {
+          Log.w(BOOTSTRAP_LOG_TAG, "Android Downloads unavailable while publishing Bootstrap", error)
+          BootstrapPublishResult.Failed(
+            BootstrapDeliveryError.StorageUnavailable,
+            detail = formatBootstrapDeliveryFailureDetail(error),
+          )
+        } catch (error: Exception) {
+          Log.e(BOOTSTRAP_LOG_TAG, "Failed to publish Bootstrap", error)
+          repository.discardActive(requestId)
+          BootstrapPublishResult.Failed(
+            BootstrapDeliveryError.WriteFailed,
+            detail = formatBootstrapDeliveryFailureDetail(error),
+          )
+        }
+      attempt
     }
 
-  private fun publishImmutableSource(source: BootstrapSource): Uri {
+  private fun publishAttempt(
+    bundleSources: List<BootstrapSource>,
+    supervisorBinarySha256: String,
+    requestId: String,
+    handoffSecret: String,
+    supervisorSecret: String,
+    bundleIdOverride: String?,
+  ): BootstrapPublishResult {
+    val resolver = appContext.contentResolver
+    val publication =
+      bootstrapPublication(
+        sourceContents = bundleSources.associate { (it.relativePath + it.fileName) to it.content },
+        handoffId = requestId,
+        bundleIdOverride = bundleIdOverride,
+      )
+    val inserted = mutableListOf<Uri>()
+    try {
+      var bootstrapUri: Uri? = null
+      bundleSources.forEach { source ->
+        val uri =
+          publishImmutableSource(
+            source.copy(relativePath = publication.relativePath + source.relativePath),
+            onInserted = inserted::add,
+          )
+        if (source.fileName == BOOTSTRAP_FILE_NAME) bootstrapUri = uri
+      }
+
+      val environmentUri =
+        publishNewSource(
+          BootstrapSource(
+            relativePath = publication.handoffRelativePath,
+            fileName = HANDOFF_ENV_FILE_NAME,
+            mimeType = BOOTSTRAP_MEDIA_STORE_MIME_TYPE,
+            content =
+              supervisorEnvironment(
+                requestId = requestId,
+                handoffSecretHex = handoffSecret,
+                supervisorSecretHex = supervisorSecret,
+                linuxSharedDirectory = publication.linuxSharedDirectory,
+                linuxEventsFile = publication.linuxEventsFile,
+                linuxSupervisorCommandFile = publication.linuxSupervisorCommandFile,
+                linuxSupervisorStatusFile = publication.linuxSupervisorStatusFile,
+                supervisorBinarySha256 = supervisorBinarySha256,
+              ).toByteArray(StandardCharsets.UTF_8),
+          ),
+          collisionIsDirectoryError = false,
+        ).also(inserted::add)
+      val eventsUri =
+        publishNewSource(
+          BootstrapSource(
+            relativePath = publication.handoffRelativePath,
+            fileName = HANDOFF_EVENTS_FILE_NAME,
+            mimeType = BOOTSTRAP_MEDIA_STORE_MIME_TYPE,
+            content = ByteArray(0),
+          ),
+          collisionIsDirectoryError = false,
+        ).also(inserted::add)
+      val supervisorCommandUri =
+        publishNewSource(
+          BootstrapSource(
+            relativePath = publication.supervisorRelativePath,
+            fileName = SUPERVISOR_COMMAND_FILE_NAME,
+            mimeType = BOOTSTRAP_MEDIA_STORE_MIME_TYPE,
+            content = ByteArray(0),
+          ),
+          collisionIsDirectoryError = false,
+        ).also(inserted::add)
+      val supervisorStatusUri =
+        publishNewSource(
+          BootstrapSource(
+            relativePath = publication.supervisorRelativePath,
+            fileName = SUPERVISOR_STATUS_FILE_NAME,
+            mimeType = BOOTSTRAP_MEDIA_STORE_MIME_TYPE,
+            content = ByteArray(0),
+          ),
+          collisionIsDirectoryError = false,
+        ).also(inserted::add)
+      val session =
+        BootstrapHandoffSession(
+          requestId = requestId,
+          handoffSecretHex = handoffSecret,
+          supervisorSecretHex = supervisorSecret,
+          bootstrapUri = checkNotNull(bootstrapUri).toString(),
+          environmentUri = environmentUri.toString(),
+          eventsUri = eventsUri.toString(),
+          supervisorCommandUri = supervisorCommandUri.toString(),
+          supervisorStatusUri = supervisorStatusUri.toString(),
+          command = publication.command,
+          createdAtEpochSeconds = System.currentTimeMillis() / 1_000,
+        )
+      check(repository.saveActive(session)) { "Could not persist Bootstrap handoff" }
+      return BootstrapPublishResult.Published(session.bootstrapUri, session.command)
+    } catch (error: Exception) {
+      inserted.forEach { uri -> runCatching { resolver.delete(uri, null, null) } }
+      throw error
+    }
+  }
+
+  private fun publishImmutableSource(
+    source: BootstrapSource,
+    onInserted: (Uri) -> Unit,
+  ): Uri {
     val resolver = appContext.contentResolver
     val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
     val selection =
@@ -428,7 +509,11 @@ internal class MediaStoreBootstrapPublisher(
       resolver
         .query(
           collection,
-          arrayOf(MediaStore.Downloads._ID),
+          arrayOf(
+            MediaStore.Downloads._ID,
+            MediaStore.Downloads.DISPLAY_NAME,
+            MediaStore.Downloads.IS_PENDING,
+          ),
           selection,
           arrayOf(source.relativePath, source.fileName),
           null,
@@ -436,66 +521,101 @@ internal class MediaStoreBootstrapPublisher(
           if (!cursor.moveToFirst()) {
             null
           } else {
-            ContentUris.withAppendedId(
-              collection,
-              cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Downloads._ID)),
+            Triple(
+              ContentUris.withAppendedId(
+                collection,
+                cursor.getLong(cursor.getColumnIndexOrThrow(MediaStore.Downloads._ID)),
+              ),
+              cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Downloads.DISPLAY_NAME)),
+              cursor.getInt(cursor.getColumnIndexOrThrow(MediaStore.Downloads.IS_PENDING)),
             )
           }
         }
-    if (existingUri == null) return publishNewSource(source)
-    val existing = resolver.openInputStream(existingUri)?.use { it.readBytes() }
-    check(existing?.contentEquals(source.content) == true) {
-      "Immutable Bootstrap source changed: ${source.relativePath}${source.fileName}"
+    if (existingUri != null) {
+      val (uri, actualName, pending) = existingUri
+      val existingBytes =
+        runCatching { resolver.openInputStream(uri)?.use { it.readBytes() } }
+          .getOrNull()
+      if (actualName == source.fileName && existingBytes?.contentEquals(source.content) == true) {
+        if (pending == 0) return uri
+        val repairedPending =
+          runCatching { ensurePublished(uri, source.fileName, collisionIsDirectoryError = true) }
+            .isSuccess
+        if (repairedPending) return uri
+      }
+      val deleted = runCatching { resolver.delete(uri, null, null) }.getOrDefault(0)
+      if (deleted <= 0) {
+        throw BootstrapDirectoryCollision(
+          "Existing Bootstrap file cannot be replaced: ${source.relativePath}${source.fileName}",
+        )
+      }
     }
-    return existingUri
+    return publishNewSource(source, collisionIsDirectoryError = true).also(onInserted)
   }
 
-  private fun publishNewSource(source: BootstrapSource): Uri {
+  private fun publishNewSource(
+    source: BootstrapSource,
+    collisionIsDirectoryError: Boolean,
+  ): Uri {
     val resolver = appContext.contentResolver
     val values =
       ContentValues().apply {
         put(MediaStore.Downloads.DISPLAY_NAME, source.fileName)
-        put(MediaStore.Downloads.MIME_TYPE, source.mimeType)
+        // Always publish as octet-stream so MediaProvider preserves exact filenames (.sh, .mjs, .events, etc.).
+        put(MediaStore.Downloads.MIME_TYPE, BOOTSTRAP_MEDIA_STORE_MIME_TYPE)
         put(MediaStore.Downloads.RELATIVE_PATH, source.relativePath)
         put(MediaStore.Downloads.IS_PENDING, 1)
       }
     val uri =
       resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-        ?: throw BootstrapStorageUnavailable()
+        ?: throw BootstrapStorageUnavailable("MediaStore insert returned null for ${source.fileName}")
     try {
       resolver.openOutputStream(uri, "wt")?.use { output ->
         ByteArrayInputStream(source.content).use { input -> input.copyTo(output) }
-      } ?: throw BootstrapStorageUnavailable()
-      val updated =
-        resolver.update(
-          uri,
-          ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) },
-          null,
-          null,
-        )
-      check(updated == 1) { "MediaStore did not publish ${source.fileName}" }
-      resolver
-        .query(
-          uri,
-          arrayOf(MediaStore.Downloads.DISPLAY_NAME, MediaStore.Downloads.IS_PENDING),
-          null,
-          null,
-          null,
-        )?.use { cursor ->
-          check(cursor.moveToFirst()) { "Published file cannot be read" }
-          val actualName =
-            cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Downloads.DISPLAY_NAME))
-          val pending = cursor.getInt(cursor.getColumnIndexOrThrow(MediaStore.Downloads.IS_PENDING))
-          check(actualName == source.fileName) {
-            "MediaStore renamed ${source.fileName} to $actualName"
-          }
-          check(pending == 0) { "MediaStore left ${source.fileName} pending" }
-        } ?: error("Published file cannot be queried")
+      } ?: throw BootstrapStorageUnavailable("MediaStore output stream unavailable for ${source.fileName}")
+      ensurePublished(uri, source.fileName, collisionIsDirectoryError)
       return uri
     } catch (error: Exception) {
       runCatching { resolver.delete(uri, null, null) }
       throw error
     }
+  }
+
+  private fun ensurePublished(
+    uri: Uri,
+    expectedFileName: String,
+    collisionIsDirectoryError: Boolean,
+  ) {
+    val resolver = appContext.contentResolver
+    val updated =
+      resolver.update(
+        uri,
+        ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) },
+        null,
+        null,
+      )
+    check(updated == 1) { "MediaStore did not publish $expectedFileName" }
+    resolver
+      .query(
+        uri,
+        arrayOf(MediaStore.Downloads.DISPLAY_NAME, MediaStore.Downloads.IS_PENDING),
+        null,
+        null,
+        null,
+      )?.use { cursor ->
+        check(cursor.moveToFirst()) { "Published file cannot be read: $expectedFileName" }
+        val actualName =
+          cursor.getString(cursor.getColumnIndexOrThrow(MediaStore.Downloads.DISPLAY_NAME))
+        val pending = cursor.getInt(cursor.getColumnIndexOrThrow(MediaStore.Downloads.IS_PENDING))
+        if (actualName != expectedFileName) {
+          val message = "MediaStore renamed $expectedFileName to $actualName"
+          if (collisionIsDirectoryError) {
+            throw BootstrapDirectoryCollision(message)
+          }
+          error(message)
+        }
+        check(pending == 0) { "MediaStore left $expectedFileName pending" }
+      } ?: error("Published file cannot be queried: $expectedFileName")
   }
 
   internal fun bootstrapSources(): List<BootstrapSource> =
@@ -799,7 +919,24 @@ internal data class BootstrapSource(
   val content: ByteArray,
 )
 
-private class BootstrapStorageUnavailable : Exception()
+private class BootstrapStorageUnavailable(
+  message: String,
+) : Exception(message)
+
+private class BootstrapDirectoryCollision(
+  message: String,
+) : Exception(message)
+
+internal fun formatBootstrapDeliveryFailureDetail(error: Throwable): String {
+  val name = error.javaClass.simpleName.ifBlank { "Exception" }
+  val message =
+    error.message
+      ?.replace(Regex("\\s+"), " ")
+      ?.trim()
+      ?.takeIf(String::isNotEmpty)
+      ?: return name
+  return "$name: $message".take(180)
+}
 
 internal fun supervisorEnvironment(
   requestId: String,
@@ -1029,7 +1166,7 @@ internal class BootstrapDeliveryController(
         is BootstrapPublishResult.Published -> {
           BootstrapDeliveryState.Ready(uri = result.uri, command = result.command)
         }
-        is BootstrapPublishResult.Failed -> BootstrapDeliveryState.Failed(result.error)
+        is BootstrapPublishResult.Failed -> BootstrapDeliveryState.Failed(result.error, result.detail)
       }
   }
 

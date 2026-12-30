@@ -161,6 +161,24 @@ class SetupRouteTest {
     assertEquals("Try again", copy.primaryLabel)
   }
 
+  @Test
+  fun `bootstrap delivery failure includes diagnostic detail when present`() {
+    val copy =
+      firstRunCopy(
+        FirstRunState.Failed(
+          FirstRunFailure.BootstrapDelivery(
+            ai.openclaw.app.bootstrap.BootstrapDeliveryError.WriteFailed,
+            detail = "IllegalStateException: MediaStore renamed bootstrap.sh to bootstrap (1).sh",
+          ),
+        ),
+      )
+
+    assertEquals(2, copy.phase)
+    assertEquals("Bootstrap could not be prepared", copy.title)
+    assertTrue(copy.body.contains("MediaStore renamed bootstrap.sh to bootstrap (1).sh"))
+    assertEquals(SetupPrimaryAction.Retry, copy.action)
+  }
+
   private fun setupStatus(
     stage: SupervisorStatusStage,
     current: CapabilityComponent?,

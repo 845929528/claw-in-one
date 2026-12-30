@@ -180,4 +180,49 @@ class BootstrapDeliveryTest {
       first.command,
     )
   }
+
+  @Test
+  fun publicationSupportsExplicitFallbackBundleId() {
+    val sources =
+      mapOf(
+        "bootstrap.sh" to "bootstrap-v1".toByteArray(),
+      )
+    val fallbackId = "f".repeat(32)
+    val fallback = bootstrapPublication(sources, handoffId = "a".repeat(32), bundleIdOverride = fallbackId)
+
+    assertEquals("Download/ClawInOne/bootstrap-$fallbackId/", fallback.relativePath)
+    assertEquals("/mnt/shared/Download/ClawInOne/bootstrap-$fallbackId", fallback.linuxSharedDirectory)
+  }
+
+  @Test
+  fun failedPublicationPreservesDiagnosticDetail() =
+    runTest {
+      val detail = "IllegalStateException: MediaStore renamed bootstrap.sh to bootstrap (1).sh"
+      val controller =
+        BootstrapDeliveryController(
+          publisher =
+            BootstrapPublisher {
+              BootstrapPublishResult.Failed(BootstrapDeliveryError.WriteFailed, detail = detail)
+            },
+          copyCommand = {},
+        )
+
+      controller.prepare()
+
+      assertEquals(
+        BootstrapDeliveryState.Failed(BootstrapDeliveryError.WriteFailed, detail = detail),
+        controller.state.value,
+      )
+    }
+
+  @Test
+  fun failureDetailFormatterCompactsWhitespaceAndBoundsLength() {
+    val formatted =
+      formatBootstrapDeliveryFailureDetail(
+        IllegalStateException("MediaStore renamed\n  bootstrap.sh   " + "x".repeat(250)),
+      )
+
+    assertTrue(formatted.startsWith("IllegalStateException: MediaStore renamed bootstrap.sh "))
+    assertEquals(180, formatted.length)
+  }
 }

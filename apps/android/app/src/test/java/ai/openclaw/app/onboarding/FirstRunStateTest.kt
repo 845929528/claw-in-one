@@ -67,6 +67,24 @@ class FirstRunStateTest {
   @Test
   fun bootstrapOwnsItsTerminalAndFailureStates() {
     assertEquals(
+      FirstRunState.LinuxProvisioning(LinuxProvisioningStep.SupervisorRequired(commandReady = false)),
+      resolveFirstRunState(
+        snapshot(
+          bootstrapDelivery = BootstrapDeliveryState.NotPrepared,
+          bootstrapHandoff = BootstrapHandoffState.Stopped,
+        ),
+      ),
+    )
+    assertEquals(
+      FirstRunState.LinuxProvisioning(LinuxProvisioningStep.SupervisorRequired(commandReady = false)),
+      resolveFirstRunState(
+        snapshot(
+          bootstrapDelivery = BootstrapDeliveryState.Preparing,
+          bootstrapHandoff = BootstrapHandoffState.Stopped,
+        ),
+      ),
+    )
+    assertEquals(
       FirstRunState.LinuxProvisioning(LinuxProvisioningStep.SupervisorRequired(commandReady = true)),
       resolveFirstRunState(
         snapshot(
@@ -76,10 +94,19 @@ class FirstRunStateTest {
       ),
     )
     assertEquals(
-      FirstRunState.Failed(FirstRunFailure.BootstrapDelivery(BootstrapDeliveryError.WriteFailed)),
+      FirstRunState.Failed(
+        FirstRunFailure.BootstrapDelivery(
+          BootstrapDeliveryError.WriteFailed,
+          detail = "IllegalStateException: rename",
+        ),
+      ),
       resolveFirstRunState(
         snapshot(
-          bootstrapDelivery = BootstrapDeliveryState.Failed(BootstrapDeliveryError.WriteFailed),
+          bootstrapDelivery =
+            BootstrapDeliveryState.Failed(
+              BootstrapDeliveryError.WriteFailed,
+              detail = "IllegalStateException: rename",
+            ),
         ),
       ),
     )

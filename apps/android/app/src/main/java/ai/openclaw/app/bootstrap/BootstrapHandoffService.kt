@@ -113,10 +113,14 @@ class BootstrapHandoffService : Service() {
     private const val NOTIFICATION_ID = 7302
 
     fun start(context: Context) {
-      ContextCompat.startForegroundService(
-        context,
-        Intent(context, BootstrapHandoffService::class.java),
-      )
+      runCatching {
+        ContextCompat.startForegroundService(
+          context,
+          Intent(context, BootstrapHandoffService::class.java),
+        )
+      }.onFailure { error ->
+        android.util.Log.w("ClawBootstrapHandoff", "Could not start BootstrapHandoffService", error)
+      }
     }
   }
 }

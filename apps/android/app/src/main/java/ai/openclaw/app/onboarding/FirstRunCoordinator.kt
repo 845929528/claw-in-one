@@ -169,6 +169,12 @@ internal class FirstRunCoordinator(
       if (environment?.step is EnvironmentSetupStep.ConnectingGateway) gatewayStartRequested = false
       supervisorControl.resume()
     } else {
+      if (
+        bootstrapDelivery.state.value is BootstrapDeliveryState.Ready &&
+        bootstrapHandoff.state.value == BootstrapHandoffState.Stopped
+      ) {
+        BootstrapHandoffService.start(appContext)
+      }
       scope.launch { bootstrapDelivery.prepare() }
     }
   }

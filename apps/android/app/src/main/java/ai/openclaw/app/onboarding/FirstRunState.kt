@@ -31,6 +31,7 @@ internal data class FirstRunSnapshot(
 internal sealed interface FirstRunFailure {
   data class BootstrapDelivery(
     val error: BootstrapDeliveryError,
+    val detail: String? = null,
   ) : FirstRunFailure
 
   data class BootstrapHandoff(
@@ -198,12 +199,17 @@ private fun resolveSupervisorBootstrapState(snapshot: FirstRunSnapshot): FirstRu
   }
   val delivery = snapshot.bootstrapDelivery
   if (delivery is BootstrapDeliveryState.Failed) {
-    return FirstRunState.Failed(FirstRunFailure.BootstrapDelivery(delivery.error))
+    return FirstRunState.Failed(FirstRunFailure.BootstrapDelivery(delivery.error, delivery.detail))
   }
   return when (handoff) {
     BootstrapHandoffState.Waiting -> linuxProvisioning(LinuxProvisioningStep.SupervisorRequired(commandReady = true))
     is BootstrapHandoffState.Progress -> linuxProvisioning(LinuxProvisioningStep.Connecting(handoff.stage))
-    BootstrapHandoffState.Stopped,
+    BootstrapHandoffState.Stopped ->
+      if (delivery is BootstrapDeliveryState.NotPrepared || delivery is BootstrapDeliveryState.Preparing) {
+        linuxProvisioning(LinuxProvisioningStep.SupervisorRequired(commandReady = false))
+      } else {
+        linuxProvisioning(LinuxProvisioningStep.Connecting(progress = null))
+      }
     BootstrapHandoffState.Starting,
     is BootstrapHandoffState.Ready,
     -> linuxProvisioning(LinuxProvisioningStep.Connecting(progress = null))

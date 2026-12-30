@@ -629,7 +629,7 @@ private fun failureTitle(failure: FirstRunFailure): String =
 
 private fun failureBody(failure: FirstRunFailure): String =
   when (failure) {
-    is FirstRunFailure.BootstrapDelivery -> bootstrapDeliveryErrorText(failure.error)
+    is FirstRunFailure.BootstrapDelivery -> bootstrapDeliveryErrorText(failure.error, failure.detail)
     is FirstRunFailure.BootstrapHandoff -> bootstrapHandoffErrorText(failure.error)
     is FirstRunFailure.Supervisor -> supervisorErrorText(failure.error)
     is FirstRunFailure.Setup ->
@@ -650,13 +650,20 @@ private fun failureBody(failure: FirstRunFailure): String =
       nativeString("Approve Terminal's OpenClaw port-forwarding request, then return here and try again. The port is exposed only on this device.")
   }
 
-private fun bootstrapDeliveryErrorText(error: BootstrapDeliveryError): String =
-  when (error) {
-    BootstrapDeliveryError.StorageUnavailable ->
-      nativeString("Android Downloads is unavailable. Check device storage and try again.")
-    BootstrapDeliveryError.WriteFailed ->
-      nativeString("ClawInOne could not publish the one-time Bootstrap. Check device storage and try again.")
-  }
+private fun bootstrapDeliveryErrorText(
+  error: BootstrapDeliveryError,
+  detail: String? = null,
+): String {
+  val base =
+    when (error) {
+      BootstrapDeliveryError.StorageUnavailable ->
+        nativeString("Android Downloads is unavailable. Check device storage and try again.")
+      BootstrapDeliveryError.WriteFailed ->
+        nativeString("ClawInOne could not publish the one-time Bootstrap. Check device storage and try again.")
+    }
+  val trimmed = detail?.trim()?.takeIf(String::isNotEmpty) ?: return base
+  return "$base\n\n$trimmed"
+}
 
 private fun bootstrapHandoffErrorText(error: BootstrapHandoffError): String =
   when (error) {
