@@ -268,6 +268,38 @@ class AiSetupControllerTest {
     }
 
   @Test
+  fun googleAiStudioKeepsChatGptUnderOtherSignInMethods() =
+    runTest {
+      val transport = SetupTransport()
+      transport.respond = { method, _ ->
+        when (method) {
+          "openclaw.setup.detect" ->
+            """
+            {
+              "candidates":[],
+              "unavailableCandidates":[],
+              "manualProviders":[{"id":"gemini-api-key","brandId":"google","groupLabel":"Google","label":"Google AI Studio API key","hint":"Supported API-key access from aistudio.google.com/apikey"}],
+              "authOptions":[{"id":"openai-device-code","brandId":"openai","label":"ChatGPT Device Pairing","hint":"Pair your ChatGPT account in browser with a device code","kind":"device-code","featured":true}],
+              "workspace":"/workspace",
+              "setupComplete":false
+            }
+            """.trimIndent()
+          else -> error("Unexpected method $method")
+        }
+      }
+      val harness = Harness(backgroundScope, transport)
+      harness.controller.onConnectionChanged()
+      runCurrent()
+
+      harness.controller.feature.actions
+        .showSignIn()
+      runCurrent()
+
+      val signIn = harness.controller.state.value as AiSetupState.SignInChoices
+      assertEquals(listOf("openai-device-code"), signIn.options.map { it.id })
+    }
+
+  @Test
   fun failedDefaultModelVerificationRollsBackThePreviousModel() =
     runTest {
       val transport = SetupTransport()

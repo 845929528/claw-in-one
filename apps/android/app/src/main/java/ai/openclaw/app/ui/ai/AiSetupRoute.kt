@@ -5,6 +5,7 @@ import ai.openclaw.app.ai.AiModel
 import ai.openclaw.app.ai.AiSetupFeature
 import ai.openclaw.app.ai.AiSetupState
 import ai.openclaw.app.ai.AiSetupWorkingStage
+import ai.openclaw.app.ai.AndroidAuthSurfacePolicy
 import ai.openclaw.app.ai.GatewayRestartState
 import ai.openclaw.app.ai.GatewayWizardOption
 import ai.openclaw.app.ai.GatewayWizardStepType
@@ -161,6 +162,7 @@ internal fun AiSetupScreen(
           AiChoices(
             state,
             onChooseAuth,
+            onEnterApiKey,
             onShowSignIn,
             onShowApiKeys,
           )
@@ -274,23 +276,35 @@ private fun AiOnboardingHeader() {
 private fun AiChoices(
   state: AiSetupState.Choices,
   onChooseAuth: (String) -> Unit,
+  onEnterApiKey: (String) -> Unit,
   onShowSignIn: () -> Unit,
   onShowApiKeys: () -> Unit,
 ) {
   val detection = state.detection
-  val featured = detection.authOptions.firstOrNull { it.featured }
+  val featuredGoogleKey = AndroidAuthSurfacePolicy.featuredApiKeyProvider(detection.manualProviders)
+  val featured =
+    if (featuredGoogleKey == null) detection.authOptions.firstOrNull { it.featured } else null
   Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
     Text(nativeString("Choose how to use AI"), style = ClawTheme.type.display, color = ClawTheme.colors.text)
     Spacer(Modifier.height(6.dp))
-    featured?.let { option ->
+    if (featuredGoogleKey != null) {
       ClawPrimaryButton(
-        text = nativeString(if (option.brandId == "openai") "Continue with ChatGPT" else option.label),
-        onClick = { onChooseAuth(option.id) },
+        text = featuredGoogleKey.label,
+        onClick = { onEnterApiKey(featuredGoogleKey.id) },
         modifier = Modifier.fillMaxWidth().testTag("ai-featured-auth"),
       )
-      option.hint?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted) }
+      featuredGoogleKey.hint?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted) }
+    } else {
+      featured?.let { option ->
+        ClawPrimaryButton(
+          text = nativeString(if (option.brandId == "openai") "Continue with ChatGPT" else option.label),
+          onClick = { onChooseAuth(option.id) },
+          modifier = Modifier.fillMaxWidth().testTag("ai-featured-auth"),
+        )
+        option.hint?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted) }
+      }
     }
-    if (featured == null && detection.authOptions.isNotEmpty()) {
+    if (featuredGoogleKey == null && featured == null && detection.authOptions.isNotEmpty()) {
       ClawPrimaryButton(
         text = nativeString("Sign in"),
         onClick = onShowSignIn,
@@ -304,8 +318,13 @@ private fun AiChoices(
         modifier = Modifier.fillMaxWidth(),
       )
     }
-    val moreAuth = detection.authOptions.filterNot { it == featured }
-    if (featured != null && moreAuth.isNotEmpty()) {
+    val moreAuth =
+      if (featured != null) {
+        detection.authOptions.filterNot { it == featured }
+      } else {
+        detection.authOptions
+      }
+    if ((featuredGoogleKey != null || featured != null) && moreAuth.isNotEmpty()) {
       ClawTextButton(
         text = nativeString("Other sign-in methods"),
         onClick = onShowSignIn,

@@ -55,6 +55,36 @@ class AndroidAuthSurfacePolicyTest {
     assertTrue(result.unavailableCandidates.isEmpty())
   }
 
+  @Test
+  fun googleAiStudioApiKeyUnfeaturesChatGptSoOtherSignInStillListsIt() {
+    val detection =
+      detection(
+        authOptions =
+          listOf(
+            authOption("openai-device-code", AiSetupAuthKind.DeviceCode, featured = true),
+          ),
+      ).copy(
+        manualProviders =
+          listOf(
+            AiManualProvider(
+              id = "gemini-api-key",
+              brandId = "google",
+              groupLabel = "Google",
+              label = "Google AI Studio API key",
+              hint = "Supported API-key access from aistudio.google.com/apikey",
+              iconUrl = null,
+              websiteUrl = null,
+            ),
+            manual("deepseek"),
+          ),
+      )
+
+    val result = AndroidAuthSurfacePolicy.setupDetection(detection)
+
+    assertEquals("gemini-api-key", AndroidAuthSurfacePolicy.featuredApiKeyProvider(result.manualProviders)?.id)
+    assertFalse(result.authOptions.single { it.id == "openai-device-code" }.featured)
+  }
+
   private fun authOption(
     id: String,
     kind: AiSetupAuthKind,

@@ -6,10 +6,21 @@ package ai.openclaw.app.ai
  */
 internal object AndroidAuthSurfacePolicy {
   private const val OPENAI_PROVIDER_ID = "openai"
+  private const val GOOGLE_PROVIDER_ID = "google"
+  private const val GOOGLE_AI_STUDIO_CHOICE_ID = "gemini-api-key"
   private val unsupportedManualProviderIds =
     setOf("setup-token", "github-copilot", "llama-cpp-existing-server", "lmstudio")
 
+  fun featuredApiKeyProvider(providers: List<AiManualProvider>): AiManualProvider? =
+    providers.firstOrNull { it.id == GOOGLE_AI_STUDIO_CHOICE_ID }
+      ?: providers.firstOrNull { it.brandId == GOOGLE_PROVIDER_ID }
+
   fun setupDetection(detection: AiSetupDetection): AiSetupDetection {
+    val compatibleManualProviders =
+      detection.manualProviders.filter { provider ->
+        provider.id !in unsupportedManualProviderIds
+      }
+    val preferGoogleApiKey = featuredApiKeyProvider(compatibleManualProviders) != null
     val compatibleOptions =
       detection.authOptions
         .filter { it.kind == AiSetupAuthKind.OAuth || it.kind == AiSetupAuthKind.DeviceCode }
@@ -20,20 +31,18 @@ internal object AndroidAuthSurfacePolicy {
       compatibleOptions.any { it.brandId == OPENAI_PROVIDER_ID && it.kind == AiSetupAuthKind.DeviceCode }
     val options =
       compatibleOptions.map { option ->
-        if (hasOpenAiDevicePairing) {
-          option.copy(featured = option.brandId == OPENAI_PROVIDER_ID && option.kind == AiSetupAuthKind.DeviceCode)
-        } else {
-          option
+        when {
+          preferGoogleApiKey -> option.copy(featured = false)
+          hasOpenAiDevicePairing ->
+            option.copy(featured = option.brandId == OPENAI_PROVIDER_ID && option.kind == AiSetupAuthKind.DeviceCode)
+          else -> option
         }
       }
     return detection.copy(
       candidates = emptyList(),
       unavailableCandidates = emptyList(),
       authOptions = options,
-      manualProviders =
-        detection.manualProviders.filter { provider ->
-          provider.id !in unsupportedManualProviderIds
-        },
+      manualProviders = compatibleManualProviders,
     )
   }
 }
