@@ -197,6 +197,77 @@ class AiSetupControllerTest {
     }
 
   @Test
+  fun googleAiStudioApiKeyActivatesStarterModelWhenCatalogIsEmpty() =
+    runTest {
+      val transport = SetupTransport()
+      transport.respond = { method, _ ->
+        when (method) {
+          "openclaw.setup.detect" -> googleChoices()
+          "models.list" -> """{"models":[],"providerOutcomes":[]}"""
+          "openclaw.setup.activate.start" -> """{"sessionId":"session-1","done":false,"status":"running"}"""
+          "wizard.next" ->
+            """{"done":true,"status":"done","modelActivation":{"modelRef":"google/gemini-3.1-pro-preview","gatewayRestartRequired":false}}"""
+          "openclaw.setup.verify" -> """{"ok":true,"modelRef":"google/gemini-3.1-pro-preview","latencyMs":42}"""
+          else -> error("Unexpected method $method")
+        }
+      }
+      val harness = Harness(backgroundScope, transport)
+      harness.controller.onConnectionChanged()
+      runCurrent()
+
+      harness.controller.feature.actions
+        .enterApiKey("gemini-api-key")
+      harness.controller.feature.actions
+        .submitApiKey("temporary-google-secret")
+      runCurrent()
+
+      val modelsRequest = transport.requests.single { it.first == "models.list" }.second
+      assertTrue(modelsRequest.contains(""""provider":"google""""))
+      val activation = transport.requests.single { it.first == "openclaw.setup.activate.start" }.second
+      assertTrue(activation.contains(""""authChoice":"gemini-api-key""""))
+      assertTrue(activation.contains(""""apiKey":"temporary-google-secret""""))
+      assertFalse(activation.contains(""""modelRef""""))
+      assertFalse(
+        harness.controller.state.value
+          .toString()
+          .contains("temporary-google-secret"),
+      )
+      val ready = harness.controller.state.value as AiSetupState.Ready
+      assertEquals("google/gemini-3.1-pro-preview", ready.modelRef)
+      assertEquals(42.0, ready.latencyMs, 0.0)
+    }
+
+  @Test
+  fun googleAiStudioApiKeyStillFailsWhenProviderModelsExplicitlyDisallowApiKeys() =
+    runTest {
+      val transport = SetupTransport()
+      transport.respond = { method, _ ->
+        when (method) {
+          "openclaw.setup.detect" -> googleChoices()
+          "models.list" ->
+            """{"models":[{"id":"gemini-2.5-flash","name":"Gemini 2.5 Flash","provider":"google","available":false,"apiKeySupported":false}],"providerOutcomes":[{"provider":"google","status":"ready"}]}"""
+          else -> error("Unexpected method $method")
+        }
+      }
+      val harness = Harness(backgroundScope, transport)
+      harness.controller.onConnectionChanged()
+      runCurrent()
+
+      harness.controller.feature.actions
+        .enterApiKey("gemini-api-key")
+      harness.controller.feature.actions
+        .submitApiKey("temporary-google-secret")
+      runCurrent()
+
+      assertFalse(transport.requests.any { it.first == "openclaw.setup.activate.start" })
+      val failed = harness.controller.state.value as AiSetupState.Failed
+      assertTrue(failed.message.startsWith("No usable models are available for this AI access method."))
+      assertTrue(failed.message.contains("provider=google"))
+      assertTrue(failed.message.contains("matches=1/1"))
+      assertFalse(failed.message.contains("temporary-google-secret"))
+    }
+
+  @Test
   fun failedDefaultModelVerificationRollsBackThePreviousModel() =
     runTest {
       val transport = SetupTransport()
@@ -421,6 +492,18 @@ class AiSetupControllerTest {
           {"id":"openai","brandId":"openai","label":"ChatGPT Login","hint":"Browser sign-in","kind":"oauth","featured":true},
           {"id":"openai-codex","brandId":"openai","label":"Continue with ChatGPT","hint":"Use your ChatGPT subscription","kind":"device-code","featured":false}
         ],
+        "workspace":"/workspace",
+        "setupComplete":false
+      }
+      """.trimIndent()
+
+    private fun googleChoices() =
+      """
+      {
+        "candidates":[],
+        "unavailableCandidates":[],
+        "manualProviders":[{"id":"gemini-api-key","brandId":"google","groupLabel":"Google","label":"Google AI Studio API key","hint":"Supported API-key access from aistudio.google.com/apikey"}],
+        "authOptions":[],
         "workspace":"/workspace",
         "setupComplete":false
       }

@@ -133,6 +133,22 @@ class AiProtocolTest {
     assertEquals("deepseek/chat", activation.getValue("modelRef").jsonPrimitive.content)
     assertFalse(activation.containsKey("reviewToken"))
 
+    val starterActivation =
+      json
+        .parseToJsonElement(
+          aiSetupActivateStartParams(
+            sessionId = "activation-2",
+            activation = AiSetupActivation("gemini-api-key", "temporary-secret"),
+            agentId = "main",
+            workspace = "/workspace",
+            nativeSessionCatalogsEnabled = false,
+          ),
+        ).jsonObject
+    assertEquals("api-key", starterActivation.getValue("kind").jsonPrimitive.content)
+    assertEquals("gemini-api-key", starterActivation.getValue("authChoice").jsonPrimitive.content)
+    assertEquals("temporary-secret", starterActivation.getValue("apiKey").jsonPrimitive.content)
+    assertFalse(starterActivation.containsKey("modelRef"))
+
     val modelUpdate = json.parseToJsonElement(agentsUpdateModelParams("main", "deepseek/chat")).jsonObject
     assertEquals("main", modelUpdate.getValue("agentId").jsonPrimitive.content)
     assertEquals("deepseek/chat", modelUpdate.getValue("model").jsonPrimitive.content)

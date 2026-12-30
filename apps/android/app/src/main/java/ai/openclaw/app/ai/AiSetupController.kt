@@ -379,19 +379,44 @@ internal class AiSetupController(
             ),
             json,
           ) ?: error("Malformed model catalog")
-        val models =
+        val providerModels =
           snapshot.models
             .filter { providerId == null || it.provider == providerId }
+        val models =
+          providerModels
             .filter { if (includeModelsAwaitingKey) it.apiKeySupported != false else it.available != false }
             .distinctBy(AiModel::providerQualifiedRef)
             .sortedWith(compareByDescending<AiModel> { it.providerQualifiedRef() == currentModelRef }.thenBy { it.name.lowercase() })
         publish(connection, sequence) {
-          if (models.isEmpty()) {
-            clearRequestLocalSecret()
-            AiSetupState.Failed(nativeString("No usable models are available for this AI access method."))
-          } else {
-            modelChoicePurpose = purpose
-            AiSetupState.ModelChoices(label, models, currentModelRef)
+          when {
+            models.isNotEmpty() -> {
+              modelChoicePurpose = purpose
+              AiSetupState.ModelChoices(label, models, currentModelRef)
+            }
+            purpose is ModelChoicePurpose.ApiKey && providerModels.isEmpty() -> {
+              val secret = pendingApiKey
+              clearRequestLocalSecret()
+              modelChoicePurpose = null
+              if (secret == null) {
+                AiSetupState.Failed(nativeString("Enter an API key or token first."))
+              } else {
+                startActivation(
+                  purpose.provider.label,
+                  AiSetupActivation(purpose.provider.id, secret, modelRef = null),
+                )
+                mutableState.value
+              }
+            }
+            else -> {
+              clearRequestLocalSecret()
+              AiSetupState.Failed(
+                noUsableModelsMessage(
+                  providerId = providerId,
+                  snapshot = snapshot,
+                  providerModelCount = providerModels.size,
+                ),
+              )
+            }
           }
         }
       } catch (cancelled: CancellationException) {
@@ -511,7 +536,11 @@ internal class AiSetupController(
     activation: AiSetupActivation,
   ) {
     clearRequestLocalSecret()
-    val connection = transport.capture() ?: return
+    val connection = transport.capture()
+    if (connection == null) {
+      mutableState.value = AiSetupState.Disconnected
+      return
+    }
     val sessionId = newSessionId()
     startWizard(
       pending =
@@ -831,6 +860,22 @@ internal class AiSetupController(
     const val OWNER_ID = "ai-setup"
     const val SETUP_REQUEST_TIMEOUT_MS = 60_000L
   }
+}
+
+private fun noUsableModelsMessage(
+  providerId: String?,
+  snapshot: ModelCatalogSnapshot,
+  providerModelCount: Int,
+): String {
+  val base = nativeString("No usable models are available for this AI access method.")
+  val provider = providerId ?: "all"
+  val outcomes =
+    snapshot.providerOutcomes
+      .take(4)
+      .joinToString(",") { "${it.provider}:${it.status}" }
+      .ifEmpty { "none" }
+  val refresh = if (snapshot.refreshFailed) " refreshFailed=true" else ""
+  return "$base (provider=$provider, matches=$providerModelCount/${snapshot.models.size}, outcomes=$outcomes$refresh)"
 }
 
 private fun AiModel.providerQualifiedRef(): String {

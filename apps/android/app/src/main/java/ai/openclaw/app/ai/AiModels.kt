@@ -70,7 +70,7 @@ internal sealed interface AiSetupVerification {
 internal data class AiSetupActivation(
   val authChoice: String,
   val apiKey: String,
-  val modelRef: String,
+  val modelRef: String? = null,
 )
 
 internal enum class GatewayWizardStepType {

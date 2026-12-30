@@ -174,7 +174,7 @@ internal fun aiSetupActivateStartParams(
     put("kind", JsonPrimitive("api-key"))
     put("authChoice", JsonPrimitive(activation.authChoice.requireNormalized("authChoice")))
     put("apiKey", JsonPrimitive(activation.apiKey.requireNormalized("apiKey")))
-    put("modelRef", JsonPrimitive(activation.modelRef.requireNormalized("modelRef")))
+    activation.modelRef?.let { put("modelRef", JsonPrimitive(it.requireNormalized("modelRef"))) }
   }
 
 internal fun modelsListParams(
