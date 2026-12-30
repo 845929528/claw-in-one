@@ -416,9 +416,13 @@ internal class GatewayWizardController(
   ): GatewayWizardState {
     val next =
       when {
-        result.done || result.status == GatewayWizardRunStatus.Done -> GatewayWizardState.Finished(ownerId, result)
         result.status == GatewayWizardRunStatus.Cancelled -> GatewayWizardState.Cancelled(ownerId)
-        result.status == GatewayWizardRunStatus.Error -> GatewayWizardState.Failed(ownerId, result.error ?: nativeString("Setup could not be completed."))
+        result.status == GatewayWizardRunStatus.Error ->
+          GatewayWizardState.Failed(
+            ownerId,
+            result.error?.trim()?.takeIf(String::isNotEmpty) ?: nativeString("Setup could not be completed."),
+          )
+        result.done || result.status == GatewayWizardRunStatus.Done -> GatewayWizardState.Finished(ownerId, result)
         result.step != null ->
           GatewayWizardState.Active(
             ownerId,

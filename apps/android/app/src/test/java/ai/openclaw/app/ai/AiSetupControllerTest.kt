@@ -238,6 +238,34 @@ class AiSetupControllerTest {
     }
 
   @Test
+  fun googleAiStudioActivationErrorIsSurfacedInsteadOfMissingModelActivation() =
+    runTest {
+      val transport = SetupTransport()
+      transport.respond = { method, _ ->
+        when (method) {
+          "openclaw.setup.detect" -> googleChoices()
+          "models.list" -> """{"models":[],"providerOutcomes":[]}"""
+          "openclaw.setup.activate.start" -> """{"sessionId":"session-1","done":false,"status":"running"}"""
+          "wizard.next" -> """{"done":true,"status":"error","error":"Error: 429 quota exceeded for gemini-3.1-pro-preview"}"""
+          else -> error("Unexpected method $method")
+        }
+      }
+      val harness = Harness(backgroundScope, transport)
+      harness.controller.onConnectionChanged()
+      runCurrent()
+
+      harness.controller.feature.actions
+        .enterApiKey("gemini-api-key")
+      harness.controller.feature.actions
+        .submitApiKey("temporary-google-secret")
+      runCurrent()
+
+      val failed = harness.controller.state.value as AiSetupState.Failed
+      assertEquals("Error: 429 quota exceeded for gemini-3.1-pro-preview", failed.message)
+      assertFalse(failed.message.contains("temporary-google-secret"))
+    }
+
+  @Test
   fun googleAiStudioApiKeyStillFailsWhenProviderModelsExplicitlyDisallowApiKeys() =
     runTest {
       val transport = SetupTransport()

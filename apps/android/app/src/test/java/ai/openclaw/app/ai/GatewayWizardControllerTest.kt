@@ -200,6 +200,51 @@ class GatewayWizardControllerTest {
       assertEquals(listOf("openclaw.setup.auth.start", "wizard.next", "wizard.cancel"), transport.requests.map { it.first })
     }
 
+  @Test
+  fun terminalErrorResultWithDoneTrueSurfacesErrorInsteadOfFinishing() =
+    runTest {
+      val transport = WizardTransport()
+      transport.respond = { method, _ ->
+        when (method) {
+          "openclaw.setup.activate.start" -> """{"sessionId":"setup-1","done":false,"status":"running"}"""
+          "wizard.next" -> """{"done":true,"status":"error","error":"Error: API key invalid"}"""
+          else -> error("Unexpected method $method")
+        }
+      }
+      val controller = GatewayWizardController(this, transport, Json)
+
+      controller.start(
+        GatewayWizardLaunch(
+          ownerId = "ai-setup",
+          sessionId = "setup-1",
+          method = GatewayMethod.OpenclawSetupActivateStart,
+          params = """{"sessionId":"setup-1","kind":"api-key","authChoice":"gemini-api-key","apiKey":"temporary-secret"}""",
+        ),
+      )
+      runCurrent()
+
+      assertEquals(GatewayWizardState.Failed("ai-setup", "Error: API key invalid"), controller.state.value)
+    }
+
+  @Test
+  fun terminalCancelledResultWithDoneTrueCancelsInsteadOfFinishing() =
+    runTest {
+      val transport = WizardTransport()
+      transport.respond = { method, _ ->
+        when (method) {
+          "openclaw.setup.auth.start" -> """{"sessionId":"setup-1","done":false,"status":"running"}"""
+          "wizard.next" -> """{"done":true,"status":"cancelled","error":"cancelled"}"""
+          else -> error("Unexpected method $method")
+        }
+      }
+      val controller = GatewayWizardController(this, transport, Json)
+
+      controller.start(authLaunch())
+      runCurrent()
+
+      assertEquals(GatewayWizardState.Cancelled("ai-setup"), controller.state.value)
+    }
+
   private class WizardTransport : AiGatewayTransport {
     var connection = connection()
     val requests = mutableListOf<Pair<String, String>>()
