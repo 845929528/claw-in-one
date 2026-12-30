@@ -7,7 +7,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 @Serializable
-internal enum class AiSetupWizardPurpose { Auth, Activation }
+internal enum class AiSetupWizardPurpose { Auth, Activation, Prepare }
 
 @Serializable
 internal data class AiSetupSessionCheckpoint(

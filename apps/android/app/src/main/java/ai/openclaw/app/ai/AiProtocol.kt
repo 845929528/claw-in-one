@@ -142,6 +142,43 @@ internal fun agentsUpdateModelParams(
     put("model", modelRef?.requireNormalized("modelRef")?.let(::JsonPrimitive) ?: JsonNull)
   }.toString()
 
+internal fun parseConfigGetHash(
+  raw: String,
+  json: Json,
+): String? =
+  runCatching {
+    val root = json.parseToJsonElement(raw) as? JsonObject ?: return null
+    root.optionalString("hash")
+  }.getOrNull()
+
+internal fun configPatchDefaultModelParams(
+  baseHash: String?,
+  modelRef: String?,
+): String =
+  buildJsonObject {
+    val rawPatch =
+      buildJsonObject {
+        put(
+          "agents",
+          buildJsonObject {
+            put(
+              "defaults",
+              buildJsonObject {
+                put(
+                  "model",
+                  modelRef?.requireNormalized("modelRef")?.let { primary ->
+                    buildJsonObject { put("primary", JsonPrimitive(primary)) }
+                  } ?: JsonNull,
+                )
+              },
+            )
+          },
+        )
+      }.toString()
+    put("raw", JsonPrimitive(rawPatch))
+    baseHash.normalized()?.let { put("baseHash", JsonPrimitive(it)) }
+  }.toString()
+
 internal fun aiSetupAuthStartParams(
   sessionId: String,
   authChoice: String,

@@ -153,6 +153,25 @@ class AiProtocolTest {
     assertEquals("main", modelUpdate.getValue("agentId").jsonPrimitive.content)
     assertEquals("deepseek/chat", modelUpdate.getValue("model").jsonPrimitive.content)
 
+    assertEquals("hash-1", parseConfigGetHash("""{"hash":"hash-1"}""", json))
+    val patch =
+      json
+        .parseToJsonElement(configPatchDefaultModelParams("hash-1", "google/gemini-2.5-flash"))
+        .jsonObject
+    assertEquals("hash-1", patch.getValue("baseHash").jsonPrimitive.content)
+    assertEquals(
+      """{"agents":{"defaults":{"model":{"primary":"google/gemini-2.5-flash"}}}}""",
+      patch.getValue("raw").jsonPrimitive.content,
+    )
+    val rollbackPatch =
+      json
+        .parseToJsonElement(configPatchDefaultModelParams("hash-2", null))
+        .jsonObject
+    assertEquals(
+      """{"agents":{"defaults":{"model":null}}}""",
+      rollbackPatch.getValue("raw").jsonPrimitive.content,
+    )
+
     val restart = json.parseToJsonElement(gatewayRestartRequestParams("provider installed")).jsonObject
     assertEquals("provider installed", restart.getValue("reason").jsonPrimitive.content)
     assertFalse(restart.getValue("skipDeferral").jsonPrimitive.boolean)

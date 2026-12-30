@@ -2,15 +2,19 @@ package ai.openclaw.app.ai
 
 import ai.openclaw.app.gateway.GatewayMethod
 import ai.openclaw.app.gateway.GatewayRequestOutcomeUnknown
+import ai.openclaw.app.gateway.GatewayRequestRejected
 import ai.openclaw.app.i18n.nativeString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
 
@@ -129,6 +133,10 @@ internal class AiSetupController(
 
     data class ApiKey(
       val provider: AiManualProvider,
+    ) : ModelChoicePurpose
+
+    data class Prepared(
+      val baseline: String?,
     ) : ModelChoicePurpose
   }
 
@@ -345,6 +353,7 @@ internal class AiSetupController(
       }
       is ModelChoicePurpose.Default -> applyDefaultModel(selected.providerQualifiedRef(), purpose.baseline)
       is ModelChoicePurpose.Authenticated -> applyDefaultModel(selected.providerQualifiedRef(), purpose.baseline)
+      is ModelChoicePurpose.Prepared -> applyDefaultModel(selected.providerQualifiedRef(), purpose.baseline)
     }
   }
 
@@ -354,6 +363,7 @@ internal class AiSetupController(
     currentModelRef: String?,
     purpose: ModelChoicePurpose,
     includeModelsAwaitingKey: Boolean,
+    retryEmptyAttempts: Int = 0,
   ) {
     val connection = usableConnection()
     if (connection == null) {
@@ -364,29 +374,47 @@ internal class AiSetupController(
     mutableState.value = AiSetupState.Working(AiSetupWorkingStage.LoadingModels)
     scope.launch(start = CoroutineStart.UNDISPATCHED) {
       try {
-        val snapshot =
-          parseModelCatalog(
-            transport.request(
-              connection,
-              GatewayMethod.ModelsList.rawValue,
-              modelsListParams(
-                agentId = connection.defaultAgentId,
-                refresh = true,
-                provider = providerId,
-                view = "all",
+        var snapshot: ModelCatalogSnapshot
+        var providerModels: List<AiModel>
+        var models: List<AiModel>
+        var attempt = 0
+        while (true) {
+          snapshot =
+            parseModelCatalog(
+              transport.request(
+                connection,
+                GatewayMethod.ModelsList.rawValue,
+                modelsListParams(
+                  agentId = connection.defaultAgentId,
+                  refresh = true,
+                  provider = providerId,
+                  view = "all",
+                ),
+                SETUP_REQUEST_TIMEOUT_MS,
               ),
-              SETUP_REQUEST_TIMEOUT_MS,
-            ),
-            json,
-          ) ?: error("Malformed model catalog")
-        val providerModels =
-          snapshot.models
-            .filter { providerId == null || it.provider == providerId }
-        val models =
-          providerModels
-            .filter { if (includeModelsAwaitingKey) it.apiKeySupported != false else it.available != false }
-            .distinctBy(AiModel::providerQualifiedRef)
-            .sortedWith(compareByDescending<AiModel> { it.providerQualifiedRef() == currentModelRef }.thenBy { it.name.lowercase() })
+              json,
+            ) ?: error("Malformed model catalog")
+          providerModels =
+            snapshot.models
+              .filter { providerId == null || it.provider == providerId }
+          models =
+            providerModels
+              .filter { if (includeModelsAwaitingKey) it.apiKeySupported != false else it.available != false }
+              .distinctBy(AiModel::providerQualifiedRef)
+              .sortedWith(compareByDescending<AiModel> { it.providerQualifiedRef() == currentModelRef }.thenBy { it.name.lowercase() })
+          if (
+            models.isEmpty() &&
+            providerModels.isEmpty() &&
+            purpose is ModelChoicePurpose.Prepared &&
+            attempt < retryEmptyAttempts
+          ) {
+            attempt += 1
+            delay(PREPARE_MODEL_LIST_RETRY_MS)
+            if (operationSequence.get() != sequence) return@launch
+            continue
+          }
+          break
+        }
         publish(connection, sequence) {
           when {
             models.isNotEmpty() -> {
@@ -395,11 +423,15 @@ internal class AiSetupController(
             }
             purpose is ModelChoicePurpose.ApiKey && providerModels.isEmpty() -> {
               val secret = pendingApiKey
-              clearRequestLocalSecret()
               modelChoicePurpose = null
               if (secret == null) {
+                clearRequestLocalSecret()
                 AiSetupState.Failed(nativeString("Enter an API key or token first."))
+              } else if (GatewayMethod.OpenclawSetupPrepareStart.rawValue in connection.methods) {
+                startPrepare(purpose.provider, secret)
+                mutableState.value
               } else {
+                clearRequestLocalSecret()
                 startActivation(
                   purpose.provider.label,
                   AiSetupActivation(purpose.provider.id, secret, modelRef = null),
@@ -449,15 +481,54 @@ internal class AiSetupController(
     mutableState.value = AiSetupState.Working(AiSetupWorkingStage.ApplyingModel)
     scope.launch(start = CoroutineStart.UNDISPATCHED) {
       try {
-        transport.request(connection, GatewayMethod.AgentsUpdate.rawValue, agentsUpdateModelParams(agentId, target), SETUP_REQUEST_TIMEOUT_MS)
+        updateDefaultModel(connection, agentId, target)
         verifyAppliedModel(connection, sequence, target, baseline, agentId)
       } catch (cancelled: CancellationException) {
         throw cancelled
       } catch (_: GatewayRequestOutcomeUnknown) {
         reconcileUnknownModelUpdate(connection, sequence, target, baseline, agentId)
+      } catch (rejected: GatewayRequestRejected) {
+        publish(connection, sequence) {
+          AiSetupState.Failed(
+            rejected.gatewayError.message.trim().takeIf(String::isNotEmpty)
+              ?: nativeString("Could not change the default model."),
+          )
+        }
       } catch (_: Throwable) {
         publish(connection, sequence) { AiSetupState.Failed(nativeString("Could not change the default model.")) }
       }
+    }
+  }
+
+  private suspend fun updateDefaultModel(
+    connection: AiGatewayConnection,
+    agentId: String,
+    modelRef: String?,
+  ) {
+    try {
+      transport.request(
+        connection,
+        GatewayMethod.AgentsUpdate.rawValue,
+        agentsUpdateModelParams(agentId, modelRef),
+        SETUP_REQUEST_TIMEOUT_MS,
+      )
+    } catch (rejected: GatewayRequestRejected) {
+      val canPatchDefault =
+        rejected.gatewayError.message.contains("not found", ignoreCase = true) &&
+          GatewayMethod.ConfigGet.rawValue in connection.methods &&
+          GatewayMethod.ConfigPatch.rawValue in connection.methods
+      if (!canPatchDefault) throw rejected
+      val baseHash =
+        parseConfigGetHash(
+          transport.request(connection, GatewayMethod.ConfigGet.rawValue, "{}", SETUP_REQUEST_TIMEOUT_MS),
+          json,
+        )
+      transport.request(
+        connection,
+        GatewayMethod.ConfigPatch.rawValue,
+        configPatchDefaultModelParams(baseHash, modelRef),
+        SETUP_REQUEST_TIMEOUT_MS,
+      )
     }
   }
 
@@ -513,7 +584,7 @@ internal class AiSetupController(
     baseline: String?,
   ): Boolean =
     try {
-      transport.request(connection, GatewayMethod.AgentsUpdate.rawValue, agentsUpdateModelParams(agentId, baseline), SETUP_REQUEST_TIMEOUT_MS)
+      updateDefaultModel(connection, agentId, baseline)
       true
     } catch (_: GatewayRequestOutcomeUnknown) {
       runCatching { requestDetection(connection).configuredModel == baseline }.getOrDefault(false)
@@ -530,6 +601,45 @@ internal class AiSetupController(
     } else {
       "$failure ${nativeString("The previous default model could not be restored automatically.")}"
     }
+
+  private fun startPrepare(
+    provider: AiManualProvider,
+    secret: String,
+  ) {
+    val connection = transport.capture()
+    if (connection == null) {
+      clearRequestLocalSecret()
+      mutableState.value = AiSetupState.Disconnected
+      return
+    }
+    pendingApiKey = secret
+    val sessionId = newSessionId()
+    startWizard(
+      pending =
+        PendingWizard(
+          label = provider.label,
+          purpose = AiSetupWizardPurpose.Prepare,
+          sessionId = sessionId,
+          gatewayStableId = connection.stableId,
+          providerId = provider.brandId ?: provider.id,
+        ),
+      launch =
+        GatewayWizardLaunch(
+          ownerId = OWNER_ID,
+          sessionId = sessionId,
+          method = GatewayMethod.OpenclawSetupPrepareStart,
+          params =
+            aiSetupAuthStartParams(
+              sessionId = sessionId,
+              authChoice = provider.id,
+              agentId = connection.defaultAgentId,
+              workspace = detection?.workspace,
+              nativeSessionCatalogsEnabled = false,
+            ),
+        ),
+    )
+    if (pendingWizard == null) clearRequestLocalSecret()
+  }
 
   private fun startActivation(
     label: String,
@@ -636,7 +746,9 @@ internal class AiSetupController(
     when (wizardState) {
       is GatewayWizardState.Starting -> mutableState.value = AiSetupState.Working(AiSetupWorkingStage.Detecting)
       is GatewayWizardState.Active ->
-        mutableState.value = AiSetupState.Wizard(pending.label, wizardState.step, wizardState.submitting, wizardState.waitingForBrowser)
+        if (!autoAnswerPrepareStep(pending, wizardState)) {
+          mutableState.value = AiSetupState.Wizard(pending.label, wizardState.step, wizardState.submitting, wizardState.waitingForBrowser)
+        }
       is GatewayWizardState.WaitingForConnection,
       is GatewayWizardState.Recovering,
       is GatewayWizardState.Cancelling,
@@ -644,6 +756,7 @@ internal class AiSetupController(
       is GatewayWizardState.Finished -> {
         if (lastWizardTerminal == wizardState) return
         lastWizardTerminal = wizardState
+        clearRequestLocalSecret()
         sessionStore.clear(pending.sessionId)
         pendingWizard = null
         refreshAfterWizardCancellation = false
@@ -651,9 +764,11 @@ internal class AiSetupController(
         when (pending.purpose) {
           AiSetupWizardPurpose.Auth -> finishAuthentication(pending, wizardState.result)
           AiSetupWizardPurpose.Activation -> finishActivation(pending, wizardState.result)
+          AiSetupWizardPurpose.Prepare -> finishPreparation(pending, wizardState.result)
         }
       }
       is GatewayWizardState.Cancelled -> {
+        clearRequestLocalSecret()
         sessionStore.clear(pending.sessionId)
         pendingWizard = null
         wizard.clear(OWNER_ID)
@@ -665,6 +780,7 @@ internal class AiSetupController(
         }
       }
       is GatewayWizardState.Failed -> {
+        clearRequestLocalSecret()
         sessionStore.clear(pending.sessionId)
         pendingWizard = null
         refreshAfterWizardCancellation = false
@@ -673,6 +789,46 @@ internal class AiSetupController(
       }
       GatewayWizardState.Idle -> Unit
     }
+  }
+
+  private fun autoAnswerPrepareStep(
+    pending: PendingWizard,
+    wizardState: GatewayWizardState.Active,
+  ): Boolean {
+    if (pending.purpose != AiSetupWizardPurpose.Prepare) return false
+    val secret = pendingApiKey ?: return false
+    val step = wizardState.step
+    if (step.type == GatewayWizardStepType.Select) {
+      val hasPlaintext = step.options.any { (it.value as? JsonPrimitive)?.contentOrNull == "plaintext" }
+      if (!hasPlaintext) return false
+      mutableState.value = AiSetupState.Working(AiSetupWorkingStage.Detecting)
+      if (!wizardState.submitting) wizard.answer(step.id, JsonPrimitive("plaintext"))
+      return true
+    }
+    if (step.type == GatewayWizardStepType.Text && step.sensitive) {
+      mutableState.value = AiSetupState.Working(AiSetupWorkingStage.LoadingModels)
+      if (!wizardState.submitting) {
+        clearRequestLocalSecret()
+        wizard.answer(step.id, JsonPrimitive(secret))
+      }
+      return true
+    }
+    return false
+  }
+
+  private fun finishPreparation(
+    pending: PendingWizard,
+    result: GatewayWizardResult,
+  ) {
+    val preparedProvider = result.preparedModelRef?.substringBefore('/')?.takeIf(String::isNotBlank) ?: pending.providerId
+    loadModelChoices(
+      label = pending.label,
+      providerId = preparedProvider,
+      currentModelRef = null,
+      purpose = ModelChoicePurpose.Prepared(baseline = detection?.configuredModel),
+      includeModelsAwaitingKey = true,
+      retryEmptyAttempts = PREPARE_MODEL_LIST_RETRIES,
+    )
   }
 
   private fun finishAuthentication(
@@ -859,6 +1015,8 @@ internal class AiSetupController(
   private companion object {
     const val OWNER_ID = "ai-setup"
     const val SETUP_REQUEST_TIMEOUT_MS = 60_000L
+    const val PREPARE_MODEL_LIST_RETRIES = 4
+    const val PREPARE_MODEL_LIST_RETRY_MS = 800L
   }
 }
 

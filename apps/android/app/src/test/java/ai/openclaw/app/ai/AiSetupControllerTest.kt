@@ -1,7 +1,11 @@
 package ai.openclaw.app.ai
 
+import ai.openclaw.app.gateway.GatewayMethod
 import ai.openclaw.app.gateway.GatewayRequestOutcomeUnknown
+import ai.openclaw.app.gateway.GatewayRequestRejected
+import ai.openclaw.app.gateway.GatewaySession
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
@@ -263,6 +267,91 @@ class AiSetupControllerTest {
       val failed = harness.controller.state.value as AiSetupState.Failed
       assertEquals("Error: 429 quota exceeded for gemini-3.1-pro-preview", failed.message)
       assertFalse(failed.message.contains("temporary-google-secret"))
+    }
+
+  @Test
+  fun googleAiStudioUsesPrepareStartThenLiveModelChoiceWithConfigPatchFallback() =
+    runTest {
+      val transport = SetupTransport()
+      transport.connection =
+        transport.connection.copy(
+          methods =
+            requiredAiGatewayMethods +
+              setOf(
+                GatewayMethod.OpenclawSetupPrepareStart.rawValue,
+                GatewayMethod.ConfigGet.rawValue,
+                GatewayMethod.ConfigPatch.rawValue,
+              ),
+        )
+      var modelsCalls = 0
+      var nextCalls = 0
+      transport.respond = { method, _ ->
+        when (method) {
+          "openclaw.setup.detect" -> googleChoices()
+          "models.list" -> {
+            modelsCalls += 1
+            if (modelsCalls <= 2) {
+              """{"models":[],"providerOutcomes":[]}"""
+            } else {
+              """{"models":[{"id":"gemini-3.1-pro-preview","name":"Gemini 3.1 Pro Preview","provider":"google","available":true,"apiKeySupported":true},{"id":"gemini-2.5-flash","name":"Gemini 2.5 Flash","provider":"google","available":true,"apiKeySupported":true}],"providerOutcomes":[{"provider":"google","status":"ready"}]}"""
+            }
+          }
+          "openclaw.setup.prepare.start" -> """{"sessionId":"session-1","done":false,"status":"running"}"""
+          "wizard.next" -> {
+            nextCalls += 1
+            when (nextCalls) {
+              1 ->
+                """{"done":false,"status":"running","step":{"id":"mode","type":"select","title":"How do you want to provide this API key?","options":[{"value":"plaintext","label":"Paste API key now"},{"value":"ref","label":"External secret"}]}}"""
+              2 ->
+                """{"done":false,"status":"running","step":{"id":"key","type":"text","title":"Enter Google AI Studio API key","sensitive":true}}"""
+              else ->
+                """{"done":true,"status":"done","preparedModelRef":"google/gemini-3.1-pro-preview"}"""
+            }
+          }
+          "agents.update" ->
+            throw GatewayRequestRejected(GatewaySession.ErrorShape("INVALID_REQUEST", """agent "main" not found"""))
+          "config.get" -> """{"hash":"cfg-hash-1"}"""
+          "config.patch" -> """{"ok":true}"""
+          "openclaw.setup.verify" -> """{"ok":true,"modelRef":"google/gemini-2.5-flash","latencyMs":33}"""
+          else -> error("Unexpected method $method")
+        }
+      }
+      val harness = Harness(backgroundScope, transport)
+      harness.controller.onConnectionChanged()
+      runCurrent()
+
+      harness.controller.feature.actions
+        .enterApiKey("gemini-api-key")
+      harness.controller.feature.actions
+        .submitApiKey("temporary-google-secret")
+      runCurrent()
+      advanceTimeBy(1_000)
+      runCurrent()
+
+      assertFalse(transport.requests.any { it.first == "openclaw.setup.activate.start" })
+      assertTrue(transport.requests.any { it.first == "openclaw.setup.prepare.start" })
+      val wizardAnswers = transport.requests.filter { it.first == "wizard.next" }.map { it.second }
+      assertTrue(wizardAnswers.any { it.contains(""""value":"plaintext"""") })
+      assertTrue(wizardAnswers.any { it.contains(""""value":"temporary-google-secret"""") })
+      assertFalse(
+        harness.controller.state.value
+          .toString()
+          .contains("temporary-google-secret"),
+      )
+
+      val modelChoices = harness.controller.state.value as AiSetupState.ModelChoices
+      assertEquals(listOf("gemini-2.5-flash", "gemini-3.1-pro-preview"), modelChoices.models.map { it.id })
+
+      harness.controller.feature.actions
+        .chooseModel("google/gemini-2.5-flash")
+      runCurrent()
+
+      val patch = transport.requests.single { it.first == "config.patch" }.second
+      assertTrue(patch.contains(""""baseHash":"cfg-hash-1""""))
+      assertTrue(patch.contains("""google/gemini-2.5-flash"""))
+      val ready = harness.controller.state.value as AiSetupState.Ready
+      assertEquals("google/gemini-2.5-flash", ready.modelRef)
+      assertEquals(33.0, ready.latencyMs, 0.0)
     }
 
   @Test
