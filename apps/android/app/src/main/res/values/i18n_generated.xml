@@ -168,6 +168,7 @@
     <string name="native_f1a9a6ac157dc7df" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Conversation access"</string>
     <string name="native_9a01feecae675f2f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Copy command"</string>
     <string name="native_b8e7644a03d09624" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Copy diagnostic info"</string>
+    <string name="native_14c399af8ca09647" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Copy log command"</string>
     <string name="native_282e5535b47ec5dd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Copy repair command"</string>
     <string name="native_f0f755afea88944b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Copy response"</string>
     <string name="native_33106a66d0568d64" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Core runtime · about 120 MB"</string>
@@ -215,6 +216,7 @@
     <string name="native_387a5a7e6daceec7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Downloading the selected component"</string>
     <string name="native_2922ffdb60a34fd6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Enable Linux development environment. USB debugging is not needed; Wireless debugging comes later."</string>
     <string name="native_e22c24238eb035dd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Enabling…"</string>
+    <string name="native_771319cf1e8c1c64" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Enter an API key or token first."</string>
     <string name="native_c97006ea9ed83e9c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Enter Chat"</string>
     <string name="native_5f1fd0586c0538fc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Enter pairing details"</string>
     <string name="native_9e471951a1b4106e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Environment"</string>
@@ -236,6 +238,7 @@
     <string name="native_b5f861de55b29c2a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Forget development connection?"</string>
     <string name="native_f935bf31caf8e3a9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Forgetting…"</string>
     <string name="native_b2e2516d28f59310" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Gateway did not start"</string>
+    <string name="native_18a0b407b99ee1c7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Gateway log command"</string>
     <string name="native_c910d474dcd724bf" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"General"</string>
     <string name="native_711631d8b138a7e9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"GitHub source"</string>
     <string name="native_69a1441758fc8aa7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Godot 4.7.2 ARM64 and Android export templates · about 1.4 GB"</string>
@@ -248,6 +251,7 @@
     <string name="native_56d6f32151ad8474" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"HTTP"</string>
     <string name="native_c3d80a4ed901ee05" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"https://example.com/mcp"</string>
     <string name="native_14186e1c74948861" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"If automatic discovery does not work, enter the address shown on the Wireless debugging page."</string>
+    <string name="native_dfcde9c3d56a8a42" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"If retrying still fails, run this command in Terminal to view the Gateway log."</string>
     <string name="native_8777e3a9e3ec54a0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Incompatible"</string>
     <string name="native_cc7c7635efbef3a3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Install Chromium, ADB, VScreen support, Node, and OpenClaw in Linux."</string>
     <string name="native_239b191b03914c53" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Install environment"</string>

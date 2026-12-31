@@ -34,6 +34,7 @@ class AppLanguageTest {
       setOf(
         "en",
         "zh-CN",
+        "zh-TW",
       ),
       AppLanguage.entries.mapNotNull(AppLanguage::languageTag).toSet(),
     )
@@ -70,6 +71,8 @@ class AppLanguageTest {
   fun languageTagsNormalizeAtThePlatformBoundary() {
     assertEquals(AppLanguage.English, AppLanguage.fromLanguageTag("en-US"))
     assertEquals(AppLanguage.ChineseSimplified, AppLanguage.fromLanguageTag("zh-Hans-SG"))
+    assertEquals(AppLanguage.ChineseTraditional, AppLanguage.fromLanguageTag("zh-Hant-HK"))
+    assertEquals(AppLanguage.ChineseTraditional, AppLanguage.fromLanguageTag("zh-TW"))
     assertEquals(AppLanguage.English, AppLanguage.fromLanguageTag("de-DE"))
     assertEquals(AppLanguage.English, AppLanguage.fromLanguageTag(null))
   }
@@ -79,6 +82,10 @@ class AppLanguageTest {
     assertEquals(
       AppLanguage.ChineseSimplified,
       appLanguageFromLocales(LocaleListCompat.forLanguageTags("xx,zh-Hans-SG,en-US")),
+    )
+    assertEquals(
+      AppLanguage.ChineseTraditional,
+      appLanguageFromLocales(LocaleListCompat.forLanguageTags("xx,zh-Hant-TW,zh-CN")),
     )
   }
 
@@ -112,6 +119,7 @@ class AppLanguageTest {
   fun languageSubtitleReportsTheSelectedLocale() {
     assertEquals("ClawInOne interface · en", appLanguageRowSubtitle(AppLanguage.English))
     assertEquals("ClawInOne interface · zh-CN", appLanguageRowSubtitle(AppLanguage.ChineseSimplified))
+    assertEquals("ClawInOne interface · zh-TW", appLanguageRowSubtitle(AppLanguage.ChineseTraditional))
   }
 
   @Test
@@ -151,6 +159,11 @@ class AppLanguageTest {
         "无法加载审批请求。",
         approvalFailureText(ApprovalFailure.LoadInbox),
       )
+
+      setAppLanguage(AppLanguage.ChineseTraditional)
+      assertEquals("外觀", retained.value)
+      assertEquals("外觀 · raw", retainedComposite.value)
+      assertEquals("正在連線…", gatewayConnectionStatusForDisplay("Connecting…"))
     } finally {
       setAppLanguage(previous)
       activity.destroy()

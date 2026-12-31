@@ -1026,4 +1026,8 @@ internal val nativeStringResourceIds: Map<String, Int> =
     "OpenClaw activated a different model." to R.string.native_6acd038e51c5158f,
     "OpenClaw completed setup without activating a model." to R.string.native_04ffdd5433049c61,
     "The previous default model could not be restored automatically." to R.string.native_16d7b1f9b920c9d3,
+    "Copy log command" to R.string.native_14c399af8ca09647,
+    "Enter an API key or token first." to R.string.native_771319cf1e8c1c64,
+    "Gateway log command" to R.string.native_18a0b407b99ee1c7,
+    "If retrying still fails, run this command in Terminal to view the Gateway log." to R.string.native_dfcde9c3d56a8a42,
   )

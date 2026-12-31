@@ -168,6 +168,7 @@
     <string name="native_f1a9a6ac157dc7df" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"对话访问"</string>
     <string name="native_9a01feecae675f2f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"复制命令"</string>
     <string name="native_b8e7644a03d09624" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"复制诊断信息"</string>
+    <string name="native_14c399af8ca09647" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"复制日志命令"</string>
     <string name="native_282e5535b47ec5dd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"复制修复命令"</string>
     <string name="native_f0f755afea88944b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"复制回复"</string>
     <string name="native_33106a66d0568d64" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"核心 Runtime · 约 120 MB"</string>
@@ -215,6 +216,7 @@
     <string name="native_387a5a7e6daceec7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在下载所选组件"</string>
     <string name="native_2922ffdb60a34fd6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"开启 Linux 开发环境。无需 USB 调试；无线调试将在稍后配置。"</string>
     <string name="native_e22c24238eb035dd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在启用…"</string>
+    <string name="native_771319cf1e8c1c64" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"请先输入 API key 或 token。"</string>
     <string name="native_c97006ea9ed83e9c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"进入 Chat"</string>
     <string name="native_5f1fd0586c0538fc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"输入配对信息"</string>
     <string name="native_9e471951a1b4106e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"运行环境"</string>
@@ -236,6 +238,7 @@
     <string name="native_b5f861de55b29c2a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"忘记开发连接？"</string>
     <string name="native_f935bf31caf8e3a9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在忘记…"</string>
     <string name="native_b2e2516d28f59310" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Gateway 未能启动"</string>
+    <string name="native_18a0b407b99ee1c7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Gateway 日志命令"</string>
     <string name="native_c910d474dcd724bf" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"通用"</string>
     <string name="native_711631d8b138a7e9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"GitHub 源码"</string>
     <string name="native_69a1441758fc8aa7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Godot 4.7.2 ARM64 和 Android 导出模板 · 约 1.4 GB"</string>
@@ -248,6 +251,7 @@
     <string name="native_56d6f32151ad8474" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"HTTP"</string>
     <string name="native_c3d80a4ed901ee05" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"https://example.com/mcp"</string>
     <string name="native_14186e1c74948861" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"如果无法自动发现，请输入“无线调试”页面显示的地址。"</string>
+    <string name="native_dfcde9c3d56a8a42" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"如果重试后仍然失败，请在 Terminal 中运行此命令查看 Gateway 日志。"</string>
     <string name="native_8777e3a9e3ec54a0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"不兼容"</string>
     <string name="native_cc7c7635efbef3a3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"在 Linux 中安装 Chromium、ADB、VScreen 支持、Node 和 OpenClaw。"</string>
     <string name="native_239b191b03914c53" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"安装运行环境"</string>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Product v1 supports English and Simplified Chinese; other locales use English. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="permission_title">聊天許可權</string>
+    <string name="chat_stopping">正在停止此聊天…</string>
+    <string name="chat_stop_check">檢查停止狀態</string>
+    <string name="chat_stop_retry">停止此聊天</string>
+    <string name="chat_stop_permissions">停止並檢查許可權</string>
+    <string name="permission_scope">為當前 Chat 選擇一次，後續修改繼續沿用，直到你主動更改。</string>
+    <string name="permission_default_hint">遵循 Agent 當前設定的許可權策略。</string>
+    <string name="permission_readonly_hint">可讀取工作階段根目錄；禁止寫入檔案和執行命令。</string>
+    <string name="permission_standard_hint">可讀寫工作階段根目錄；超出範圍的請求需要人工稽核。</string>
+    <string name="permission_workspace_hint">可讀寫工作階段根目錄；超出範圍的請求由 AI 稽核。</string>
+    <string name="permission_full_hint">無需稽核即可使用檔案和命令；Android Use 與系統許可權仍然獨立。</string>
+    <string name="permission_admin_required">需要管理員許可權。</string>
+    <string name="permission_standard">標準訪問</string>
+    <string name="permission_full">完全訪問</string>
+    <string name="permission_default">預設許可權</string>
+    <string name="permission_readonly">只讀訪問</string>
+    <string name="permission_workspace">工作區許可權</string>
+    <string name="permission_applying">正在應用許可權…</string>
+    <string name="permission_unconfirmed">許可權尚未確認。請先停止任務，再檢查狀態。</string>
+    <string name="permission_changed">此聊天已發生變化，請核對當前許可權後重新選擇。</string>
+    <string name="permission_authority">當前連線沒有更改此許可權的授權。</string>
+    <string name="permission_unsupported">當前執行環境不支援聊天許可權設定。</string>
+    <string name="permission_unavailable">許可權狀態不可用，請檢查連線。</string>
+    <string name="permission_rejected">許可權更改被拒絕，當前許可權保持不變。</string>
+</resources>

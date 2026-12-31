@@ -23,6 +23,8 @@ import ai.openclaw.app.ui.design.ClawScaffold
 import ai.openclaw.app.ui.design.ClawSecondaryButton
 import ai.openclaw.app.ui.design.ClawTextButton
 import ai.openclaw.app.ui.design.ClawTheme
+import android.content.ClipData
+import android.content.ClipboardManager
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -86,6 +88,13 @@ internal data class TerminalCommandUiState(
   val copyState: TerminalCommandCopyState = TerminalCommandCopyState.Idle,
 )
 
+internal const val GATEWAY_LOG_DIAGNOSTIC_COMMAND = "tail -n 80 ~/.local/share/claw-in-one/logs/gateway.log"
+
+internal data class DiagnosticCommandUiState(
+  val command: String,
+  val copyState: TerminalCommandCopyState = TerminalCommandCopyState.Idle,
+)
+
 internal data class FirstRunCopy(
   val phase: Int,
   val title: String,
@@ -103,6 +112,7 @@ internal data class SetupUiState(
   val launchFailed: Boolean,
   val showDevelopmentBadge: Boolean = false,
   val terminalCommand: TerminalCommandUiState? = null,
+  val diagnosticCommand: DiagnosticCommandUiState? = null,
   val progressItems: List<SetupProgressItem> = emptyList(),
 )
 
@@ -112,6 +122,7 @@ internal data class SetupActions(
   val openTerminal: () -> Unit,
   val openTerminalSource: () -> Unit,
   val refresh: () -> Unit,
+  val copyDiagnosticCommand: () -> Unit = {},
 )
 
 /** Binds the text-only first-run surface to the process coordinator. */
@@ -125,6 +136,7 @@ internal fun SetupRoute(
   val lifecycleOwner = LocalLifecycleOwner.current
   var launchFailed by rememberSaveable { mutableStateOf(false) }
   var terminalCopyState by rememberSaveable { mutableStateOf(TerminalCommandCopyState.Idle) }
+  var diagnosticCopyState by rememberSaveable { mutableStateOf(TerminalCommandCopyState.Idle) }
   val uriHandler = LocalUriHandler.current
 
   LaunchedEffect(coordinator) { coordinator.resume() }
@@ -154,7 +166,18 @@ internal fun SetupRoute(
           copyState = terminalCopyState,
         )
       }
+  val diagnosticCommand =
+    (state as? FirstRunState.Failed)
+      ?.failure
+      ?.diagnosticLogCommand()
+      ?.let { command ->
+        DiagnosticCommandUiState(
+          command = command,
+          copyState = diagnosticCopyState,
+        )
+      }
   LaunchedEffect(bootstrapCommand) { terminalCopyState = TerminalCommandCopyState.Idle }
+  LaunchedEffect(diagnosticCommand?.command) { diagnosticCopyState = TerminalCommandCopyState.Idle }
   SetupScreen(
     state =
       SetupUiState(
@@ -162,6 +185,7 @@ internal fun SetupRoute(
         launchFailed = launchFailed,
         showDevelopmentBadge = BuildConfig.DEBUG,
         terminalCommand = terminalCommand,
+        diagnosticCommand = diagnosticCommand,
         progressItems = setupProgressItems(state),
       ),
     actions =
@@ -198,6 +222,15 @@ internal fun SetupRoute(
         refresh = {
           launchFailed = false
           coordinator.resume()
+        },
+        copyDiagnosticCommand = {
+          val command = diagnosticCommand?.command
+          diagnosticCopyState =
+            if (command != null && copyCommandToClipboard(context, "OpenClaw Gateway log command", command)) {
+              TerminalCommandCopyState.Copied
+            } else {
+              TerminalCommandCopyState.Failed
+            }
         },
       ),
     modifier = modifier,
@@ -238,6 +271,10 @@ internal fun SetupScreen(
           state = terminalCommand,
           onOpenSource = actions.openTerminalSource,
         )
+      }
+      state.diagnosticCommand?.let { diagnosticCommand ->
+        Spacer(modifier = Modifier.height(20.dp))
+        DiagnosticCommandPanel(state = diagnosticCommand)
       }
       if (state.progressItems.isNotEmpty()) {
         Spacer(modifier = Modifier.height(24.dp))
@@ -303,6 +340,18 @@ internal fun SetupScreen(
           text = nativeString(label),
           onClick = actions.runPrimaryAction,
           modifier = Modifier.fillMaxWidth(),
+        )
+      }
+      state.diagnosticCommand?.let {
+        ClawSecondaryButton(
+          text = nativeString("Copy log command"),
+          onClick = actions.copyDiagnosticCommand,
+          modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("copy-gateway-log-command"),
+        )
+        ClawTextButton(
+          text = nativeString("Open Terminal"),
+          onClick = actions.openTerminal,
+          modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("open-terminal-diagnostics"),
         )
       }
       state.terminalCommand?.let {
@@ -424,6 +473,76 @@ private fun TerminalCommandPanel(
     }
   }
 }
+
+@Composable
+private fun DiagnosticCommandPanel(
+  state: DiagnosticCommandUiState,
+  modifier: Modifier = Modifier,
+) {
+  Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Text(
+      text = nativeString("Gateway log command"),
+      style = ClawTheme.type.caption,
+      color = ClawTheme.colors.textMuted,
+    )
+    Text(
+      text = nativeString("If retrying still fails, run this command in Terminal to view the Gateway log."),
+      style = ClawTheme.type.caption,
+      color = ClawTheme.colors.textMuted,
+    )
+    Surface(
+      modifier = Modifier.fillMaxWidth().testTag("gateway-log-command"),
+      shape = RoundedCornerShape(ClawTheme.radii.row),
+      color = ClawTheme.colors.codeBg,
+      contentColor = ClawTheme.colors.codeText,
+      border = BorderStroke(1.dp, ClawTheme.colors.codeBorder),
+    ) {
+      SelectionContainer {
+        Text(
+          text = state.command,
+          style = ClawTheme.type.mono,
+          color = ClawTheme.colors.codeText,
+          modifier =
+            Modifier
+              .padding(horizontal = 14.dp, vertical = 12.dp)
+              .semantics { contentDescription = state.command },
+        )
+      }
+    }
+    when (state.copyState) {
+      TerminalCommandCopyState.Idle -> Unit
+      TerminalCommandCopyState.Copied ->
+        Text(
+          text = nativeString("Command copied"),
+          style = ClawTheme.type.caption,
+          color = ClawTheme.colors.success,
+        )
+      TerminalCommandCopyState.Failed ->
+        Text(
+          text = nativeString("Could not copy the command"),
+          style = ClawTheme.type.caption,
+          color = ClawTheme.colors.danger,
+        )
+    }
+  }
+}
+
+internal fun FirstRunFailure.diagnosticLogCommand(): String? =
+  when (this) {
+    is FirstRunFailure.GatewayPairing -> GATEWAY_LOG_DIAGNOSTIC_COMMAND
+    else -> null
+  }
+
+private fun copyCommandToClipboard(
+  context: android.content.Context,
+  label: String,
+  command: String,
+): Boolean =
+  runCatching {
+    val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return false
+    clipboard.setPrimaryClip(ClipData.newPlainText(label, command))
+    true
+  }.getOrDefault(false)
 
 internal fun bootstrapSourceUrl(commit: String): String {
   val normalized = commit.trim().lowercase()

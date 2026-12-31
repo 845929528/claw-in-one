@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="android_development_title">Android 開發</string>
+    <string name="android_development_connection">開發連線</string>
+    <string name="android_development_saved">配對已儲存。開啟無線除錯後，手機會在已允許的網路上自動重連。新聊天無需重新配對。</string>
+    <string name="android_development_wireless_help">無線除錯幫助</string>
+    <string name="android_development_hide_wireless_help">收起無線除錯幫助</string>
+    <string name="android_development_network_title">一次允許當前網路</string>
+    <string name="android_development_network_body">使用你信任的 Wi-Fi 時，在系統無線除錯彈窗中勾選「始終允許在此網路上進行除錯」，再點「允許」。系統會記住當前網路；更換網路時可能再次詢問。連接埠變化無需重新授權。</string>
+    <string name="android_development_offline">手機連線已斷開</string>
+    <string name="android_development_offline_hint">配對仍然保留。開啟 Wi-Fi 和無線除錯後，可自動恢復連線。也可以先點「重新連線」，無需立即填寫地址。</string>
+    <string name="android_development_manual">手動輸入地址</string>
+    <string name="android_development_hide_manual">收起手動連線</string>
+    <string name="android_development_manual_hint">填寫「無線除錯」頁面上的 IP 地址和連接埠，不是配對碼彈窗裡的連接埠。無需新的配對碼。</string>
+    <string name="android_development_address_placeholder">IP 地址:連接埠</string>
+    <string name="android_development_address">裝置地址</string>
+    <string name="android_development_connect_address">連線此地址</string>
+    <string name="android_development_developer_options">開啟開發者選項</string>
+    <string name="android_development_pair_once">手機只需配對一次</string>
+    <string name="android_development_pair_steps">1. 開啟「無線除錯」，點「使用配對碼配對裝置」。\n2. 保持系統配對彈窗開啟，下拉通知欄。\n3. 在「配對此手機」通知中回覆 IPv4 地址和配對碼，中間用空格分隔。</string>
+    <string name="android_development_start_pairing">開始配對</string>
+    <string name="android_development_forget">忘記開發連線</string>
+</resources>

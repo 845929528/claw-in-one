@@ -1,0 +1,616 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="native_2520d176c0b797f9" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"+%1$s / −%2$s"</string>
+    <string name="native_82654a3a590a68b8" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已使用 %1$s%%"</string>
+    <string name="native_769a190270490641" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"%1$s / %2$s MB · %3$s%%"</string>
+    <string name="native_53bd3b2bf92c799c" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法安裝 %1$s"</string>
+    <string name="native_9cdbe41596516350" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"10.0.0.2:12345 123456"</string>
+    <string name="native_5335d6e9696b7265" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已選擇的 Skill 不再可用。請移除後繼續。"</string>
+    <string name="native_cf1fc980b39c677c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"訪問方式需要處理"</string>
+    <string name="native_d87cdf8aa30447b1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已確認"</string>
+    <string name="native_c2d1e79ec9be9fb7" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"將 %1$s 新增到聊天輸入框"</string>
+    <string name="native_32090f801c8792d0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"設定 AI 需要管理員許可權。"</string>
+    <string name="native_1118d311545c8880" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"智慧體覆蓋"</string>
+    <string name="native_11fb682be0a0233d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"AI"</string>
+    <string name="native_fdc6a595ad9adaaf" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"AI 訪問"</string>
+    <string name="native_b8ce7e99cb85c969" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"AI 與模型"</string>
+    <string name="native_a34608662a618ee9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"AI 已就緒"</string>
+    <string name="native_5ee6097498602aa7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線本機 Gateway 後將繼續 AI 設定。"</string>
+    <string name="native_884396bfea7941e1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"AI 設定需要處理"</string>
+    <string name="native_3394fd5088983e0a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"AI 驗證未完成。"</string>
+    <string name="native_5b39b36a695a44ad" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"允許 AI 在需要時檢視並操作 Android。"</string>
+    <string name="native_1508190d5184e5c8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"允許通知，以便在輸入配對資訊時保持配對對話方塊開啟。"</string>
+    <string name="native_1e42ecc7133df999" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"允許 OpenClaw 本機連線"</string>
+    <string name="native_1bb201d188352e9b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已允許"</string>
+    <string name="native_d1fc488076b4a733" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"允許的模型"</string>
+    <string name="native_d8c8d201a7bc7e58" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 訪問"</string>
+    <string name="native_6e4ce1b3c38d3cfc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 構建環境"</string>
+    <string name="native_e714a18f5f294ccc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 無法完成該操作。請檢查當前設定後重試。"</string>
+    <string name="native_6845c40df3c34d26" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 開發環境需要處理"</string>
+    <string name="native_9f33eca278e39792" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 開發環境設定"</string>
+    <string name="native_64881f8a5eadd404" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 開發工具不可用"</string>
+    <string name="native_ca342854d3b55250" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 裝置連線"</string>
+    <string name="native_b8f44babf1e5cf94" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 裝置連線不可用"</string>
+    <string name="native_81ec8c1c71499727" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 裝置執行環境"</string>
+    <string name="native_3e9ba0dae0ba832e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 未提供一致的 Linux 環境資訊。返回應用後請重新檢查。"</string>
+    <string name="native_22ab1dbdcfe3ef6e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 未提供足夠的資訊。返回應用後請重新檢查。"</string>
+    <string name="native_d8a777a67c51179a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 下載目錄不可用。請檢查裝置儲存空間後重試。"</string>
+    <string name="native_e39b382edc84430e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Kotlin"</string>
+    <string name="native_4ed8a25f9c266c99" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Kotlin 開發"</string>
+    <string name="native_8d6c86d28a9412b5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Native"</string>
+    <string name="native_3a5adbadad1b9d6b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Native 開發"</string>
+    <string name="native_77acac72a00c1a9a" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android NDK %1$s"</string>
+    <string name="native_8cf463031a4575c5" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 平臺 %1$s"</string>
+    <string name="native_d86d3b6aecbc78b2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 報告的 Linux 環境資訊不一致。重啟或系統更新後請重新檢查。"</string>
+    <string name="native_bcae9171a255079a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android SDK"</string>
+    <string name="native_dd1d1b2767618184" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android 工具不可用"</string>
+    <string name="native_1485b25a840d1095" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Use"</string>
+    <string name="native_4942a6b7c8c7b861" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此手機上的 Android Use 已發生變化。核准更新後的能力，Chat 才能繼續使用。"</string>
+    <string name="native_0b1f847e17b80b01" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Use 已結束"</string>
+    <string name="native_82dfb3fe3004398c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Use 已在執行"</string>
+    <string name="native_0845e9b8bc15ab1e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Use 正在操作"</string>
+    <string name="native_d4ce49f1559dbd9c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Use 正在等待"</string>
+    <string name="native_3dc4e9c75486fe00" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Android Use 需要處理"</string>
+    <string name="native_bc3de8c7077d7339" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 正在執行另一次重啟。"</string>
+    <string name="native_a8ff920b4a6f66eb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"另一個 OpenClaw 設定正在進行。請先完成或取消後重試。"</string>
+    <string name="native_b2a3aa602762a782" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"回答"</string>
+    <string name="native_16f0ee47f993d627" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"API key"</string>
+    <string name="native_0d04bfeb7d64b71c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"App"</string>
+    <string name="native_8dfc47821655b239" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"App 連線需要處理"</string>
+    <string name="native_6479c18550e1a252" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在應用 AI 設定"</string>
+    <string name="native_7ffa3a109f432b4b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在應用設定"</string>
+    <string name="native_d51e654ad2de09a8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在應用設定…"</string>
+    <string name="native_cebb5a34d12621c0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在應用所選模型…"</string>
+    <string name="native_6d0ca72102dfcb44" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"核准 Terminal 中 OpenClaw 的連接埠轉發請求，然後返回此處重試。該連接埠只會在本裝置上開放。"</string>
+    <string name="native_a497d9aba524b0dc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"認證設定覆蓋"</string>
+    <string name="native_85d7235317e76f4d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"授權 Android Use"</string>
+    <string name="native_405430d7dba5f7ff" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"授權此手機"</string>
+    <string name="native_d817be13a8de129b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法準備 Bootstrap"</string>
+    <string name="native_a25c8e791f22167e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Bootstrap 協議"</string>
+    <string name="native_8858bb8f7e359f46" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Bootstrap 已啟動"</string>
+    <string name="native_0ff61e383e393718" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"使用固定版本的原生 ARM64 Flutter 和 Dart 工具鏈構建 Android 應用。"</string>
+    <string name="native_d79dfc5e6f1b2a37" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"使用固定版本的 NDK、CMake 和 Vulkan 模板構建 ARM64 Android 應用。"</string>
+    <string name="native_07c33a5590f2e414" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"使用受限的 Node API 服務為 Android Chrome 構建 React 和 TypeScript 前端。"</string>
+    <string name="native_fb34d53a5799f86b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"使用固定版本的 React Native、Developer Node 和 Hermes 構建獨立 ARM64 Android 應用。"</string>
+    <string name="native_6e6af0d46a1ad735" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 內建能力"</string>
+    <string name="native_e641df9e990ee777" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法連線 ClawHub。請檢查網路連線後重試。"</string>
+    <string name="native_c0bf75bd78bf9572" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"更改"</string>
+    <string name="native_0d52a46062ccc5e4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在更改預設模型"</string>
+    <string name="native_76e1ea0e95dbf787" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"聊天詳情"</string>
+    <string name="native_09c3e4caec5cfb04" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"聊天名稱"</string>
+    <string name="native_6e30461935748f53" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法更改聊天名稱，請重試。"</string>
+    <string name="native_d32044524174b97b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"聊天選項"</string>
+    <string name="native_110f70a75f47e0d7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ChatGPT 登入要求 Linux 環境能夠訪問 OpenAI。請檢查其網路或代理後重試。"</string>
+    <string name="native_64a7478a3aac40f1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"檢查 Preview"</string>
+    <string name="native_ebb4b987190f8aee" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請檢查連線後重試。"</string>
+    <string name="native_502e326ce032d102" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"繼續之前，請先檢查本機執行環境狀態。"</string>
+    <string name="native_56a02cc9ad92c6c1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"檢查配對資訊"</string>
+    <string name="native_20505ae18f100fa9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"繼續前請先檢查任務狀態。"</string>
+    <string name="native_2942e787a95cbec4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"檢查 VScreen"</string>
+    <string name="native_0efd92a335901ac9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"檢查時間"</string>
+    <string name="native_4d1cb55c16f56fad" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查 %1$s"</string>
+    <string name="native_031254b6821abc1e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查開發元件"</string>
+    <string name="native_7ab8ee1e7e345b66" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查設定"</string>
+    <string name="native_2b0ed71bd135e28c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查設定…"</string>
+    <string name="native_2c79189604a012a0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查 Flutter"</string>
+    <string name="native_ddff25776ce5de57" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查 Supervisor"</string>
+    <string name="native_d3cf4320225d8136" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查本機 Gateway"</string>
+    <string name="native_c44915fb57ef1a15" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查新的 OpenClaw 例項"</string>
+    <string name="native_2bb5196e207dcb04" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查手機…"</string>
+    <string name="native_f07e634f4c634d92" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查 Preview 顯示…"</string>
+    <string name="native_b2e37bb06c1f7d25" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查所選元件"</string>
+    <string name="native_d0b29c80e0626df4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查這臺裝置"</string>
+    <string name="native_ec963ffc911b8401" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在檢查…"</string>
+    <string name="native_78a7ab5e314ab1a5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"選擇模型"</string>
+    <string name="native_5265b4fca97f8c04" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"選擇一個起點，或直接描述你的想法。"</string>
+    <string name="native_1c0bd7b35d7dd4e8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"選擇 AI 使用方式"</string>
+    <string name="native_437d3e0d34579dec" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"選擇要安裝到私有 Linux 環境中的工具。完成設定後即可連線 AI 模型。"</string>
+    <string name="native_443373ad0b9d685d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Chromium"</string>
+    <string name="native_a2019fe71279ebb5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawHub"</string>
+    <string name="native_c83f43b4a448f76f" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawHub 正忙。請在 %1$s 秒後重試。"</string>
+    <string name="native_8a06d5fe50cb971a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawHub 正忙。請稍後重試。"</string>
+    <string name="native_c12b7414d48e1dac" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawHub 不可用（HTTP %1$s）。"</string>
+    <string name="native_c879f8647e54fbf4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawHub 返回了無效響應。"</string>
+    <string name="native_595b8d46a4da0c48" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne %1$s（%2$s）"</string>
+    <string name="native_ea20bca9f1274ea7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 無法連線 Supervisor。請再次檢查，或開啟系統 Terminal 檢視 Linux 環境。"</string>
+    <string name="native_0a29a0a700400162" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 無法釋出一次性 Bootstrap。請檢查裝置儲存空間後重試。"</string>
+    <string name="native_f9807fc1a4b27e40" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 無法驗證本機服務。請確認 Linux 正在執行後重試。"</string>
+    <string name="native_5e801bdbc23e774d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 無法驗證一次性設定。請準備新的 Bootstrap 後重試。"</string>
+    <string name="native_441bc7c2d32eaee3" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 介面 · %1$s"</string>
+    <string name="native_5b7eb6866bf66dab" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 是基於 OpenClaw 的獨立專案。"</string>
+    <string name="native_a2e3b65b590b6271" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 正在檢查手機上的本機服務，完成後再開啟 Chat。"</string>
+    <string name="native_2c91360f0bd1c945" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 正在檢查私有 Android 開發連線。"</string>
+    <string name="native_48bfe98eb05b7da1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 正在確認 Android Linux 環境是否可用。"</string>
+    <string name="native_c6371e5eb4da98fd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 正在建立與 Linux 環境的一次性私有連線。"</string>
+    <string name="native_261b819c64a71c32" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 正在與本機 Gateway 建立私有連線。"</string>
+    <string name="native_011d2a32ffe14a3b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 正在準備安全的本機服務交接。"</string>
+    <string name="native_1d0842b050debf3d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 已就緒"</string>
+    <string name="native_8342c2d37293375d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 正在恢復當前登入步驟。"</string>
+    <string name="native_ad15902e7cba85d0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 的本機 Linux 開發環境需要 ARM64 裝置。"</string>
+    <string name="native_2c6e7a1b0d72cf4d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 需要 Android 15 或更高版本，並且系統提供 Linux 環境。"</string>
+    <string name="native_8ce5486250b57a1c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 設定"</string>
+    <string name="native_296085dda1b08fe0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"ClawInOne 將驗證私有 Android 工具是否重新連線到這臺手機。"</string>
+    <string name="native_16e346ada166a432" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"新的 Gateway 例項就緒後，ClawInOne 將繼續設定。"</string>
+    <string name="native_5137c8760c941186" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"安全"</string>
+    <string name="native_7063440335590b37" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"CLI 後端"</string>
+    <string name="native_a13cc6cba468567e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"CLI 命令"</string>
+    <string name="native_7d8ab368210c5ae8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"關閉預覽"</string>
+    <string name="native_2da15e4dad77d43f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"關閉設定"</string>
+    <string name="native_08599e4fc69c0d6e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"關閉 VScreen"</string>
+    <string name="native_96b2699668afd4c7" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"CMake %1$s"</string>
+    <string name="native_b322b65227bc3ec9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已收起"</string>
+    <string name="native_9277cd050d5c3614" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"補全模型"</string>
+    <string name="native_aa78976e2ce770e2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"元件已就緒"</string>
+    <string name="native_73712234a32ced3d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"元件不可用"</string>
+    <string name="native_c174a9afa1e3719f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"輸入選項"</string>
+    <string name="native_9042eee05ef65895" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在設定本機 Gateway"</string>
+    <string name="native_379be4376ece3103" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線 AI 模型"</string>
+    <string name="native_41f0a9b065c5ec57" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線 OpenClaw 後，再次檢查專案工作區。"</string>
+    <string name="native_99a02ddccd9a2e4a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線 Gateway 以檢查此 Plugin。"</string>
+    <string name="native_8023f8bfd6d29090" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線 Gateway 以載入 Plugin。"</string>
+    <string name="native_3c6800da0aae4fa0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線 Gateway 以搜尋 ClawHub Plugin。"</string>
+    <string name="native_7e89af1393267e38" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線本機服務"</string>
+    <string name="native_a3d0fc0e576fddc4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線已驗證的手機，用於應用交付和 VScreen。"</string>
+    <string name="native_7c4c793a874754aa" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線此手機"</string>
+    <string name="native_e0ddf7a6cd208571" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"將此手機連線到本機開發執行環境，用於應用交付和 VScreen。"</string>
+    <string name="native_9e6e2be6c06edb4b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在連線 App"</string>
+    <string name="native_9e3fab0a2cd5afea" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在連線本機服務"</string>
+    <string name="native_1c0cf6b4577637a2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在連線 AI 設定…"</string>
+    <string name="native_5a5eb5a13b4f00c2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在連線 OpenClaw"</string>
+    <string name="native_0794f42305359729" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在連線此手機…"</string>
+    <string name="native_a6e600a10fede40f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"上下文"</string>
+    <string name="native_3ad86c4816ad0234" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"上下文 · 已使用 %1$s%%"</string>
+    <string name="native_31fbef162594de01" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"繼續"</string>
+    <string name="native_54f19947592ebdfd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"使用 ChatGPT 繼續"</string>
+    <string name="native_ff5f8ab647a94374" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"不安裝 %1$s 並繼續"</string>
+    <string name="native_0738c7aa32f64383" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"不安裝此能力並繼續"</string>
+    <string name="native_3a250107420c1539" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在繼續設定…"</string>
+    <string name="native_0488acc63d8b5135" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"契約"</string>
+    <string name="native_f1a9a6ac157dc7df" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"對話訪問"</string>
+    <string name="native_9a01feecae675f2f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"複製命令"</string>
+    <string name="native_b8e7644a03d09624" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"複製診斷資訊"</string>
+    <string name="native_14c399af8ca09647" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"複製紀錄命令"</string>
+    <string name="native_282e5535b47ec5dd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"複製修復命令"</string>
+    <string name="native_f0f755afea88944b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"複製回覆"</string>
+    <string name="native_33106a66d0568d64" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"核心 Runtime · 約 120 MB"</string>
+    <string name="native_db703329edd3477d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法授權 Android Use。請檢查本機環境後重試。"</string>
+    <string name="native_e4bcff1c9a22620e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法取消此設定工作階段。"</string>
+    <string name="native_025ea233e7ea5cdb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法更改預設模型。"</string>
+    <string name="native_72a6020f57c2cab3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法繼續此設定步驟。"</string>
+    <string name="native_a70ef9447420334c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法複製命令"</string>
+    <string name="native_4131706f801df287" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法檢查此 Plugin。"</string>
+    <string name="native_3a37c2a781077f41" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法載入 AI 模型。"</string>
+    <string name="native_01a93c58bd87ac9c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法載入 AI 設定選項。"</string>
+    <string name="native_f1225286fc817e6b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法載入 Plugin。"</string>
+    <string name="native_bf57dc5b91b86f2e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法載入 Plugin 能力審查。"</string>
+    <string name="native_37c8b23e28ec17fd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法載入此設定步驟。"</string>
+    <string name="native_447bc194be2a1452" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法開啟瀏覽器，請重試。"</string>
+    <string name="native_f909010d74711b6d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法保留此設定工作階段，請重試。"</string>
+    <string name="native_1a6dcb0f1dbfae1f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法重新整理 Plugin 目錄。請重新連線後重試。"</string>
+    <string name="native_ab7aed227d545b26" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法搜尋 ClawHub Plugin。"</string>
+    <string name="native_7eebef07cd9e1dd5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法開始此設定步驟。"</string>
+    <string name="native_71bb4bfbead4618d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"使用固定版本的原生 ARM64 Godot 和匯出模板建立可互動的 3D Android 遊戲。"</string>
+    <string name="native_fa67e4d0dae58c3c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"建立專案"</string>
+    <string name="native_c79ed9492e3c1719" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在建立…"</string>
+    <string name="native_60acc53f13a5d1bf" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"深色"</string>
+    <string name="native_ea41ce78ec474bbb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Debian 已連線"</string>
+    <string name="native_dc56dd2687a38aaf" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已宣告"</string>
+    <string name="native_3840d9d29421c46c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"預設模型"</string>
+    <string name="native_9c24f45a7ea9e466" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開發版"</string>
+    <string name="native_b5da301ab16e4247" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開發環境"</string>
+    <string name="native_005e2e6ea55db249" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Developer Node %1$s"</string>
+    <string name="native_85acd1818e25db70" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開發者選項已關閉"</string>
+    <string name="native_6ad139fdc6cac4a4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開發環境已就緒"</string>
+    <string name="native_4df2c9a932900e6b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開發元件已就緒"</string>
+    <string name="native_e8e6bc013bc95a29" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開發連線不可用"</string>
+    <string name="native_8addd631aabb5041" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開發環境"</string>
+    <string name="native_48c2281d5652a6dc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開發技術棧"</string>
+    <string name="native_6ba0bdeccb426d7b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"裝置"</string>
+    <string name="native_ae58aa7330e0ccbc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"裝置能力"</string>
+    <string name="native_8cf745e55e22bc67" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法確認裝置相容性"</string>
+    <string name="native_ef44ccbb890b05e1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"裝置需要處理"</string>
+    <string name="native_cfa8d09c323fd520" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"DevKit"</string>
+    <string name="native_fb7bdec372eeef3f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在停用…"</string>
+    <string name="native_37b345555d7ea6c1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在下載"</string>
+    <string name="native_aea64410d3e2a9d4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在下載開發元件"</string>
+    <string name="native_dc138cce68c398ba" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在下載 Flutter"</string>
+    <string name="native_387a5a7e6daceec7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在下載所選元件"</string>
+    <string name="native_2922ffdb60a34fd6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟 Linux 開發環境。無需 USB 除錯；無線除錯將在稍後設定。"</string>
+    <string name="native_e22c24238eb035dd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在啟用…"</string>
+    <string name="native_771319cf1e8c1c64" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請先輸入 API key 或 token。"</string>
+    <string name="native_c97006ea9ed83e9c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"進入 Chat"</string>
+    <string name="native_5f1fd0586c0538fc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"輸入配對資訊"</string>
+    <string name="native_9e471951a1b4106e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"執行環境"</string>
+    <string name="native_e72d5d8d0b167d21" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已展開"</string>
+    <string name="native_0f04ab16e24ad491" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"%1$s 分鐘後過期"</string>
+    <string name="native_0441b4a72916388a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已明確允許"</string>
+    <string name="native_2f1bba53d9a99012" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已明確拒絕"</string>
+    <string name="native_f281a34a3982ada5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"完成首個 Workspace Chat 的建立"</string>
+    <string name="native_41913a91143e3cc7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"完成預覽"</string>
+    <string name="native_bc01ae77f37cf304" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"完成設定"</string>
+    <string name="native_6e06d26442b0e405" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在完成設定…"</string>
+    <string name="native_47e17128395595fb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在完成…"</string>
+    <string name="native_c903759742b75021" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Flutter"</string>
+    <string name="native_80f9ccd1bc6ff135" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Flutter Android 開發"</string>
+    <string name="native_7abbe4dfdb2b443e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Flutter 開發"</string>
+    <string name="native_402d3d54d1747b30" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Flutter 已就緒"</string>
+    <string name="native_3d4c4196f4fef3e6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Flutter SDK"</string>
+    <string name="native_f6652b95c216acf3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Flutter、原生 ARM64 Dart、Android 構建元件和 NDK · 約 4–5 GB"</string>
+    <string name="native_b5f861de55b29c2a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"忘記開發連線？"</string>
+    <string name="native_f935bf31caf8e3a9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在忘記…"</string>
+    <string name="native_b2e2516d28f59310" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Gateway 未能啟動"</string>
+    <string name="native_18a0b407b99ee1c7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Gateway 紀錄命令"</string>
+    <string name="native_c910d474dcd724bf" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"通用"</string>
+    <string name="native_711631d8b138a7e9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"GitHub 原始碼"</string>
+    <string name="native_69a1441758fc8aa7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Godot 4.7.2 ARM64 和 Android 匯出模板 · 約 1.4 GB"</string>
+    <string name="native_b9a1e14ddbec1f83" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Godot Android"</string>
+    <string name="native_e02977950d7fb32b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Godot Android 開發"</string>
+    <string name="native_1c75f8e75c21ae89" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Godot Android 匯出模板"</string>
+    <string name="native_769a2cab071a5b54" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Godot Engine %1$s"</string>
+    <string name="native_5aed382b44c6858c" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Gradle %1$s"</string>
+    <string name="native_d412a062620ef57b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Hooks"</string>
+    <string name="native_56d6f32151ad8474" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"HTTP"</string>
+    <string name="native_c3d80a4ed901ee05" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"https://example.com/mcp"</string>
+    <string name="native_14186e1c74948861" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"如果無法自動發現，請輸入「無線除錯」頁面顯示的地址。"</string>
+    <string name="native_dfcde9c3d56a8a42" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"如果重試後仍然失敗，請在 Terminal 中執行此命令檢視 Gateway 紀錄。"</string>
+    <string name="native_8777e3a9e3ec54a0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"不相容"</string>
+    <string name="native_cc7c7635efbef3a3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"在 Linux 中安裝 Chromium、ADB、VScreen 支援、Node 和 OpenClaw。"</string>
+    <string name="native_239b191b03914c53" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"安裝執行環境"</string>
+    <string name="native_8c1194703ae138c6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請在「本機環境」中安裝或修復可選的 Android 開發工具包，然後再次檢查。"</string>
+    <string name="native_cd8121009dfdca6a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"安裝所選工具"</string>
+    <string name="native_0062ba68caa63a07" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"按需安裝固定版本的 Kotlin、Compose 和 Android 構建工具鏈。"</string>
+    <string name="native_c1454f89fe4d198d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"離開 ClawInOne 後，安裝仍會安全繼續。"</string>
+    <string name="native_24484322236c40eb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在安裝開發元件"</string>
+    <string name="native_a72c838d26b7f93d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在安裝 Flutter"</string>
+    <string name="native_42706ce40b4d875b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在安裝本機服務"</string>
+    <string name="native_771e34f96463d3df" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在安裝 Runtime"</string>
+    <string name="native_31337f36dc366323" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在安裝所選元件"</string>
+    <string name="native_530bcc355f0a3cd6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在安裝…"</string>
+    <string name="native_ad5ea6aae7ca18f5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"完整性"</string>
+    <string name="native_393377249d738e25" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"完整性型別"</string>
+    <string name="native_96c34a0719eb565c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無效"</string>
+    <string name="native_8338ddee6062bfb1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"設定無效"</string>
+    <string name="native_b0e8a1a232e84ce9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"JDK 21、Android SDK 37、Kotlin 和 Compose · 約 2–3 GB"</string>
+    <string name="native_ff74d7fa5a234fc5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"保持 Android 配對對話方塊開啟，然後在此回覆其中的地址和配對碼。"</string>
+    <string name="native_fdce8a976eae6f22" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"保持 Android 配對對話方塊開啟。"</string>
+    <string name="native_05a57adce3e083f2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Kotlin Android 開發"</string>
+    <string name="native_6e1e22c81cf22156" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Kotlin 工具、此手機和 Preview 已驗證。正在開啟新 Chat。"</string>
+    <string name="native_80e2566381196661" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Kotlin 工具、此手機和 Preview 已驗證。正在開啟「新建專案」。"</string>
+    <string name="native_d3f4f474fd62e2d1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Kotlin 工具、此手機和 VScreen 已驗證。正在開啟「新建專案」。"</string>
+    <string name="native_fd1c91bdd07c6d26" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"語言模型"</string>
+    <string name="native_dbcd5e7bb7a0f538" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"淺色"</string>
+    <string name="native_4828e60247c1636f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Linux"</string>
+    <string name="native_d99502da46b3e36e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Linux 開發環境已關閉"</string>
+    <string name="native_a206461da074ab1e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Linux 需要處理"</string>
+    <string name="native_660ab25bf5ab0990" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Linux 設定在「%1$s」階段停止（退出碼 %2$s）。"</string>
+    <string name="native_f65ddc1ff37bb18e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"實時預覽"</string>
+    <string name="native_ba8952efb4235257" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"實時預覽已結束"</string>
+    <string name="native_54a4cbf747abe9f8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"實時預覽不可用"</string>
+    <string name="native_f11b9ad07823a2b2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"實時預覽。開啟全屏"</string>
+    <string name="native_c9382e2ebe6e6f7f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"實時預覽。恢復"</string>
+    <string name="native_65d806aaee34e425" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在載入可用登入方式…"</string>
+    <string name="native_21ac9e3a27f3c348" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在從 OpenClaw 載入模型…"</string>
+    <string name="native_a5986e5e04f8f27f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在載入專案"</string>
+    <string name="native_fc24414b308ff6a4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在載入審查…"</string>
+    <string name="native_ba3bbbe10d8bef66" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在載入…"</string>
+    <string name="native_9b08984b3b3f6bf9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機命令"</string>
+    <string name="native_3762edbf57284c21" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機環境"</string>
+    <string name="native_20b98321b3a1909d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機連接埠不可用"</string>
+    <string name="native_69fd827a91bd2931" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機執行環境"</string>
+    <string name="native_e0a8d2fdd0d6809d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機服務不可用"</string>
+    <string name="native_5a23444828db654a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"管理"</string>
+    <string name="native_2b2fee11ba3315e2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"管理 AI 訪問方式和預設模型。"</string>
+    <string name="native_b2fae32fcb75c153" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"由 DevKit 管理"</string>
+    <string name="native_22a7559f09bf8f82" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"MCP server"</string>
+    <string name="native_c3963aedaac6c83c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"記憶"</string>
+    <string name="native_d90ac1c067691077" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"縮小 VScreen"</string>
+    <string name="native_e87ce926a77f4068" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"模型 · %1$s"</string>
+    <string name="native_d29578d4fff831aa" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"模型覆蓋"</string>
+    <string name="native_f8d46c2570e70736" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"更多操作"</string>
+    <string name="native_35b3145b03b00dc4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"名稱已存在，請換一個。"</string>
+    <string name="native_24633bc0a768ee97" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"命名並建立此專案"</string>
+    <string name="native_98e890e0517af324" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"NDK、CMake 和 ARM64 Vulkan 模板 · 約 2 GB"</string>
+    <string name="native_7cf56e8e701ac618" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"需要授權"</string>
+    <string name="native_679766b52076e824" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"需要授權"</string>
+    <string name="native_4ed3689d9d350f08" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"需要修復"</string>
+    <string name="native_6526cf82b9741581" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"在 %1$s 中新建 Chat"</string>
+    <string name="native_6f8d17646237f4f6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"新建專案"</string>
+    <string name="native_545344acec2a78ba" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"下一頁"</string>
+    <string name="native_27e7713cfeff4403" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"沒有匹配的對話"</string>
+    <string name="native_dcac648cae8c2341" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"沒有匹配的專案或 Chat"</string>
+    <string name="native_f83c806522865605" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"還沒有專案"</string>
+    <string name="native_03dd642570444ed0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"沒有最近的對話"</string>
+    <string name="native_b5b9919d22a96ba2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"暫無可用 Skill"</string>
+    <string name="native_2b54cb590dc70aa7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"未找到 Skill"</string>
+    <string name="native_f309cee3735bc27e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此 AI 訪問方式暫無可用模型。"</string>
+    <string name="native_c54da83e4f5f39af" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Node %1$s"</string>
+    <string name="native_d177cdc09a4ea3f3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"未安裝"</string>
+    <string name="native_15133907259330da" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"未驗證"</string>
+    <string name="native_1f579cdb9ebd32e5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"只有一次性開發配對流程需要通知許可權。"</string>
+    <string name="native_768908e20c0750ac" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"通知不可用"</string>
+    <string name="native_7403888634b68dcb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"一次性本機服務設定"</string>
+    <string name="native_218a8bc874925467" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"用於將 Linux 開發環境與此手機配對的一次性提示。"</string>
+    <string name="native_61783cbd7decda10" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟「關於手機」"</string>
+    <string name="native_56ca98d10502ed54" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟「關於手機」，找到版本號並連續點按七次。Android 確認開發者模式後返回此處。"</string>
+    <string name="native_9ac1dcbbb61e5fb6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟活動 Chat"</string>
+    <string name="native_b84a7dc03e31fe5f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟瀏覽器"</string>
+    <string name="native_8ec023a95c6dbe49" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟開發者選項"</string>
+    <string name="native_6d7cc6c260b0f6f8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟執行環境"</string>
+    <string name="native_1bc4b3fa49d602ed" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟首次設定預覽"</string>
+    <string name="native_1f946d66362b3c61" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟許可證"</string>
+    <string name="native_c6885c8ebcb22d11" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟通知設定"</string>
+    <string name="native_2e1e6c58f22b2505" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟系統更新"</string>
+    <string name="native_ae088e1416176bb9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟 Terminal"</string>
+    <string name="native_d0d7e00e1d50a771" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟全域性可互動 Android 螢幕。"</string>
+    <string name="native_2eabc8d74697b819" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟 VScreen"</string>
+    <string name="native_f37e18021a4a90b9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開源宣告"</string>
+    <string name="native_7d3194f79e645c42" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenAI"</string>
+    <string name="native_6acd038e51c5158f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 激活了另一個模型。"</string>
+    <string name="native_04ffdd5433049c61" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 已完成設定，但未啟用模型。"</string>
+    <string name="native_6ea859adf278f051" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 已完成登入，但未啟用模型。"</string>
+    <string name="native_544e71a572e9687d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法連線 OpenClaw"</string>
+    <string name="native_0f3bf38114434a1f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 無法安排此次重啟。"</string>
+    <string name="native_57b445208a023c2c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 未提供預設 Agent。"</string>
+    <string name="native_7d200226dcb24a14" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 執行環境"</string>
+    <string name="native_125e3dbef6b01fb2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 在 Linux 內執行正常，但 Android 無法訪問轉送連接埠。請先重新連線；也可以在系統 Terminal 中檢查連接埠轉發設定。"</string>
+    <string name="native_1a083e4cccc56978" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 未執行"</string>
+    <string name="native_a213028b54cb592d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 已離線"</string>
+    <string name="native_8f34b79a81197e43" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 已恢復就緒"</string>
+    <string name="native_21ba13e4a15b9645" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 在 Linux 內已就緒，ClawInOne 正在等待本機轉送連接埠。"</string>
+    <string name="native_00e8f870b2f6d9cb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 正在釋放當前任務。"</string>
+    <string name="native_cd0d7b819ac2c61c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 正在測試所選模型。"</string>
+    <string name="native_b53b41bedef54ece" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 需要處理"</string>
+    <string name="native_67074005627239af" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 已離線"</string>
+    <string name="native_693c59cab77ed329" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"一臺 Android 裝置上的 OpenClaw"</string>
+    <string name="native_c5ad45a54bbca55b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"一臺 Android 裝置上的 OpenClaw。"</string>
+    <string name="native_f6e6fea670efdb1a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 配對失敗"</string>
+    <string name="native_eca81a15f2ce8864" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 配對已就緒"</string>
+    <string name="native_39720a8628138803" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 已重啟，但無法驗證 Plugin 狀態。請重新整理後重試。"</string>
+    <string name="native_fc281b474555fba5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw Runtime"</string>
+    <string name="native_43078805dcd7279c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"需要更新 OpenClaw"</string>
+    <string name="native_23790294a39b9c7f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 驗證了另一個預設模型。"</string>
+    <string name="native_945c52d588cbe81d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw 將刪除其私有 ADB 憑據。下次連線時 Android 會要求新的配對碼。"</string>
+    <string name="native_f06b2e32f610b481" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在開啟新 Chat。"</string>
+    <string name="native_59be71333c960fd0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"可選"</string>
+    <string name="native_93ad68a701dd09d2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"可選展示暫不可用"</string>
+    <string name="native_f97e9da0e3b879f0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"其他"</string>
+    <string name="native_9c057c423ace494d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"其他登入方式"</string>
+    <string name="native_b0545ee3486b14f4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新配對"</string>
+    <string name="native_774169de383a5efb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新配對 ClawInOne"</string>
+    <string name="native_77e7ace33f1ad0ce" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新配對此 App"</string>
+    <string name="native_8f85ec9dced65a7c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"配對此手機"</string>
+    <string name="native_9d0e62d23d8c753e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在配對此手機…"</string>
+    <string name="native_0ab6490feae09679" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"配對未完成"</string>
+    <string name="native_ec9f969d1008617a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在配對…"</string>
+    <string name="native_cb636fbbf5a463a6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"並行工具"</string>
+    <string name="native_63dceb8800b2dd4a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"手機"</string>
+    <string name="native_bd80ee721df3f50c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"手機已離線"</string>
+    <string name="native_3c757ae9dda952a7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"首選"</string>
+    <string name="native_fa71d7e44cb2513b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"準備 ClawInOne"</string>
+    <string name="native_43002d98132b1b2e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"準備 OpenClaw"</string>
+    <string name="native_7c8da1973e301aa4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在準備 ClawInOne"</string>
+    <string name="native_3ca72c4b95b19c21" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在準備 Linux"</string>
+    <string name="native_ea850e67c122b395" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在準備 OpenClaw"</string>
+    <string name="native_4d24a2f29a7fbaf0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在準備修復命令…"</string>
+    <string name="native_46c47bcfcae70732" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在準備安全交接"</string>
+    <string name="native_120de9abd0a28650" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在準備安全設定"</string>
+    <string name="native_455db8f888136182" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在準備工作區…"</string>
+    <string name="native_5d1fa38bcf0d88ca" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在準備…"</string>
+    <string name="native_8555b87244e05302" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"預覽首次設定"</string>
+    <string name="native_127d58af8204c338" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Preview 已就緒"</string>
+    <string name="native_21ecde11a45c8c71" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"預覽正在更新"</string>
+    <string name="native_b5ad7b1322c33248" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Preview 需要處理"</string>
+    <string name="native_0560a8562a42bc88" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"僅供預覽，不會更改你的裝置。"</string>
+    <string name="native_9a285c788725c847" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"預覽已保留"</string>
+    <string name="native_40c32625ec4d427d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"上一頁"</string>
+    <string name="native_9859597853197476" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"專案"</string>
+    <string name="native_5f4743eff7e70c4f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"專案已建立"</string>
+    <string name="native_14ac12baa6f4278d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"暫時無法建立專案"</string>
+    <string name="native_0059f77ced778839" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"尚未確認專案建立結果"</string>
+    <string name="native_25498193b898195d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"專案名稱"</string>
+    <string name="native_065849549d0ad1f5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"專案名稱不能包含路徑分隔符或控制字元。"</string>
+    <string name="native_ab7651ff98f45f64" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請輸入專案名稱。"</string>
+    <string name="native_5f72219d3d9217b4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"專案名稱過長。"</string>
+    <string name="native_04e2a9728af75840" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"專案"</string>
+    <string name="native_b027ad47a6d84701" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"提示詞注入"</string>
+    <string name="native_1cd07be18aed5105" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React Native"</string>
+    <string name="native_d69f70db2058913c" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React Native %1$s"</string>
+    <string name="native_aaee1562aad6a522" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React Native Android 開發"</string>
+    <string name="native_8758fe6b0c6d0510" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React Native 開發"</string>
+    <string name="native_8c4793b0c1e684bd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React Native、Developer Node、Hermes、Gradle 和 Android NDK · 約 3–4 GB"</string>
+    <string name="native_ce0b748746595031" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React、TypeScript、Vite 和 Node API 服務 · 約 300 MB"</string>
+    <string name="native_72ed245d2cf11822" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"原因"</string>
+    <string name="native_a95f3744e7f9e9e8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請先重新連線，再更改此 Plugin。"</string>
+    <string name="native_e738c0527cdcffa8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請先重新連線，再重新整理 Plugin 目錄。"</string>
+    <string name="native_e9f0277b6d89a8b3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新連線此手機"</string>
+    <string name="native_81f88eee51001964" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新連線此手機，以建立新的 Android Use 授權請求。"</string>
+    <string name="native_7aaac55f860f161b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請先使用管理員許可權重新連線，再重啟 OpenClaw。"</string>
+    <string name="native_61ffa3f74a85e305" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在重新連線 OpenClaw"</string>
+    <string name="native_fb28d9b802fe1e1a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在重新連線 OpenClaw…"</string>
+    <string name="native_565c21e5a6d73338" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"需要重新整理"</string>
+    <string name="native_f92e2ad582c0e13f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在重新整理"</string>
+    <string name="native_1c0def7be0607b96" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在重新整理…"</string>
+    <string name="native_26e8d9b94b3a6d78" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"移除 Skill @%1$s"</string>
+    <string name="native_d4b09919ec929f15" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在移除…"</string>
+    <string name="native_26076241b3226d1d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新命名聊天"</string>
+    <string name="native_40aef98da2aaafc0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在重新命名…"</string>
+    <string name="native_0b9a187a0e4a4dad" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在渲染測試畫面…"</string>
+    <string name="native_70ad3b36debaeb72" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"修復 Android 開發環境"</string>
+    <string name="native_6f364ad28b3a2983" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"修復執行環境"</string>
+    <string name="native_344e28cd93eede82" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"修復或更新本機 OpenClaw 環境，然後再次檢查。"</string>
+    <string name="native_e687aab4d01ab981" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請先在 DevKit 中修復 OpenClaw 執行環境，然後再次檢查。"</string>
+    <string name="native_637fcfc398afa3f8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"進入 Chat 前，請修復必需的 Android 開發工具。"</string>
+    <string name="native_4a561219519aff15" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"回覆 IPv4 配對地址和六位配對碼，中間用空格分隔。"</string>
+    <string name="native_4850b174b713d88c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"必需"</string>
+    <string name="native_bad2c3e30304b751" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"必需環境"</string>
+    <string name="native_86cc6e5ec6a4573c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在重置連線…"</string>
+    <string name="native_fabf8544d694d4e5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重啟一次私有 ADB 連線，讓第一個開發 Chat 無需額外設定即可使用這臺手機。"</string>
+    <string name="native_6ac7c01d958adf15" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"恢復本機引擎連線，然後再次檢查。"</string>
+    <string name="native_3c707e7b2b3d3da7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重試 OpenClaw"</string>
+    <string name="native_3589264d76faa905" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"將 Android 預覽恢復為懸浮窗"</string>
+    <string name="native_360195ee4551b669" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"返回正在執行的 Chat"</string>
+    <string name="native_b590efdc075fb3d8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"返回 ClawInOne，使用新的配對碼重新開始。"</string>
+    <string name="native_dde35afef103efba" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請返回對應的 Chat，或先停止該任務再開始其他任務。"</string>
+    <string name="native_14ebe15a9147e50e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"審查已過期"</string>
+    <string name="native_9834120e9c8adc4c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"等待審查"</string>
+    <string name="native_6b75ef468bdebfb8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"建議審查"</string>
+    <string name="native_f0742e3a82fe8b57" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"需要審查"</string>
+    <string name="native_f25c17d74655c783" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在審查"</string>
+    <string name="native_6b9eb649ccedd454" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"在 Terminal 中執行這條一次性命令。"</string>
+    <string name="native_27f0d56fd3602b95" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"執行中的 Gateway"</string>
+    <string name="native_c42a95f16619498d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"執行環境需要處理"</string>
+    <string name="native_9ccd9001faecf3b7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"執行環境已恢復"</string>
+    <string name="native_1509f561f2416598" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"儲存"</string>
+    <string name="native_8abdf3b226e73179" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"搜尋對話"</string>
+    <string name="native_3423bcf1d8181d76" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"搜尋專案和 Chat"</string>
+    <string name="native_3ecba54187d7a792" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在搜尋對話"</string>
+    <string name="native_2a78025de6aae5e7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"選擇"</string>
+    <string name="native_6b76d397a856a867" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"所選能力已就緒"</string>
+    <string name="native_e355798d7614a537" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"敏感設定"</string>
+    <string name="native_4da10f1fbb17cac2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"設定"</string>
+    <string name="native_b0c832b02cd74c18" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在設定 %1$s"</string>
+    <string name="native_2410ec9cc12cb51f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"設定會在 Linux 中繼續；離開 App 後也會在返回時自動恢復。"</string>
+    <string name="native_ea64726ddc9adc5d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法完成設定。"</string>
+    <string name="native_747f9d965b63fe43" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"必須完成設定才能進入下一步。關閉 App 後，本機服務仍會安全繼續，並在你返回時恢復進度。"</string>
+    <string name="native_4fa1e7e8390b40b4" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"設定在準備 %1$s 時停止（退出碼 %2$s）。已完成的工具不會重複安裝。"</string>
+    <string name="native_e6d5bf2e2e0beeb5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"共享開發工具"</string>
+    <string name="native_bfd402b2f6f38125" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"登入"</string>
+    <string name="native_fbff35798a3c4006" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"登入程式碼"</string>
+    <string name="native_288685d3684c345a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"需要登入"</string>
+    <string name="native_6698e455a1f78839" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"來源包"</string>
+    <string name="native_028a758b1cfca596" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"來源引用"</string>
+    <string name="native_5c89f37c9b97d693" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"SSE"</string>
+    <string name="native_54829566b213ed14" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開始一個 Full 開發 Chat"</string>
+    <string name="native_0e364475713c4afc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在啟動實時預覽"</string>
+    <string name="native_141f263beb20f7f3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在啟動 OpenClaw…"</string>
+    <string name="native_696abab0be63faeb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在啟動設定…"</string>
+    <string name="native_ba11f182ec827206" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在啟動本機 Gateway"</string>
+    <string name="native_e973377129ae0558" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在啟動本機服務"</string>
+    <string name="native_6310ab83daf42e8d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"啟動完成"</string>
+    <string name="native_6f32863b326fdbc6" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"第 %1$s 步，共 %2$s 步"</string>
+    <string name="native_67291cb6597d6c11" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"停止狀態尚未確認"</string>
+    <string name="native_faece8756e5a456f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請先停止當前任務，再檢查其工作區訪問許可權。"</string>
+    <string name="native_1a4f630ac1b69fd0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已停止"</string>
+    <string name="native_e885e4421e6a6afb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Streamable HTTP"</string>
+    <string name="native_d6cb4188b8fa57aa" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"子智慧體"</string>
+    <string name="native_9de790933254b865" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Supervisor"</string>
+    <string name="native_c7129458406a78ee" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Supervisor 需要處理"</string>
+    <string name="native_cf4edea23fe5b355" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Supervisor、OpenClaw Gateway 與 App 連線均已就緒。"</string>
+    <string name="native_08508b814c4ce88d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"任務需要處理"</string>
+    <string name="native_3c86be3eae40bb5f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"暫時不可用"</string>
+    <string name="native_20afb9018c53a9a0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Terminal 命令"</string>
+    <string name="native_94c9182777d93dd2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在測試連線…"</string>
+    <string name="native_068a2de4ec58ce6f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"更改操作已返回，但重新整理後的 Plugin 目錄尚未確認結果。再次重試前請先重新整理。"</string>
+    <string name="native_76a5125d79dbbae0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"預設模型更改未生效。"</string>
+    <string name="native_8a045e0dea0653ad" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"預設模型狀態未知。請先檢查 OpenClaw，再重試。"</string>
+    <string name="native_c092b6f76e824d5e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"API key 僅傳送一次至 OpenClaw，不會儲存在 Android 中。"</string>
+    <string name="native_ed55ad2bc30152ee" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Linux 環境未及時響應。請確認它正在執行後重試。"</string>
+    <string name="native_146e0030b79f3aa0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機 Gateway 未提供必需的手機連線元件。"</string>
+    <string name="native_4eff855c2f712fc2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機 Gateway 已就緒"</string>
+    <string name="native_d7332a3f4186744a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機 Gateway 正在等待此手機核准 Android Use 能力。"</string>
+    <string name="native_d78e9f914e466c4f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機 Gateway 配對已就緒"</string>
+    <string name="native_8d1e427449daff2e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機 Gateway 配對已停止"</string>
+    <string name="native_c864f1e6c6a2fb27" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機 Gateway 返回了無效的連線響應。請重試。"</string>
+    <string name="native_49c2e94f87bb57ae" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機 Gateway 已停止"</string>
+    <string name="native_4a8a78d4206f3e47" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機 Gateway 已停止（退出碼 %1$s）。請重試。"</string>
+    <string name="native_ac01bb72f5477f16" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機執行環境已就緒。"</string>
+    <string name="native_784e65701b89ff11" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機執行環境已作為新例項重啟，App 中現有的 Chat 狀態仍然保留。"</string>
+    <string name="native_c240c34d4aae701b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法連線本機服務"</string>
+    <string name="native_96df518d32c4612f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機服務不可用"</string>
+    <string name="native_4e3c480db45c976a" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機服務拒絕了此設定計劃（退出碼 %1$s）。請重新整理已儲存的計劃後重試。"</string>
+    <string name="native_de605522946d931d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"本機服務狀態通道缺失。請確認 Linux 正在執行後重試。"</string>
+    <string name="native_ed3dde11303369a8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"一次性設定工作階段已丟失。請準備新的 Bootstrap，並且只執行新命令。"</string>
+    <string name="native_0efe80e0fb2b8651" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Plugin 更改結果未知。請重新連線並重新整理後再重試。"</string>
+    <string name="native_16d7b1f9b920c9d3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法自動恢復之前的預設模型。"</string>
+    <string name="native_1cac5c2b39c22898" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"私有測試畫面已成功渲染。"</string>
+    <string name="native_39fa2f845da03072" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法讀取專案工作區。"</string>
+    <string name="native_b16c5089c535873f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新整理後的目錄未確認 Plugin 更改。你可以重試。"</string>
+    <string name="native_f23cff0836e666b7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法準備修復命令或開啟系統 Terminal。"</string>
+    <string name="native_c0dffdf76cde17ac" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"OpenClaw、Chromium、ADB 和 VScreen 所需的本機執行環境。"</string>
+    <string name="native_a0329a4a890f9504" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法接受設定計劃"</string>
+    <string name="native_e0869fcd7f7a9235" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Supervisor 可以準備一個新的一次性設定碼，ClawInOne 會在內部完成 Gateway 配對。"</string>
+    <string name="native_7c061e9a7977c68f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Supervisor 已連線，但 OpenClaw Gateway 在啟動過程中停止了。"</string>
+    <string name="native_e3a67bb490aeb5d4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Supervisor 正在準備 Gateway，你可以在這裡檢視每個啟動階段。"</string>
+    <string name="native_ab50d6e4230131b5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"系統 Linux Terminal 元件不可用，可能需要更新系統。"</string>
+    <string name="native_198fbf3e69fd4526" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"無法確認工作區更新。"</string>
+    <string name="native_2e2d07b7992a63d6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工作區更新被拒絕。"</string>
+    <string name="native_0256c3336e1262e4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"主題與介面語言。"</string>
+    <string name="native_a20d12c5e9c428c3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"思考"</string>
+    <string name="native_27c1d1f8614e1da0" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"思考 · %1$s"</string>
+    <string name="native_4f0f4edd169a4a83" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"支援思考強度"</string>
+    <string name="native_2f96f6713d7f83ee" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"當前 Gateway 不支援此 AI 設定選項。"</string>
+    <string name="native_90f0ef4d8093c03d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此聊天已發生變化。繼續前請檢查其工作區。"</string>
+    <string name="native_7a9ca10301354fe0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工作區準備就緒後，此聊天將繼續。"</string>
+    <string name="native_1f432407782f9e5a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此連線無法確認專案工作區。"</string>
+    <string name="native_ccdfebaf73efcff7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"這臺裝置無法執行 ClawInOne"</string>
+    <string name="native_f14de22ed5db253f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"這臺裝置未提供 Android 所需的虛擬化能力。"</string>
+    <string name="native_c5159a41861286b1" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此 Gateway 連線需要 operator.admin 許可權才能管理 Plugin。"</string>
+    <string name="native_80048f9b69795e22" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此 Gateway 不允許該 Plugin 更改。"</string>
+    <string name="native_45a0196f1d75bdaf" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此專案不在官方目錄中。"</string>
+    <string name="native_36bfeae8f6b0f1a4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此 OpenClaw 執行環境無法確認專案工作區訪問許可權。"</string>
+    <string name="native_d180145321ca582f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此專案聊天尚未繫結到其工作區。"</string>
+    <string name="native_a5d3dbf1289e2446" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此專案正在另一個 Chat 中執行"</string>
+    <string name="native_55c51e463fd71b37" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此設定需要固定的 OpenClaw 9.4 Gateway 協議。"</string>
+    <string name="native_0fa597aae254c877" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此設定工作階段已過期，請重新開始。"</string>
+    <string name="native_4a53427f1488b254" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此設定工作階段已失效。"</string>
+    <string name="native_20ae3a2b0aee752a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此次登入已失去授權。請重新連線 OpenClaw 後再開始。"</string>
+    <string name="native_cbbe214a96001fc4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此登入方式已不可用，請選擇其他方式。"</string>
+    <string name="native_ff4779f342368d5c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工具過濾器"</string>
+    <string name="native_ea93d6a262ecb87a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工具"</string>
+    <string name="native_39834a8e3b7ab327" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工具不可用"</string>
+    <string name="native_aff76ff52698d28d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重試 Preview"</string>
+    <string name="native_72988bb79e25d874" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重試 VScreen"</string>
+    <string name="native_ee85a3c049a5fada" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新開啟開發者選項即可恢復本機環境，你的專案和聊天不會改變。"</string>
+    <string name="native_a839350f08afad76" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟開發者選項"</string>
+    <string name="native_c5d054af8b7e3723" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟 Linux 環境"</string>
+    <string name="native_4962a7812c4a5c3c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟 Wi-Fi 和無線除錯；如果 Android 詢問，請允許受信任的網路，然後重新連線已儲存的手機。"</string>
+    <string name="native_bd6eb7fb1f668c2f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"開啟無線除錯，選擇「使用配對碼配對裝置」，然後在 ClawInOne 通知中回覆地址和配對碼。"</string>
+    <string name="native_dd7c2fcdad89ab43" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新開啟 Linux 開發環境即可恢復，你的專案和聊天不會改變。"</string>
+    <string name="native_ac364e1afdd79d8d" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"極致"</string>
+    <string name="native_ddb10b3e6718eaaa" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"更新 OpenClaw"</string>
+    <string name="native_dae3a371b0787dd0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請更新 OpenClaw 以檢查 Plugin 能力。"</string>
+    <string name="native_f266383c8c988b0f" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請更新 OpenClaw 以載入 Plugin。"</string>
+    <string name="native_6e9e6c4f709c7d38" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請更新 OpenClaw 以搜尋 ClawHub Plugin。"</string>
+    <string name="native_ab089ec540ef6fdb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"更新或修復本機 OpenClaw 安裝，以恢復此產品元件。"</string>
+    <string name="native_22e2bada8f1c65cd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"進展"</string>
+    <string name="native_dfe40efe921fe88e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在更新…"</string>
+    <string name="native_d0490d0465c688f0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"使用 API key"</string>
+    <string name="native_3e19122b8fad60ee" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"使用自動名稱"</string>
+    <string name="native_4eb78265c7997c53" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"在 Chat 中使用"</string>
+    <string name="native_0ffe3365f3960887" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"驗證重新連線"</string>
+    <string name="native_33334b3ed7ba7e5e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"驗證此手機"</string>
+    <string name="native_a7d4a9f301edaa61" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在驗證"</string>
+    <string name="native_fa10cfbe595c3cfc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在驗證重新連線…"</string>
+    <string name="native_9cb66bff0b86aabc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在驗證安裝"</string>
+    <string name="native_1a6bf2ad0f3319fc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在驗證私有連線…"</string>
+    <string name="native_80a454fe6d567322" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在驗證 Runtime"</string>
+    <string name="native_be7a6168f4801734" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在驗證 AI"</string>
+    <string name="native_9f065f0ccdfcdf0b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在驗證 AI 模型"</string>
+    <string name="native_551be8ef5f3255ae" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"VScreen"</string>
+    <string name="native_b44c0bf42e4dc5ce" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"VScreen 是用於預覽和操作 App 的獨立虛擬螢幕，不會佔用手機主螢幕。"</string>
+    <string name="native_3402b6ae501f0f57" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"VScreen 已就緒"</string>
+    <string name="native_f1201a2cadb513ed" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"VScreen 需要處理"</string>
+    <string name="native_346463ad895c0b30" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"VScreen 執行環境"</string>
+    <string name="native_24e7c0b3ecc18a93" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"VScreen 不可用"</string>
+    <string name="native_1ec7b7c222bce0f6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在等待當前任務完成"</string>
+    <string name="native_1d3b5fe0f2f46f6a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在等待當前任務…"</string>
+    <string name="native_add9e52591ea4d76" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在等待 Debian"</string>
+    <string name="native_65dccc639550bc37" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在等待 Linux…"</string>
+    <string name="native_5a498f929b6f5cdf" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在等待 OpenClaw…"</string>
+    <string name="native_1913451b1b233c1c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在等待 Terminal bootstrap"</string>
+    <string name="native_9e812de1fac258c9" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"等待啟動本機 Gateway"</string>
+    <string name="native_56f77b92bfb7547b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"網頁瀏覽"</string>
+    <string name="native_56aaa8a233c28251" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Web 依賴 %1$s"</string>
+    <string name="native_ac7878511967befc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Web 開發"</string>
+    <string name="native_746c6626eb051ec0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Web 開發"</string>
+    <string name="native_43b1b81dbe5356bc" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"你想構建什麼？"</string>
+    <string name="native_d0ae49c36fc8e6be" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在處理 · %1$s"</string>
+    <string name="native_5474eef8d0f179c7" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在處理…"</string>
+    <string name="native_223d19cfee337f86" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工作區訪問許可權尚未確認"</string>
+    <string name="native_b1733e7a4b2af46e" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工作區訪問許可權不可用"</string>
+    <string name="native_bcf4ad75ff9e869c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工作區訪問許可權需要處理"</string>
+    <string name="native_0d83760d39bfe443" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Workspace Chat 仍無法完成設定"</string>
+    <string name="native_5b6f972fe06cd67b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"準備就緒"</string>
+    <string name="native_daf24b5826fea4cb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"你的憑據只會儲存在私有 Linux 環境中的 OpenClaw 內。"</string>
+    <string name="native_15119916134c6307" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"你的訊息尚未傳送。"</string>
+    <string name="native_cd9c0589df59a075" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"你的私有 OpenClaw 執行環境已就緒。"</string>
+</resources>

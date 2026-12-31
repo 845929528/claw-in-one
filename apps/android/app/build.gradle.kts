@@ -350,6 +350,7 @@ android {
       listOf(
         "en",
         "zh-rCN",
+        "zh-rTW",
       )
   }
 

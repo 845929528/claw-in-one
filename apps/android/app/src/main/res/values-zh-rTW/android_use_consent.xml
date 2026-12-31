@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="android_use_disabled">Android Use 已關閉。</string>
+    <string name="android_use_all_chats">已允許當前和未來的所有聊天使用。</string>
+    <string name="android_use_enable_title">啟用 Android Use？</string>
+    <string name="android_use_consent_disclosure">啟用後，允許當前和未來的所有聊天根據你的指令檢視和操作這臺手機上的應用。相關畫面和內容可能傳送給你設定的模型。你可以隨時停止任務或關閉 Android Use。安裝 APK 使用獨立授權。</string>
+    <string name="android_use_allow_enable">允許並啟用</string>
+    <string name="android_use_accessibility_repair">前往無障礙設定</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="approval_denied">已拒絕</string>
+    <string name="approval_cancelled">已取消</string>
+    <string name="approval_run_command">執行這條命令？</string>
+    <string name="approval_review_action">核准操作</string>
+    <string name="approval_checking_decision">正在確認核准結果…</string>
+    <string name="approval_sending_decision">正在提交核准…</string>
+    <string name="approval_checking_expiry">正在確認是否過期…</string>
+    <string name="approval_allowed_result">已允許。操作是否成功請檢視任務結果。</string>
+    <string name="approval_check_status">檢查狀態</string>
+    <string name="approval_close_details">關閉核准詳情</string>
+    <string name="approval_unavailable">此核准暫不可用，請先確認狀態再繼續。</string>
+</resources>

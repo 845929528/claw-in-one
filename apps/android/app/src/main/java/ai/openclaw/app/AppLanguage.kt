@@ -15,6 +15,7 @@ internal enum class AppLanguage(
 ) {
   English(languageTag = "en", displayName = "English"),
   ChineseSimplified(languageTag = "zh-CN", displayName = "简体中文"),
+  ChineseTraditional(languageTag = "zh-TW", displayName = "繁體中文"),
   ;
 
   companion object {

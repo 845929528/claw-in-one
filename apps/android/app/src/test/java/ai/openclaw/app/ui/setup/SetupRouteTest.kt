@@ -179,6 +179,19 @@ class SetupRouteTest {
     assertEquals(SetupPrimaryAction.Retry, copy.action)
   }
 
+  @Test
+  fun `gateway pairing failure exposes exit code retry and log command`() {
+    val failure = FirstRunFailure.GatewayPairing(exitCode = 1)
+    val copy = firstRunCopy(FirstRunState.Failed(failure))
+
+    assertEquals(3, copy.phase)
+    assertEquals("OpenClaw could not connect", copy.title)
+    assertEquals("The local Gateway stopped with exit code 1. Try again.", copy.body)
+    assertEquals(SetupPrimaryAction.Retry, copy.action)
+    assertEquals("Try again", copy.primaryLabel)
+    assertEquals(GATEWAY_LOG_DIAGNOSTIC_COMMAND, failure.diagnosticLogCommand())
+  }
+
   private fun setupStatus(
     stage: SupervisorStatusStage,
     current: CapabilityComponent?,
