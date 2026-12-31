@@ -403,7 +403,7 @@ start_local_ollama_if_installed() {
   mkdir -p "$install_root/ollama/models" "$install_root/logs"
   OLLAMA_HOST="127.0.0.1:11434" \
     OLLAMA_MODELS="$install_root/ollama/models" \
-    nohup "$ollama_bin" serve >> "$install_root/logs/ollama.log" 2>&1 </dev/null &
+    nohup "$ollama_bin" serve 9>&- >> "$install_root/logs/ollama.log" 2>&1 </dev/null &
 }
 
 report_status gateway_starting

@@ -557,6 +557,7 @@
   "This setup session is no longer available.": "此設定工作階段已失效。",
   "This sign-in lost authorization. Reconnect to OpenClaw and start again.": "此次登入已失去授權。請重新連線 OpenClaw 後再開始。",
   "This sign-in method is no longer available. Choose another method.": "此登入方式已不可用，請選擇其他方式。",
+  "Timed out waiting for the local Gateway connection (127.0.0.1:18789). If a VPN is active, turn it off or bypass ClawInOne and Terminal, then try again.": "等待本機 Gateway 連線（127.0.0.1:18789）逾時。如果開啟了 VPN，請關閉 VPN 或略過 ClawInOne 和 Terminal 後重試。",
   "Tool filter": "工具過濾器",
   "Tools": "工具",
   "Tools unavailable": "工具不可用",

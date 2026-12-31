@@ -559,6 +559,7 @@
     <string name="native_4a53427f1488b254" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"This setup session is no longer available."</string>
     <string name="native_20ae3a2b0aee752a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"This sign-in lost authorization. Reconnect to OpenClaw and start again."</string>
     <string name="native_cbbe214a96001fc4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"This sign-in method is no longer available. Choose another method."</string>
+    <string name="native_4a7972e6c79ffbfe" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Timed out waiting for the local Gateway connection (127.0.0.1:18789). If a VPN is active, turn it off or bypass ClawInOne and Terminal, then try again."</string>
     <string name="native_ff4779f342368d5c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Tool filter"</string>
     <string name="native_ea93d6a262ecb87a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Tools"</string>
     <string name="native_39834a8e3b7ab327" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Tools unavailable"</string>

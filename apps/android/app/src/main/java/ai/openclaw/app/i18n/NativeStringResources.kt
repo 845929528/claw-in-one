@@ -1035,4 +1035,5 @@ internal val nativeStringResourceIds: Map<String, Int> =
     "Ollama (local model)" to R.string.native_c951fddc9af3428b,
     "Ollama \${component.version}" to R.string.native_b2036dab85d0f030,
     "Ollama connected, but no local model is installed yet. Run 'ollama pull qwen3:1.7b' in Terminal and try again." to R.string.native_c990992da82b5c1c,
+    "Timed out waiting for the local Gateway connection (127.0.0.1:18789). If a VPN is active, turn it off or bypass ClawInOne and Terminal, then try again." to R.string.native_4a7972e6c79ffbfe,
   )

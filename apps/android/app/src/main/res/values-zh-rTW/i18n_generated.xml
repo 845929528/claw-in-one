@@ -559,6 +559,7 @@
     <string name="native_4a53427f1488b254" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此設定工作階段已失效。"</string>
     <string name="native_20ae3a2b0aee752a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此次登入已失去授權。請重新連線 OpenClaw 後再開始。"</string>
     <string name="native_cbbe214a96001fc4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"此登入方式已不可用，請選擇其他方式。"</string>
+    <string name="native_4a7972e6c79ffbfe" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"等待本機 Gateway 連線（127.0.0.1:18789）逾時。如果開啟了 VPN，請關閉 VPN 或略過 ClawInOne 和 Terminal 後重試。"</string>
     <string name="native_ff4779f342368d5c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工具過濾器"</string>
     <string name="native_ea93d6a262ecb87a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工具"</string>
     <string name="native_39834a8e3b7ab327" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"工具不可用"</string>

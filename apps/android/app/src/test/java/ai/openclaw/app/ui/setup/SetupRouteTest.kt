@@ -192,6 +192,19 @@ class SetupRouteTest {
     assertEquals(GATEWAY_LOG_DIAGNOSTIC_COMMAND, failure.diagnosticLogCommand())
   }
 
+  @Test
+  fun `gateway pairing timeout surfaces VPN guidance and log command`() {
+    val failure = FirstRunFailure.GatewayPairing(exitCode = null, timedOut = true)
+    val copy = firstRunCopy(FirstRunState.Failed(failure))
+
+    assertEquals(3, copy.phase)
+    assertEquals("OpenClaw could not connect", copy.title)
+    assertTrue(copy.body.contains("127.0.0.1:18789"))
+    assertTrue(copy.body.contains("VPN"))
+    assertEquals(SetupPrimaryAction.Retry, copy.action)
+    assertEquals(GATEWAY_LOG_DIAGNOSTIC_COMMAND, failure.diagnosticLogCommand())
+  }
+
   private fun setupStatus(
     stage: SupervisorStatusStage,
     current: CapabilityComponent?,

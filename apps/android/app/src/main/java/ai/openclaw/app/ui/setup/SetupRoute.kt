@@ -764,7 +764,11 @@ private fun failureBody(failure: FirstRunFailure): String =
       )
     is FirstRunFailure.GatewayPairing ->
       failure.exitCode?.let { nativeString("The local Gateway stopped with exit code \$code. Try again.", it) }
-        ?: nativeString("The local Gateway returned an invalid connection response. Try again.")
+        ?: if (failure.timedOut) {
+          nativeString("Timed out waiting for the local Gateway connection (127.0.0.1:18789). If a VPN is active, turn it off or bypass ClawInOne and Terminal, then try again.")
+        } else {
+          nativeString("The local Gateway returned an invalid connection response. Try again.")
+        }
     FirstRunFailure.GatewayPortForwarding ->
       nativeString("Approve Terminal's OpenClaw port-forwarding request, then return here and try again. The port is exposed only on this device.")
   }
