@@ -101,6 +101,8 @@ internal data class FirstRunCopy(
   val body: String,
   val primaryLabel: String? = null,
   val action: SetupPrimaryAction = SetupPrimaryAction.None,
+  val secondaryLabel: String? = null,
+  val secondaryAction: SetupPrimaryAction = SetupPrimaryAction.None,
   val statusLabel: String? = null,
   val progressFraction: Float? = null,
   val progressDetail: String? = null,
@@ -123,6 +125,7 @@ internal data class SetupActions(
   val openTerminalSource: () -> Unit,
   val refresh: () -> Unit,
   val copyDiagnosticCommand: () -> Unit = {},
+  val runSecondaryAction: () -> Unit = {},
 )
 
 /** Binds the text-only first-run surface to the process coordinator. */
@@ -178,6 +181,18 @@ internal fun SetupRoute(
       }
   LaunchedEffect(bootstrapCommand) { terminalCopyState = TerminalCommandCopyState.Idle }
   LaunchedEffect(diagnosticCommand?.command) { diagnosticCopyState = TerminalCommandCopyState.Idle }
+  val handleSetupAction: (SetupPrimaryAction) -> Unit = { action ->
+    launchFailed = false
+    when (action) {
+      SetupPrimaryAction.OpenDeviceInfo ->
+        launchFailed = !launchDeviceEligibilityAction(context, DeviceEligibilityAction.OpenDeviceInfo)
+      SetupPrimaryAction.OpenDeveloperSettings ->
+        launchFailed = !launchDeviceEligibilityAction(context, DeviceEligibilityAction.OpenDeveloperSettings)
+      SetupPrimaryAction.InstallEnvironment -> coordinator.installEnvironment()
+      SetupPrimaryAction.Retry -> coordinator.retry()
+      SetupPrimaryAction.None -> Unit
+    }
+  }
   SetupScreen(
     state =
       SetupUiState(
@@ -190,18 +205,7 @@ internal fun SetupRoute(
       ),
     actions =
       SetupActions(
-        runPrimaryAction = {
-          launchFailed = false
-          when (copy.action) {
-            SetupPrimaryAction.OpenDeviceInfo ->
-              launchFailed = !launchDeviceEligibilityAction(context, DeviceEligibilityAction.OpenDeviceInfo)
-            SetupPrimaryAction.OpenDeveloperSettings ->
-              launchFailed = !launchDeviceEligibilityAction(context, DeviceEligibilityAction.OpenDeveloperSettings)
-            SetupPrimaryAction.InstallEnvironment -> coordinator.installEnvironment()
-            SetupPrimaryAction.Retry -> coordinator.retry()
-            SetupPrimaryAction.None -> Unit
-          }
-        },
+        runPrimaryAction = { handleSetupAction(copy.action) },
         copyTerminalCommand = {
           terminalCopyState =
             if (coordinator.copyBootstrapCommand()) {
@@ -232,6 +236,7 @@ internal fun SetupRoute(
               TerminalCommandCopyState.Failed
             }
         },
+        runSecondaryAction = { handleSetupAction(copy.secondaryAction) },
       ),
     modifier = modifier,
   )
@@ -340,6 +345,13 @@ internal fun SetupScreen(
           text = nativeString(label),
           onClick = actions.runPrimaryAction,
           modifier = Modifier.fillMaxWidth(),
+        )
+      }
+      copy.secondaryLabel?.let { label ->
+        ClawSecondaryButton(
+          text = nativeString(label),
+          onClick = actions.runSecondaryAction,
+          modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         )
       }
       state.diagnosticCommand?.let {
@@ -644,6 +656,8 @@ private fun devicePreparationCopy(requirement: DevicePreparationRequirement): Fi
         body = nativeString("Open About phone, find Build number, and tap it seven times. Return here when Android confirms developer mode."),
         primaryLabel = nativeString("Open About phone"),
         action = SetupPrimaryAction.OpenDeviceInfo,
+        secondaryLabel = nativeString("Open developer options"),
+        secondaryAction = SetupPrimaryAction.OpenDeveloperSettings,
         showRefresh = true,
       )
     DevicePreparationRequirement.EnableLinuxEnvironment ->
@@ -653,6 +667,8 @@ private fun devicePreparationCopy(requirement: DevicePreparationRequirement): Fi
         body = nativeString("Enable Linux development environment. USB debugging is not needed; Wireless debugging comes later."),
         primaryLabel = nativeString("Open developer options"),
         action = SetupPrimaryAction.OpenDeveloperSettings,
+        secondaryLabel = nativeString("Open About phone"),
+        secondaryAction = SetupPrimaryAction.OpenDeviceInfo,
         showRefresh = true,
       )
   }

@@ -35,7 +35,7 @@ class AndroidDeviceEligibilityControllerTest {
 
   @Test
   fun controllerStartsCheckingAndPublishesEachFreshProbe() {
-    var current = readyEvidence().copy(developerOptionsEnabled = false)
+    var current = readyEvidence().copy(developerOptionsEnabled = false, terminalLaunchable = false)
     val controller = AndroidDeviceEligibilityController { current }
 
     assertEquals(DeviceEligibility.Checking, controller.state.value.eligibility)

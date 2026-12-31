@@ -3,6 +3,7 @@ package ai.openclaw.app.eligibility
 import kotlinx.coroutines.flow.StateFlow
 
 internal const val MINIMUM_ANDROID_API = 35
+internal const val ANDROID_REDACTED_DEV_SETTINGS_API = 37
 internal const val REQUIRED_DEVICE_ABI = "arm64-v8a"
 
 internal enum class TerminalPackageEvidence {
@@ -68,8 +69,12 @@ internal fun resolveDeviceEligibility(evidence: DeviceEligibilityEvidence): Devi
     evidence.supportedAbis == null ||
     evidence.avfAvailable == null ||
     evidence.terminalPackage == TerminalPackageEvidence.Unknown ||
-    evidence.developerOptionsEnabled == null ||
-    evidence.terminalLaunchable == null
+    evidence.terminalLaunchable == null ||
+    (
+      evidence.developerOptionsEnabled == null &&
+        !evidence.terminalLaunchable &&
+        evidence.androidApi < ANDROID_REDACTED_DEV_SETTINGS_API
+    )
   ) {
     return DeviceEligibility.Unknown(DeviceEligibilityUnknownReason.EvidenceUnavailable)
   }
@@ -95,13 +100,13 @@ internal fun resolveDeviceEligibility(evidence: DeviceEligibilityEvidence): Devi
   if (evidence.terminalPackage == TerminalPackageEvidence.Missing) {
     return DeviceEligibility.Blocked(DeviceBlockReason.TerminalComponentMissing)
   }
-  if (!evidence.developerOptionsEnabled) {
+  if (evidence.terminalLaunchable) {
+    return DeviceEligibility.Ready
+  }
+  if (evidence.developerOptionsEnabled == false && evidence.androidApi < ANDROID_REDACTED_DEV_SETTINGS_API) {
     return DeviceEligibility.OnboardingResolvable(DevicePreparationRequirement.EnableDeveloperOptions)
   }
-  if (!evidence.terminalLaunchable) {
-    return DeviceEligibility.OnboardingResolvable(DevicePreparationRequirement.EnableLinuxEnvironment)
-  }
-  return DeviceEligibility.Ready
+  return DeviceEligibility.OnboardingResolvable(DevicePreparationRequirement.EnableLinuxEnvironment)
 }
 
 internal class DeviceEligibilityFeature(

@@ -205,6 +205,27 @@ class SetupRouteTest {
     assertEquals(GATEWAY_LOG_DIAGNOSTIC_COMMAND, failure.diagnosticLogCommand())
   }
 
+  @Test
+  fun `device preparation screens expose both About phone and Developer options`() {
+    val devCopy =
+      firstRunCopy(
+        FirstRunState.DevicePreparation(
+          ai.openclaw.app.eligibility.DevicePreparationRequirement.EnableDeveloperOptions,
+        ),
+      )
+    assertEquals(SetupPrimaryAction.OpenDeviceInfo, devCopy.action)
+    assertEquals(SetupPrimaryAction.OpenDeveloperSettings, devCopy.secondaryAction)
+
+    val linuxCopy =
+      firstRunCopy(
+        FirstRunState.DevicePreparation(
+          ai.openclaw.app.eligibility.DevicePreparationRequirement.EnableLinuxEnvironment,
+        ),
+      )
+    assertEquals(SetupPrimaryAction.OpenDeveloperSettings, linuxCopy.action)
+    assertEquals(SetupPrimaryAction.OpenDeviceInfo, linuxCopy.secondaryAction)
+  }
+
   private fun setupStatus(
     stage: SupervisorStatusStage,
     current: CapabilityComponent?,

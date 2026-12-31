@@ -66,6 +66,38 @@ class DeviceEligibilityTest {
       resolveDeviceEligibility(readyEvidence().copy(terminalLaunchable = false)),
     )
     assertEquals(DeviceEligibility.Ready, resolveDeviceEligibility(readyEvidence()))
+    assertEquals(
+      DeviceEligibility.Ready,
+      resolveDeviceEligibility(readyEvidence().copy(developerOptionsEnabled = false)),
+    )
+    assertEquals(
+      DeviceEligibility.Ready,
+      resolveDeviceEligibility(readyEvidence().copy(androidApi = 37, developerOptionsEnabled = false)),
+    )
+    assertEquals(
+      DeviceEligibility.OnboardingResolvable(DevicePreparationRequirement.EnableLinuxEnvironment),
+      resolveDeviceEligibility(
+        readyEvidence().copy(
+          androidApi = 37,
+          developerOptionsEnabled = false,
+          terminalLaunchable = false,
+        ),
+      ),
+    )
+    assertEquals(
+      DeviceEligibility.Ready,
+      resolveDeviceEligibility(readyEvidence().copy(androidApi = 37, developerOptionsEnabled = null)),
+    )
+    assertEquals(
+      DeviceEligibility.OnboardingResolvable(DevicePreparationRequirement.EnableLinuxEnvironment),
+      resolveDeviceEligibility(
+        readyEvidence().copy(
+          androidApi = 37,
+          developerOptionsEnabled = null,
+          terminalLaunchable = false,
+        ),
+      ),
+    )
   }
 
   private fun readyEvidence() =
