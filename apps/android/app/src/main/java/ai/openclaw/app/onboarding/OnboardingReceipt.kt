@@ -41,7 +41,9 @@ internal fun requiredSetupEvidence(
     supervisorId?.matches(IDENTITY_PATTERN) == true &&
     planId?.matches(IDENTITY_PATTERN) == true &&
     status.eventSequence > 0 &&
-    status.resolvedComponents.containsAll(requiredSetupComponents())
+    status.resolvedComponents.containsAll(
+      requiredSetupComponents().filterNot { it.key == ai.openclaw.app.supervisor.ComponentKey.OllamaRuntime },
+    )
   ) {
     RequiredSetupEvidence(supervisorId, planId, status.eventSequence)
   } else {

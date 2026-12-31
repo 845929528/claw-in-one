@@ -19,10 +19,10 @@ use crate::capabilities::{
     install_android_package_component, install_android_sdk_component, install_chromium_runtime,
     install_flutter_profile_component, install_flutter_sdk_component, install_general_node_runtime,
     install_godot_android_profile_component, install_godot_engine_component,
-    install_godot_export_templates_component, install_gradle_component,
+    install_godot_export_templates_component, install_gradle_component, install_ollama_runtime,
     install_openclaw_execution_foundation, install_react_native_distribution_component,
     install_react_native_profile_component, install_vscreen_runtime_assets,
-    install_web_distribution_component, install_web_profile_component,
+    install_web_distribution_component, install_web_profile_component, ollama_runtime_is_ready,
     openclaw_execution_foundation_is_ready, react_native_distribution_is_ready,
     react_native_profile_component_is_ready, vscreen_runtime_assets_are_ready,
     web_distribution_is_ready, web_profile_component_is_ready,
@@ -281,6 +281,7 @@ impl Daemon {
             ComponentKey::ChromiumRuntime => chromium_runtime_is_ready(),
             ComponentKey::AdbRuntime => adb_runtime_is_ready(),
             ComponentKey::VScreenRuntimeAssets => vscreen_runtime_assets_are_ready(&self.config),
+            ComponentKey::OllamaRuntime => ollama_runtime_is_ready(&self.config),
             ComponentKey::OpenClawRuntime => self.openclaw_is_ready(),
             ComponentKey::AndroidBuildFoundation => android_build_foundation_is_ready(),
             ComponentKey::AndroidSdk => android_sdk_is_ready(&self.config),
@@ -365,6 +366,7 @@ impl Daemon {
             ComponentKey::VScreenRuntimeAssets => {
                 install_vscreen_runtime_assets(config, &mut report)
             }
+            ComponentKey::OllamaRuntime => install_ollama_runtime(config, &mut report),
             ComponentKey::AndroidBuildFoundation => {
                 install_android_build_foundation(config, &mut report)
             }

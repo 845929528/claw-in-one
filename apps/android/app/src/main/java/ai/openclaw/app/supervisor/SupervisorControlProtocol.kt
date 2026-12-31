@@ -37,6 +37,7 @@ internal enum class ComponentKey(
   ChromiumRuntime("chromium_runtime"),
   AdbRuntime("adb_runtime"),
   VScreenRuntimeAssets("vscreen_runtime_assets"),
+  OllamaRuntime("ollama_runtime"),
   OpenClawRuntime("openclaw_runtime"),
   AndroidBuildFoundation("android_build_foundation"),
   AndroidSdk("android_sdk"),
@@ -93,6 +94,7 @@ private object ReleaseComponentGraph {
   private val chromium = CapabilityComponent(ComponentKey.ChromiumRuntime, packageSetVersion)
   private val adb = CapabilityComponent(ComponentKey.AdbRuntime, packageSetVersion)
   private val vscreen = CapabilityComponent(ComponentKey.VScreenRuntimeAssets, environment.scrcpyServerVersion)
+  private val ollama = CapabilityComponent(ComponentKey.OllamaRuntime, environment.ollamaVersion)
   private val androidBuildFoundation = CapabilityComponent(ComponentKey.AndroidBuildFoundation, packageSetVersion)
   private val androidSdk =
     CapabilityComponent(
@@ -119,7 +121,7 @@ private object ReleaseComponentGraph {
   private val webDistribution = CapabilityComponent(ComponentKey.WebDistribution, "vite${extensions.webViteVersion}.g1")
   val webProfile = CapabilityComponent(ComponentKey.WebProfile, "web-development-v1.g1")
 
-  val required = listOf(foundation, generalNode, chromium, adb, vscreen, openClaw)
+  val required = listOf(foundation, generalNode, chromium, adb, vscreen, ollama, openClaw)
   private val nodes =
     listOf(
       Node(foundation, emptyList()),
@@ -127,6 +129,7 @@ private object ReleaseComponentGraph {
       Node(chromium, listOf(foundation)),
       Node(adb, listOf(foundation)),
       Node(vscreen, listOf(foundation)),
+      Node(ollama, listOf(foundation)),
       Node(openClaw, listOf(foundation)),
       Node(androidBuildFoundation, listOf(foundation)),
       Node(androidSdk, listOf(androidBuildFoundation)),

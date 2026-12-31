@@ -381,7 +381,35 @@ start_gateway_process() {
   write_gateway_state starting
 }
 
+start_local_ollama_if_installed() {
+  local ollama_bin=
+  local candidate
+  if [[ -n "${CLAW_IN_ONE_OLLAMA_VERSION:-}" && -x "$install_root/runtimes/ollama-v$CLAW_IN_ONE_OLLAMA_VERSION-linux-arm64/bin/ollama" ]]; then
+    ollama_bin="$install_root/runtimes/ollama-v$CLAW_IN_ONE_OLLAMA_VERSION-linux-arm64/bin/ollama"
+  else
+    for candidate in "$install_root"/runtimes/ollama-*/bin/ollama; do
+      if [[ -x "$candidate" ]]; then
+        ollama_bin="$candidate"
+      fi
+    done
+  fi
+  if [[ -z "$ollama_bin" ]] && command -v ollama >/dev/null 2>&1; then
+    ollama_bin=$(command -v ollama)
+  fi
+  [[ -n "$ollama_bin" ]] || return 0
+  if command -v curl >/dev/null 2>&1 && curl -fsS --max-time 1 "http://127.0.0.1:11434/api/tags" >/dev/null 2>&1; then
+    return 0
+  fi
+  mkdir -p "$install_root/ollama/models" "$install_root/logs"
+  OLLAMA_HOST="127.0.0.1:11434" \
+    OLLAMA_MODELS="$install_root/ollama/models" \
+    nohup "$ollama_bin" serve >> "$install_root/logs/ollama.log" 2>&1 </dev/null &
+}
+
 report_status gateway_starting
+if [[ "$gateway_lock_held" == true ]]; then
+  start_local_ollama_if_installed || true
+fi
 if [[ -z "$gateway_pid" ]]; then
   start_gateway_process
 else

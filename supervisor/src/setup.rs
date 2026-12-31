@@ -69,6 +69,7 @@ pub enum ComponentKey {
     ChromiumRuntime,
     AdbRuntime,
     VScreenRuntimeAssets,
+    OllamaRuntime,
     OpenClawRuntime,
     AndroidBuildFoundation,
     AndroidSdk,
@@ -97,6 +98,7 @@ impl ComponentKey {
             Self::ChromiumRuntime => "chromium_runtime",
             Self::AdbRuntime => "adb_runtime",
             Self::VScreenRuntimeAssets => "vscreen_runtime_assets",
+            Self::OllamaRuntime => "ollama_runtime",
             Self::OpenClawRuntime => "openclaw_runtime",
             Self::AndroidBuildFoundation => "android_build_foundation",
             Self::AndroidSdk => "android_sdk",
@@ -125,6 +127,7 @@ impl ComponentKey {
             Self::ChromiumRuntime,
             Self::AdbRuntime,
             Self::VScreenRuntimeAssets,
+            Self::OllamaRuntime,
             Self::OpenClawRuntime,
             Self::AndroidBuildFoundation,
             Self::AndroidSdk,
@@ -221,6 +224,7 @@ impl ReleaseGraph {
             ComponentKey::VScreenRuntimeAssets,
             &manifest.scrcpy_server_version,
         )?;
+        let ollama = component(ComponentKey::OllamaRuntime, &manifest.ollama_version)?;
         let openclaw = component(ComponentKey::OpenClawRuntime, &manifest.openclaw_version)?;
         let android_build_foundation =
             component(ComponentKey::AndroidBuildFoundation, &package_set_version)?;
@@ -300,6 +304,7 @@ impl ReleaseGraph {
                 node(chromium.clone(), std::slice::from_ref(&foundation)),
                 node(adb.clone(), std::slice::from_ref(&foundation)),
                 node(vscreen.clone(), std::slice::from_ref(&foundation)),
+                node(ollama.clone(), std::slice::from_ref(&foundation)),
                 node(openclaw.clone(), std::slice::from_ref(&foundation)),
                 node(
                     android_build_foundation.clone(),
@@ -358,7 +363,15 @@ impl ReleaseGraph {
                 ),
                 node(web_profile.clone(), &[foundation.clone(), web_distribution]),
             ],
-            vec![foundation, general_node, chromium, adb, vscreen, openclaw],
+            vec![
+                foundation,
+                general_node,
+                chromium,
+                adb,
+                vscreen,
+                ollama,
+                openclaw,
+            ],
             BTreeMap::from([
                 (DeveloperCapability::AndroidKotlin, kotlin_profile),
                 (DeveloperCapability::AndroidNative, native_profile),
@@ -397,6 +410,7 @@ impl ReleaseGraph {
             ComponentKey::ChromiumRuntime,
             ComponentKey::AdbRuntime,
             ComponentKey::VScreenRuntimeAssets,
+            ComponentKey::OllamaRuntime,
             ComponentKey::OpenClawRuntime,
             ComponentKey::AndroidBuildFoundation,
             ComponentKey::AndroidSdk,
@@ -1001,6 +1015,7 @@ mod tests {
                 ComponentKey::ChromiumRuntime,
                 ComponentKey::AdbRuntime,
                 ComponentKey::VScreenRuntimeAssets,
+                ComponentKey::OllamaRuntime,
                 ComponentKey::OpenClawRuntime,
             ]
         );
@@ -1053,6 +1068,7 @@ mod tests {
                 "chromium_runtime@debian13.g1",
                 "adb_runtime@debian13.g1",
                 "vscreen_runtime_assets@4.1",
+                "ollama_runtime@0.40.26",
                 "openclaw_runtime@2026.9.4",
                 "android_build_foundation@debian13.g1",
                 "android_sdk@cmd16111833.platform37.0.build37.0.0",
@@ -1091,6 +1107,7 @@ mod tests {
                 "chromium_runtime@debian13.g1",
                 "adb_runtime@debian13.g1",
                 "vscreen_runtime_assets@4.1",
+                "ollama_runtime@0.40.26",
                 "openclaw_runtime@2026.9.4",
                 "web_distribution@vite8.3.0.g1",
                 "web_profile@web-development-v1.g1",
@@ -1165,6 +1182,7 @@ mod tests {
                 ComponentKey::ChromiumRuntime,
                 ComponentKey::AdbRuntime,
                 ComponentKey::VScreenRuntimeAssets,
+                ComponentKey::OllamaRuntime,
                 ComponentKey::OpenClawRuntime,
                 ComponentKey::AndroidBuildFoundation,
                 ComponentKey::AndroidSdk,

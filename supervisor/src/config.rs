@@ -29,6 +29,10 @@ pub struct InstallManifest {
     pub scrcpy_server_url: String,
     pub scrcpy_server_size_bytes: u64,
     pub scrcpy_server_sha256: String,
+    pub ollama_version: String,
+    pub ollama_url: String,
+    pub ollama_size_bytes: u64,
+    pub ollama_sha256: String,
     pub android_command_tools_version: String,
     pub android_command_tools_url: String,
     pub android_command_tools_size_bytes: u64,
@@ -177,6 +181,10 @@ impl Config {
                 "CLAW_IN_ONE_SCRCPY_SERVER_SIZE_BYTES",
             )?)?,
             scrcpy_server_sha256: require(&values, "CLAW_IN_ONE_SCRCPY_SERVER_SHA256")?.to_owned(),
+            ollama_version: require(&values, "CLAW_IN_ONE_OLLAMA_VERSION")?.to_owned(),
+            ollama_url: require(&values, "CLAW_IN_ONE_OLLAMA_URL")?.to_owned(),
+            ollama_size_bytes: positive_u64(require(&values, "CLAW_IN_ONE_OLLAMA_SIZE_BYTES")?)?,
+            ollama_sha256: require(&values, "CLAW_IN_ONE_OLLAMA_SHA256")?.to_owned(),
             android_command_tools_version: require(
                 &values,
                 "CLAW_IN_ONE_ANDROID_COMMAND_TOOLS_VERSION",
@@ -362,6 +370,9 @@ impl InstallManifest {
                 .scrcpy_server_url
                 .starts_with("https://github.com/Genymobile/scrcpy/releases/download/")
             || !self
+                .ollama_url
+                .starts_with("https://github.com/ollama/ollama/releases/download/")
+            || !self
                 .react_native_gradle_url
                 .starts_with("https://services.gradle.org/distributions/")
         {
@@ -390,6 +401,9 @@ impl InstallManifest {
         }
         if !is_lower_hex(&self.scrcpy_server_sha256, 64) {
             return Err("invalid scrcpy server digest".into());
+        }
+        if !is_lower_hex(&self.ollama_sha256, 64) {
+            return Err("invalid Ollama digest".into());
         }
         if !is_lower_hex(&self.react_native_gradle_sha256, 64)
             || !is_lower_hex(&self.react_native_hermes_compiler_sha256, 64)
@@ -430,6 +444,7 @@ impl InstallManifest {
             || !valid_dotted_version(&self.general_node_version)
             || !valid_dotted_version(&self.general_node_npm_version)
             || !valid_platform_version(&self.scrcpy_server_version)
+            || !valid_dotted_version(&self.ollama_version)
             || !valid_dotted_version(&self.react_native_version)
             || !valid_dotted_version(&self.react_native_react_version)
             || !valid_dotted_version(&self.react_native_community_cli_version)
@@ -460,6 +475,10 @@ impl InstallManifest {
             || !self.scrcpy_server_url.ends_with(&format!(
                 "/v{0}/scrcpy-server-v{0}",
                 self.scrcpy_server_version
+            ))
+            || !self.ollama_url.ends_with(&format!(
+                "/v{0}/ollama-linux-arm64.tar.zst",
+                self.ollama_version
             ))
             || !self.react_native_gradle_url.contains(&format!(
                 "/gradle-{}-bin.zip",
@@ -510,6 +529,12 @@ impl InstallManifest {
                     .into(),
             scrcpy_server_size_bytes: 1,
             scrcpy_server_sha256: "6".repeat(64),
+            ollama_version: "0.40.26".into(),
+            ollama_url:
+                "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-arm64.tar.zst"
+                    .into(),
+            ollama_size_bytes: 1,
+            ollama_sha256: "9".repeat(64),
             android_command_tools_version: "16111833".into(),
             android_command_tools_url: "https://dl.google.com/android/repository/tools.zip".into(),
             android_command_tools_size_bytes: 1,

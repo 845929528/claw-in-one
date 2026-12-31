@@ -489,6 +489,115 @@ pub fn general_node_runtime_is_ready(config: &Config) -> bool {
         .is_ok_and(|value| value.contains("ARM aarch64") || value.contains("ARM64"))
 }
 
+fn ollama_root(config: &Config) -> PathBuf {
+    config.install_root.join(format!(
+        "runtimes/ollama-v{}-linux-arm64",
+        config.manifest.ollama_version
+    ))
+}
+
+fn ollama_receipt_contents(config: &Config) -> String {
+    format!(
+        "{}|{}\n",
+        config.manifest.ollama_version, config.manifest.ollama_sha256
+    )
+}
+
+pub fn install_ollama_runtime(
+    config: &Config,
+    mut report: impl FnMut(Stage, Option<DownloadProgress>) -> Result<(), String>,
+) -> Result<(), InstallError> {
+    if ollama_runtime_is_ready(config) {
+        return Ok(());
+    }
+    if !debian_package_is_installed("zstd") {
+        report_stage(&mut report, Stage::InstallingComponent)?;
+        apt_update()?;
+        apt_install(&["zstd"])?;
+    }
+    let store = ToolchainStore::new(&config.install_root);
+    let cache = store.cache_root();
+    fs::create_dir_all(&cache)
+        .map_err(|error| failure(75, format!("cannot create Ollama cache: {error}")))?;
+    let archive = cache.join(format!(
+        "ollama-v{}-linux-arm64.tar.zst",
+        config.manifest.ollama_version
+    ));
+    if !verify_sha256(&archive, &config.manifest.ollama_sha256) {
+        download(
+            &config.manifest.ollama_url,
+            &archive,
+            config.manifest.ollama_size_bytes,
+            Stage::DownloadingComponent,
+            &mut report,
+        )?;
+    }
+    report_stage(&mut report, Stage::VerifyingComponent)?;
+    if !verify_sha256(&archive, &config.manifest.ollama_sha256) {
+        return Err(failure(75, "Ollama archive digest mismatch"));
+    }
+    report_stage(&mut report, Stage::InstallingComponent)?;
+    let destination = ollama_root(config);
+    let staging = destination.with_extension(format!("staging.{}", std::process::id()));
+    remove_directory(&staging)?;
+    fs::create_dir_all(&staging)
+        .map_err(|error| failure(75, format!("cannot create Ollama staging: {error}")))?;
+    run_checked(
+        Command::new("/usr/bin/tar")
+            .arg("--use-compress-program=zstd")
+            .arg("-xf")
+            .arg(&archive)
+            .arg("--exclude=lib/ollama/cuda_*")
+            .arg("--exclude=lib/ollama/rocm*")
+            .arg("--exclude=lib/ollama/mlx*")
+            .arg("--exclude=lib/ollama/jetpack*")
+            .arg("-C")
+            .arg(&staging),
+        75,
+        "Ollama extraction failed",
+    )?;
+    let staged_binary = staging.join("bin/ollama");
+    if !staged_binary.is_file() {
+        return Err(failure(75, "extracted Ollama binary is missing"));
+    }
+    set_executable(&staged_binary)?;
+    if !command_succeeds(Command::new(&staged_binary).arg("--version")) {
+        return Err(failure(75, "staged Ollama binary failed version check"));
+    }
+    fs::write(
+        staging.join(".claw-in-one-receipt"),
+        ollama_receipt_contents(config),
+    )
+    .map_err(|error| failure(75, format!("cannot write Ollama receipt: {error}")))?;
+    remove_directory(&destination)?;
+    fs::rename(&staging, &destination)
+        .map_err(|error| failure(75, format!("cannot activate Ollama runtime: {error}")))?;
+    if let Ok(home) = std::env::var("HOME") {
+        let local_bin = Path::new(&home).join(".local/bin");
+        if fs::create_dir_all(&local_bin).is_ok() {
+            let link = local_bin.join("ollama");
+            let _ = fs::remove_file(&link);
+            let _ = symlink(destination.join("bin/ollama"), &link);
+        }
+    }
+    let _ = fs::remove_file(&archive);
+    report_stage(&mut report, Stage::VerifyingComponent)?;
+    ollama_runtime_is_ready(config)
+        .then_some(())
+        .ok_or_else(|| failure(75, "Ollama runtime health check failed"))
+}
+
+pub fn ollama_runtime_is_ready(config: &Config) -> bool {
+    let root = ollama_root(config);
+    let binary = root.join("bin/ollama");
+    let receipt = root.join(".claw-in-one-receipt");
+    fs::read_to_string(receipt)
+        .is_ok_and(|value| value == ollama_receipt_contents(config))
+        && command_succeeds(Command::new(&binary).arg("--version"))
+        && command_output(Command::new("/usr/bin/file").arg(&binary), 0, "")
+            .is_ok_and(|value| value.contains("ARM aarch64") || value.contains("ARM64"))
+}
+
 pub fn install_vscreen_runtime_assets(
     config: &Config,
     mut report: impl FnMut(Stage, Option<DownloadProgress>) -> Result<(), String>,

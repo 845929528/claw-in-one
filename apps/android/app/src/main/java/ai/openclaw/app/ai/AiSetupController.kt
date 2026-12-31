@@ -298,7 +298,13 @@ internal class AiSetupController(
 
   private fun chooseAuth(id: String) {
     if (!actionsEnabled || pendingWizard != null) return
-    val option = detection?.authOptions?.firstOrNull { it.id == id } ?: return
+    val option =
+      detection?.authOptions?.firstOrNull { it.id == id }
+        ?: if (id == AndroidAuthSurfacePolicy.OLLAMA_CHOICE_ID) {
+          AndroidAuthSurfacePolicy.ollamaAuthOption()
+        } else {
+          return
+        }
     val connection = transport.capture() ?: return
     val sessionId = newSessionId()
     startWizard(
@@ -837,7 +843,14 @@ internal class AiSetupController(
   ) {
     val activation = result.modelActivation
     if (activation == null) {
-      mutableState.value = AiSetupState.Failed(nativeString("OpenClaw completed sign-in without activating a model."))
+      mutableState.value =
+        AiSetupState.Failed(
+          if (pending.providerId == AndroidAuthSurfacePolicy.OLLAMA_PROVIDER_ID) {
+            nativeString("Ollama connected, but no local model is installed yet. Run 'ollama pull qwen3:1.7b' in Terminal and try again.")
+          } else {
+            nativeString("OpenClaw completed sign-in without activating a model.")
+          },
+        )
       return
     }
     val activatedProvider = activation.modelRef.substringBefore('/').takeIf(String::isNotBlank) ?: pending.providerId

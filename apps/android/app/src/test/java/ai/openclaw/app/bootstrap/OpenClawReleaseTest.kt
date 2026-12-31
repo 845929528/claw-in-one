@@ -86,6 +86,10 @@ class OpenClawReleaseTest {
     assertTrue(release.scrcpyServerUrl.endsWith("/v4.1/scrcpy-server-v4.1"))
     assertEquals(733_706, release.scrcpyServerSizeBytes)
     assertTrue(release.scrcpyServerSha256.matches(Regex("[0-9a-f]{64}")))
+    assertEquals("0.40.26", release.ollamaVersion)
+    assertTrue(release.ollamaUrl.endsWith("/v0.40.26/ollama-linux-arm64.tar.zst"))
+    assertEquals(1_822_722_683L, release.ollamaSizeBytes)
+    assertTrue(release.ollamaSha256.matches(Regex("[0-9a-f]{64}")))
   }
 
   @Test

@@ -13,6 +13,10 @@ internal data class ExecutionEnvironmentReleaseManifest(
   val scrcpyServerUrl: String,
   val scrcpyServerSizeBytes: Long,
   val scrcpyServerSha256: String,
+  val ollamaVersion: String,
+  val ollamaUrl: String,
+  val ollamaSizeBytes: Long,
+  val ollamaSha256: String,
 )
 
 internal val PINNED_EXECUTION_ENVIRONMENT =
@@ -28,4 +32,8 @@ internal val PINNED_EXECUTION_ENVIRONMENT =
     scrcpyServerUrl = "https://github.com/Genymobile/scrcpy/releases/download/v4.1/scrcpy-server-v4.1",
     scrcpyServerSizeBytes = 733_706,
     scrcpyServerSha256 = "deacb991ed2509715160ffdc7907e47b4160eb30d1566217e9047fd5b8850cae",
+    ollamaVersion = "0.40.26",
+    ollamaUrl = "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-arm64.tar.zst",
+    ollamaSizeBytes = 1_822_722_683L,
+    ollamaSha256 = "9be76f2e6c315b9d60b4a4bdcf6620e91bb742ab238f0daffb71a4c8e110aaaa",
   )

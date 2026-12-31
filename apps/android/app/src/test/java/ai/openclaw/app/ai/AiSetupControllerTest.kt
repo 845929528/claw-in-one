@@ -417,6 +417,34 @@ class AiSetupControllerTest {
     }
 
   @Test
+  fun ollamaLocalChoiceStartsInteractiveOllamaAuthWizard() =
+    runTest {
+      val transport = SetupTransport()
+      transport.respond = { method, _ ->
+        when (method) {
+          "openclaw.setup.detect" -> googleChoices()
+          "openclaw.setup.auth.start" -> """{"sessionId":"session-1","done":false,"status":"running"}"""
+          "wizard.next" ->
+            """{"done":false,"status":"running","step":{"id":"mode","type":"select","title":"Ollama mode","options":[{"value":"local-only","label":"Local only"}]}}"""
+          else -> error("Unexpected method $method")
+        }
+      }
+      val harness = Harness(backgroundScope, transport)
+      harness.controller.onConnectionChanged()
+      runCurrent()
+
+      harness.controller.feature.actions
+        .chooseAuth("ollama")
+      runCurrent()
+
+      val startParams = transport.requests.single { it.first == "openclaw.setup.auth.start" }.second
+      assertTrue(startParams.contains(""""authChoice":"ollama""""))
+      val wizard = harness.controller.state.value as AiSetupState.Wizard
+      assertEquals("Ollama", wizard.label)
+      assertEquals("Ollama mode", wizard.step.title)
+    }
+
+  @Test
   fun failedDefaultModelVerificationRollsBackThePreviousModel() =
     runTest {
       val transport = SetupTransport()

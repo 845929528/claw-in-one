@@ -663,7 +663,7 @@ private fun environmentSetupCopy(step: EnvironmentSetupStep): FirstRunCopy =
       FirstRunCopy(
         phase = 3,
         title = nativeString("Prepare OpenClaw"),
-        body = nativeString("Install Chromium, ADB, VScreen support, Node, and OpenClaw in Linux."),
+        body = nativeString("Install Chromium, ADB, VScreen support, Node, Ollama, and OpenClaw in Linux."),
         primaryLabel = nativeString("Install environment"),
         action = SetupPrimaryAction.InstallEnvironment,
       )

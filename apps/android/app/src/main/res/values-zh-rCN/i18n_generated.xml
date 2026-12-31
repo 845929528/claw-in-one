@@ -152,6 +152,7 @@
     <string name="native_a3d0fc0e576fddc4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"连接已验证的手机，用于应用交付和 VScreen。"</string>
     <string name="native_7c4c793a874754aa" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"连接此手机"</string>
     <string name="native_e0ddf7a6cd208571" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"将此手机连接到本地开发运行环境，用于应用交付和 VScreen。"</string>
+    <string name="native_596bafb8e23fe85b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"连接本机 Ollama（http://127.0.0.1:11434）或局域网服务器"</string>
     <string name="native_9e6e2be6c06edb4b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在连接 App"</string>
     <string name="native_9e3fab0a2cd5afea" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在连接本地服务"</string>
     <string name="native_1c0cf6b4577637a2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在连接 AI 设置…"</string>
@@ -254,6 +255,7 @@
     <string name="native_dfcde9c3d56a8a42" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"如果重试后仍然失败，请在 Terminal 中运行此命令查看 Gateway 日志。"</string>
     <string name="native_8777e3a9e3ec54a0" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"不兼容"</string>
     <string name="native_cc7c7635efbef3a3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"在 Linux 中安装 Chromium、ADB、VScreen 支持、Node 和 OpenClaw。"</string>
+    <string name="native_02303c7e3f2c9ca2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"在 Linux 中安装 Chromium、ADB、VScreen 支持、Node、Ollama 和 OpenClaw。"</string>
     <string name="native_239b191b03914c53" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"安装运行环境"</string>
     <string name="native_8c1194703ae138c6" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"请在“本地环境”中安装或修复可选的 Android 开发工具包，然后再次检查。"</string>
     <string name="native_cd8121009dfdca6a" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"安装所选工具"</string>
@@ -327,6 +329,9 @@
     <string name="native_15133907259330da" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"未验证"</string>
     <string name="native_1f579cdb9ebd32e5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"只有一次性开发配对流程需要通知权限。"</string>
     <string name="native_768908e20c0750ac" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"通知不可用"</string>
+    <string name="native_c951fddc9af3428b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama（本地大模型）"</string>
+    <string name="native_b2036dab85d0f030" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama %1$s"</string>
+    <string name="native_c990992da82b5c1c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已连接 Ollama，但尚未安装本地模型。请在 Terminal 中运行 \'ollama pull qwen3:1.7b\' 后重试。"</string>
     <string name="native_7403888634b68dcb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"一次性本地服务设置"</string>
     <string name="native_218a8bc874925467" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"用于将 Linux 开发环境与此手机配对的一次性提示。"</string>
     <string name="native_61783cbd7decda10" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"打开“关于手机”"</string>

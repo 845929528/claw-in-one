@@ -65,6 +65,7 @@ import kotlinx.coroutines.delay
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 
 @Composable
 internal fun AiSetupRoute(
@@ -287,32 +288,35 @@ private fun AiChoices(
   Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
     Text(nativeString("Choose how to use AI"), style = ClawTheme.type.display, color = ClawTheme.colors.text)
     Spacer(Modifier.height(6.dp))
+    ClawPrimaryButton(
+      text = nativeString("Ollama (local model)"),
+      onClick = { onChooseAuth(AndroidAuthSurfacePolicy.OLLAMA_CHOICE_ID) },
+      modifier = Modifier.fillMaxWidth().testTag("ai-featured-auth"),
+    )
+    Text(
+      nativeString("Connect to local Ollama (http://127.0.0.1:11434) or a LAN server"),
+      style = ClawTheme.type.caption,
+      color = ClawTheme.colors.textMuted,
+    )
     if (featuredGoogleKey != null) {
-      ClawPrimaryButton(
+      ClawSecondaryButton(
         text = featuredGoogleKey.label,
         onClick = { onEnterApiKey(featuredGoogleKey.id) },
-        modifier = Modifier.fillMaxWidth().testTag("ai-featured-auth"),
+        modifier = Modifier.fillMaxWidth().testTag("ai-secondary-google-key"),
       )
       featuredGoogleKey.hint?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted) }
     } else {
       featured?.let { option ->
-        ClawPrimaryButton(
+        ClawSecondaryButton(
           text = nativeString(if (option.brandId == "openai") "Continue with ChatGPT" else option.label),
           onClick = { onChooseAuth(option.id) },
-          modifier = Modifier.fillMaxWidth().testTag("ai-featured-auth"),
+          modifier = Modifier.fillMaxWidth().testTag("ai-secondary-auth"),
         )
         option.hint?.let { Text(it, style = ClawTheme.type.caption, color = ClawTheme.colors.textMuted) }
       }
     }
-    if (featuredGoogleKey == null && featured == null && detection.authOptions.isNotEmpty()) {
-      ClawPrimaryButton(
-        text = nativeString("Sign in"),
-        onClick = onShowSignIn,
-        modifier = Modifier.fillMaxWidth(),
-      )
-    }
     if (detection.manualProviders.isNotEmpty()) {
-      ClawSecondaryButton(
+      ClawTextButton(
         text = nativeString("Use an API key"),
         onClick = onShowApiKeys,
         modifier = Modifier.fillMaxWidth(),
@@ -324,7 +328,7 @@ private fun AiChoices(
       } else {
         detection.authOptions
       }
-    if ((featuredGoogleKey != null || featured != null) && moreAuth.isNotEmpty()) {
+    if (moreAuth.isNotEmpty()) {
       ClawTextButton(
         text = nativeString("Other sign-in methods"),
         onClick = onShowSignIn,
@@ -436,7 +440,11 @@ private fun WizardStep(
   onCancel: () -> Unit,
 ) {
   val step = state.step
-  var text by remember(step.id) { mutableStateOf("") }
+  var text by remember(step.id) {
+    mutableStateOf(
+      if (step.sensitive) "" else (step.initialValue as? JsonPrimitive)?.contentOrNull.orEmpty(),
+    )
+  }
   val selected = remember(step.id) { mutableStateListOf<JsonElement>() }
   var browserError by remember(step.id) { mutableStateOf(false) }
   Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -507,8 +515,10 @@ private fun WizardStep(
       GatewayWizardStepType.Select,
       GatewayWizardStepType.Progress,
       -> Unit
-      GatewayWizardStepType.Confirm ->
+      GatewayWizardStepType.Confirm -> {
         ClawPrimaryButton(nativeString("Continue"), { onAnswer(step.id, JsonPrimitive(true)) }, Modifier.fillMaxWidth(), enabled = !state.submitting)
+        ClawSecondaryButton(nativeString("Skip"), { onAnswer(step.id, JsonPrimitive(false)) }, Modifier.fillMaxWidth(), enabled = !state.submitting)
+      }
       GatewayWizardStepType.Note,
       GatewayWizardStepType.Action,
       ->

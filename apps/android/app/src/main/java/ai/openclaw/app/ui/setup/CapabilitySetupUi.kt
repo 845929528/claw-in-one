@@ -87,6 +87,7 @@ internal fun setupComponentTitle(component: CapabilityComponent): String =
     ComponentKey.ChromiumRuntime -> nativeString("Chromium")
     ComponentKey.AdbRuntime -> nativeString("Android device runtime")
     ComponentKey.VScreenRuntimeAssets -> nativeString("VScreen runtime")
+    ComponentKey.OllamaRuntime -> nativeString("Ollama ${component.version}")
     ComponentKey.OpenClawRuntime -> nativeString("OpenClaw")
     ComponentKey.AndroidBuildFoundation -> nativeString("Android build environment")
     ComponentKey.AndroidSdk -> nativeString("Android SDK")
@@ -114,6 +115,7 @@ internal fun setupComponentShortName(component: CapabilityComponent): String =
     ComponentKey.ChromiumRuntime,
     ComponentKey.AdbRuntime,
     ComponentKey.VScreenRuntimeAssets,
+    ComponentKey.OllamaRuntime,
     -> nativeString("OpenClaw environment")
     ComponentKey.OpenClawRuntime -> nativeString("OpenClaw")
     else ->

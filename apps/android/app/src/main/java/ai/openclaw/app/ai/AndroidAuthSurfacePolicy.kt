@@ -8,8 +8,23 @@ internal object AndroidAuthSurfacePolicy {
   private const val OPENAI_PROVIDER_ID = "openai"
   private const val GOOGLE_PROVIDER_ID = "google"
   private const val GOOGLE_AI_STUDIO_CHOICE_ID = "gemini-api-key"
+  const val OLLAMA_PROVIDER_ID = "ollama"
+  const val OLLAMA_CHOICE_ID = "ollama"
   private val unsupportedManualProviderIds =
     setOf("setup-token", "github-copilot", "llama-cpp-existing-server", "lmstudio")
+
+  fun ollamaAuthOption(): AiSetupAuthOption =
+    AiSetupAuthOption(
+      id = OLLAMA_CHOICE_ID,
+      brandId = OLLAMA_PROVIDER_ID,
+      label = "Ollama",
+      hint = null,
+      groupLabel = "Ollama",
+      iconUrl = null,
+      websiteUrl = null,
+      kind = AiSetupAuthKind.Custom,
+      featured = true,
+    )
 
   fun featuredApiKeyProvider(providers: List<AiManualProvider>): AiManualProvider? =
     providers.firstOrNull { it.id == GOOGLE_AI_STUDIO_CHOICE_ID }

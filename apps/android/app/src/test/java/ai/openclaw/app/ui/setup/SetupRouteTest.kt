@@ -68,7 +68,7 @@ class SetupRouteTest {
 
     assertEquals(3, copy.phase)
     assertEquals("Prepare OpenClaw", copy.title)
-    assertEquals("Install Chromium, ADB, VScreen support, Node, and OpenClaw in Linux.", copy.body)
+    assertEquals("Install Chromium, ADB, VScreen support, Node, Ollama, and OpenClaw in Linux.", copy.body)
     assertEquals(SetupPrimaryAction.InstallEnvironment, copy.action)
     assertEquals("Install environment", copy.primaryLabel)
   }

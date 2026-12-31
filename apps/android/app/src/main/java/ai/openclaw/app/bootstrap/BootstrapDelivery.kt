@@ -1007,6 +1007,10 @@ internal fun supervisorEnvironment(
       environment.scrcpyServerSizeBytes.toString(),
     )
     appendShellAssignment("CLAW_IN_ONE_SCRCPY_SERVER_SHA256", environment.scrcpyServerSha256)
+    appendShellAssignment("CLAW_IN_ONE_OLLAMA_VERSION", environment.ollamaVersion)
+    appendShellAssignment("CLAW_IN_ONE_OLLAMA_URL", environment.ollamaUrl)
+    appendShellAssignment("CLAW_IN_ONE_OLLAMA_SIZE_BYTES", environment.ollamaSizeBytes.toString())
+    appendShellAssignment("CLAW_IN_ONE_OLLAMA_SHA256", environment.ollamaSha256)
     appendShellAssignment(
       "CLAW_IN_ONE_ANDROID_COMMAND_TOOLS_VERSION",
       capabilities.androidCommandToolsVersion,
