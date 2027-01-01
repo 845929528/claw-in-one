@@ -225,7 +225,7 @@ internal fun SetupRoute(
         },
         refresh = {
           launchFailed = false
-          coordinator.resume()
+          coordinator.checkAgain()
         },
         copyDiagnosticCommand = {
           val command = diagnosticCommand?.command

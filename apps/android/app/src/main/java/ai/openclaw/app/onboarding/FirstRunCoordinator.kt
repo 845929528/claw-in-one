@@ -29,6 +29,24 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 private const val DEFAULT_GATEWAY_CONNECT_TIMEOUT_MS = 45_000L
+private const val DEFAULT_PAIRING_RESPONSE_TIMEOUT_MS = 30_000L
+
+private enum class GatewayWatchdogPhase {
+  PairingResponse,
+  GatewayConnect,
+}
+
+internal fun formatPairingResponseTimeoutDetail(
+  stageName: String?,
+  lastCommandSequence: Long?,
+  expectedCommandSequence: Long?,
+): String {
+  val stage = stageName?.takeIf(String::isNotBlank) ?: "none"
+  val last = lastCommandSequence?.toString() ?: "none"
+  val expected = expectedCommandSequence?.toString() ?: "pending"
+  return "Supervisor did not answer the pairing request (stage=$stage, lastCommand=$last, expectedCommand=$expected). " +
+    "If an older ollama serve process is holding supervisor.lock, stop it in Terminal or restart Terminal, then tap Try again."
+}
 
 internal fun formatGatewayConnectionFailureDetail(display: GatewayConnectionDisplay): String? {
   val problem = display.problem
@@ -76,6 +94,7 @@ internal class FirstRunCoordinator(
   private val completeOnboarding: (OnboardingReceipt) -> Unit,
   private val gatewayConnectionDisplay: StateFlow<GatewayConnectionDisplay>? = null,
   private val gatewayConnectTimeoutMs: Long = DEFAULT_GATEWAY_CONNECT_TIMEOUT_MS,
+  private val pairingResponseTimeoutMs: Long = DEFAULT_PAIRING_RESPONSE_TIMEOUT_MS,
 ) {
   private val appContext = context.applicationContext
   private val supervisorPresent = MutableStateFlow(supervisorRepository.load() != null)
@@ -87,6 +106,7 @@ internal class FirstRunCoordinator(
   private var consumedSetupCode: String? = null
   private var clearedSetupCode: String? = null
   private var gatewayConnectWatchdog: Job? = null
+  private var gatewayWatchdogPhase: GatewayWatchdogPhase? = null
   private val localState =
     combine(
       deviceEligibility.state,
@@ -210,7 +230,7 @@ internal class FirstRunCoordinator(
               consumedSetupCode = setupCode
               connectStartedForFreshPairing = true
               gatewayFailure.value = null
-              startGatewayConnectWatchdog()
+              startGatewayConnectWatchdog(GatewayWatchdogPhase.GatewayConnect)
             }
             FirstRunGatewayConnectResult.InvalidSetup ->
               failGatewayConnect(detail = null, timedOut = false)
@@ -234,10 +254,10 @@ internal class FirstRunCoordinator(
           current is FirstRunState.EnvironmentSetup &&
             current.step is EnvironmentSetupStep.ConnectingGateway &&
             !current.step.starting
-        if (!waitingForGateway) {
-          cancelGatewayConnectWatchdog()
-        } else if (connectStartedForFreshPairing) {
-          startGatewayConnectWatchdog()
+        when {
+          !waitingForGateway -> cancelGatewayConnectWatchdog()
+          connectStartedForFreshPairing -> startGatewayConnectWatchdog(GatewayWatchdogPhase.GatewayConnect)
+          gatewayStartRequested -> startGatewayConnectWatchdog(GatewayWatchdogPhase.PairingResponse)
         }
         when {
           current is FirstRunState.Finalizing -> completeOnboarding(OnboardingReceipt.create(current.evidence))
@@ -258,21 +278,57 @@ internal class FirstRunCoordinator(
     pairingCommandSequence = currentSeq?.plus(1L)
     gatewayStartRequested = true
     supervisorControl.requestGatewayPairing()
+    val current = state.value
+    if (
+      current is FirstRunState.EnvironmentSetup &&
+      current.step is EnvironmentSetupStep.ConnectingGateway &&
+      !current.step.starting
+    ) {
+      startGatewayConnectWatchdog(GatewayWatchdogPhase.PairingResponse)
+    }
   }
 
-  private fun startGatewayConnectWatchdog() {
-    if (gatewayConnectWatchdog?.isActive == true) return
+  private fun startGatewayConnectWatchdog(phase: GatewayWatchdogPhase) {
+    if (gatewayConnectWatchdog?.isActive == true && gatewayWatchdogPhase == phase) return
+    cancelGatewayConnectWatchdog()
+    gatewayWatchdogPhase = phase
+    val timeoutMs =
+      when (phase) {
+        GatewayWatchdogPhase.PairingResponse -> pairingResponseTimeoutMs
+        GatewayWatchdogPhase.GatewayConnect -> gatewayConnectTimeoutMs
+      }
     gatewayConnectWatchdog =
       scope.launch {
-        delay(gatewayConnectTimeoutMs)
+        delay(timeoutMs)
         val latest = state.value
-        if (
+        val stillWaiting =
           latest is FirstRunState.EnvironmentSetup &&
-          latest.step is EnvironmentSetupStep.ConnectingGateway &&
-          !latest.step.starting &&
-          connectStartedForFreshPairing
-        ) {
-          failGatewayConnect(detail = lastGatewayErrorDetail, timedOut = true)
+            latest.step is EnvironmentSetupStep.ConnectingGateway &&
+            !latest.step.starting
+        if (!stillWaiting) return@launch
+        when (phase) {
+          GatewayWatchdogPhase.GatewayConnect ->
+            if (connectStartedForFreshPairing) {
+              failGatewayConnect(detail = lastGatewayErrorDetail, timedOut = true)
+            }
+          GatewayWatchdogPhase.PairingResponse ->
+            if (gatewayStartRequested && !connectStartedForFreshPairing) {
+              val lastStatus =
+                when (val supervisor = supervisorControl.state.value) {
+                  is SupervisorControlState.Status -> supervisor.value
+                  is SupervisorControlState.Waiting -> supervisor.latestStatus
+                  else -> null
+                }
+              failGatewayConnect(
+                detail =
+                  formatPairingResponseTimeoutDetail(
+                    stageName = lastStatus?.stage?.wireName,
+                    lastCommandSequence = lastStatus?.commandSequence,
+                    expectedCommandSequence = pairingCommandSequence,
+                  ),
+                timedOut = true,
+              )
+            }
         }
       }
   }
@@ -280,6 +336,7 @@ internal class FirstRunCoordinator(
   private fun cancelGatewayConnectWatchdog() {
     gatewayConnectWatchdog?.cancel()
     gatewayConnectWatchdog = null
+    gatewayWatchdogPhase = null
   }
 
   private fun failGatewayConnect(
@@ -306,6 +363,19 @@ internal class FirstRunCoordinator(
     }
   }
 
+  fun checkAgain() {
+    deviceEligibility.refresh()
+    if (state.value == FirstRunState.Completed) return
+    if (deviceEligibility.state.value.eligibility != DeviceEligibility.Ready) return
+    supervisorPresent.value = supervisorRepository.load() != null
+    val environment = state.value as? FirstRunState.EnvironmentSetup
+    if (supervisorPresent.value && environment?.step is EnvironmentSetupStep.ConnectingGateway) {
+      requestFreshGatewayPairing()
+      return
+    }
+    resume()
+  }
+
   fun resume() {
     deviceEligibility.refresh()
     if (state.value == FirstRunState.Completed) return
@@ -322,6 +392,14 @@ internal class FirstRunCoordinator(
           lastGatewayErrorDetail = null
           cancelGatewayConnectWatchdog()
           supervisorControl.resume()
+        } else if (!environment.step.starting) {
+          val phase =
+            if (connectStartedForFreshPairing) {
+              GatewayWatchdogPhase.GatewayConnect
+            } else {
+              GatewayWatchdogPhase.PairingResponse
+            }
+          startGatewayConnectWatchdog(phase)
         }
         return
       }

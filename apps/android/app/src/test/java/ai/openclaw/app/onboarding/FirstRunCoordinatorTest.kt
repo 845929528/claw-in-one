@@ -88,4 +88,20 @@ class FirstRunCoordinatorTest {
       ),
     )
   }
+
+  @Test
+  fun pairingResponseTimeoutDetailReportsStageSequencesAndLockGuidance() {
+    val detail =
+      formatPairingResponseTimeoutDetail(
+        stageName = "gateway_ready",
+        lastCommandSequence = 5,
+        expectedCommandSequence = 6,
+      )
+
+    assertTrue(detail.contains("stage=gateway_ready"))
+    assertTrue(detail.contains("lastCommand=5"))
+    assertTrue(detail.contains("expectedCommand=6"))
+    assertTrue(detail.contains("supervisor.lock"))
+    assertTrue(detail.contains("ollama serve"))
+  }
 }
