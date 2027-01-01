@@ -1030,10 +1030,10 @@ internal val nativeStringResourceIds: Map<String, Int> =
     "Enter an API key or token first." to R.string.native_771319cf1e8c1c64,
     "Gateway log command" to R.string.native_18a0b407b99ee1c7,
     "If retrying still fails, run this command in Terminal to view the Gateway log." to R.string.native_dfcde9c3d56a8a42,
-    "Connect to local Ollama (http://127.0.0.1:11434) or a LAN server" to R.string.native_596bafb8e23fe85b,
     "Install Chromium, ADB, VScreen support, Node, Ollama, and OpenClaw in Linux." to R.string.native_02303c7e3f2c9ca2,
-    "Ollama (local model)" to R.string.native_c951fddc9af3428b,
     "Ollama \${component.version}" to R.string.native_b2036dab85d0f030,
     "Ollama connected, but no local model is installed yet. Run 'ollama pull qwen3:1.7b' in Terminal and try again." to R.string.native_c990992da82b5c1c,
     "Timed out waiting for the local Gateway connection (127.0.0.1:18789). If a VPN is active, turn it off or bypass ClawInOne and Terminal, then try again." to R.string.native_4a7972e6c79ffbfe,
+    "Ollama (local small model)" to R.string.native_e8a606e171a16641,
+    "Recommended: qwen3:1.7b (~1.4 GB) via local Ollama (http://127.0.0.1:11434)" to R.string.native_2d3b6291ed3aa975,
   )

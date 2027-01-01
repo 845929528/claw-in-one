@@ -152,7 +152,6 @@
     <string name="native_a3d0fc0e576fddc4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線已驗證的手機，用於應用交付和 VScreen。"</string>
     <string name="native_7c4c793a874754aa" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線此手機"</string>
     <string name="native_e0ddf7a6cd208571" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"將此手機連線到本機開發執行環境，用於應用交付和 VScreen。"</string>
-    <string name="native_596bafb8e23fe85b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"連線本機 Ollama（http://127.0.0.1:11434）或區域網路伺服器"</string>
     <string name="native_9e6e2be6c06edb4b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在連線 App"</string>
     <string name="native_9e3fab0a2cd5afea" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在連線本機服務"</string>
     <string name="native_1c0cf6b4577637a2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"正在連線 AI 設定…"</string>
@@ -329,7 +328,7 @@
     <string name="native_15133907259330da" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"未驗證"</string>
     <string name="native_1f579cdb9ebd32e5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"只有一次性開發配對流程需要通知許可權。"</string>
     <string name="native_768908e20c0750ac" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"通知不可用"</string>
-    <string name="native_c951fddc9af3428b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama（本機大模型）"</string>
+    <string name="native_e8a606e171a16641" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama（本機小模型）"</string>
     <string name="native_b2036dab85d0f030" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama %1$s"</string>
     <string name="native_c990992da82b5c1c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"已連線 Ollama，但尚未安裝本機模型。請在 Terminal 中執行 \'ollama pull qwen3:1.7b\' 後重試。"</string>
     <string name="native_7403888634b68dcb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"一次性本機服務設定"</string>
@@ -424,6 +423,7 @@
     <string name="native_8c4793b0c1e684bd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React Native、Developer Node、Hermes、Gradle 和 Android NDK · 約 3–4 GB"</string>
     <string name="native_ce0b748746595031" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React、TypeScript、Vite 和 Node API 服務 · 約 300 MB"</string>
     <string name="native_72ed245d2cf11822" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"原因"</string>
+    <string name="native_2d3b6291ed3aa975" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"推薦：透過本機 Ollama（http://127.0.0.1:11434）使用 qwen3:1.7b（約 1.4 GB）"</string>
     <string name="native_a95f3744e7f9e9e8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請先重新連線，再更改此 Plugin。"</string>
     <string name="native_e738c0527cdcffa8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"請先重新連線，再重新整理 Plugin 目錄。"</string>
     <string name="native_e9f0277b6d89a8b3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"重新連線此手機"</string>

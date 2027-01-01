@@ -152,7 +152,6 @@
     <string name="native_a3d0fc0e576fddc4" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Connect the verified phone for app delivery and VScreen."</string>
     <string name="native_7c4c793a874754aa" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Connect this phone"</string>
     <string name="native_e0ddf7a6cd208571" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Connect this phone to the local development runtime for app delivery and VScreen."</string>
-    <string name="native_596bafb8e23fe85b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Connect to local Ollama (http://127.0.0.1:11434) or a LAN server"</string>
     <string name="native_9e6e2be6c06edb4b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Connecting the app"</string>
     <string name="native_9e3fab0a2cd5afea" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Connecting the local service"</string>
     <string name="native_1c0cf6b4577637a2" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Connecting to AI setup…"</string>
@@ -329,7 +328,7 @@
     <string name="native_15133907259330da" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Not verified"</string>
     <string name="native_1f579cdb9ebd32e5" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Notifications are required only during the one-time development pairing flow."</string>
     <string name="native_768908e20c0750ac" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Notifications are unavailable"</string>
-    <string name="native_c951fddc9af3428b" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama (local model)"</string>
+    <string name="native_e8a606e171a16641" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama (local small model)"</string>
     <string name="native_b2036dab85d0f030" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama %1$s"</string>
     <string name="native_c990992da82b5c1c" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Ollama connected, but no local model is installed yet. Run \'ollama pull qwen3:1.7b\' in Terminal and try again."</string>
     <string name="native_7403888634b68dcb" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"One-time local service setup"</string>
@@ -424,6 +423,7 @@
     <string name="native_8c4793b0c1e684bd" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React Native, Developer Node, Hermes, Gradle, and Android NDK · about 3–4 GB"</string>
     <string name="native_ce0b748746595031" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"React, TypeScript, Vite, and a Node API server · about 300 MB"</string>
     <string name="native_72ed245d2cf11822" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Reasons"</string>
+    <string name="native_2d3b6291ed3aa975" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Recommended: qwen3:1.7b (~1.4 GB) via local Ollama (http://127.0.0.1:11434)"</string>
     <string name="native_a95f3744e7f9e9e8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Reconnect before changing this Plugin."</string>
     <string name="native_e738c0527cdcffa8" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Reconnect before refreshing the Plugin catalog."</string>
     <string name="native_e9f0277b6d89a8b3" formatted="false" tools:ignore="Typos,TypographyDashes,TypographyEllipsis">"Reconnect this phone"</string>

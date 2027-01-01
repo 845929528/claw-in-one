@@ -289,12 +289,12 @@ private fun AiChoices(
     Text(nativeString("Choose how to use AI"), style = ClawTheme.type.display, color = ClawTheme.colors.text)
     Spacer(Modifier.height(6.dp))
     ClawPrimaryButton(
-      text = nativeString("Ollama (local model)"),
+      text = nativeString("Ollama (local small model)"),
       onClick = { onChooseAuth(AndroidAuthSurfacePolicy.OLLAMA_CHOICE_ID) },
       modifier = Modifier.fillMaxWidth().testTag("ai-featured-auth"),
     )
     Text(
-      nativeString("Connect to local Ollama (http://127.0.0.1:11434) or a LAN server"),
+      nativeString("Recommended: qwen3:1.7b (~1.4 GB) via local Ollama (http://127.0.0.1:11434)"),
       style = ClawTheme.type.caption,
       color = ClawTheme.colors.textMuted,
     )

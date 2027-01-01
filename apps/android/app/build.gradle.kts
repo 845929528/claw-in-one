@@ -80,7 +80,7 @@ abstract class GenerateClawInOneBootstrapAssets
 
 val dnsjavaInetAddressResolverService = "META-INF/services/java.net.spi.InetAddressResolverProvider"
 val androidSourceNamespace = "ai.openclaw.app"
-val clawInOneApplicationId = "io.github.boxuechen.clawinone"
+val clawInOneApplicationId = "io.github.boxuechen.clawinone.small"
 val productVersionFile = rootProject.file("Config/ProductVersion.properties")
 val thirdPartyLicensesDir = rootProject.file("THIRD_PARTY_LICENSES")
 val clawInOneBootstrapSourceDir =
