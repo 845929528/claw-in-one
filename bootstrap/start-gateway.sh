@@ -252,6 +252,8 @@ const path = require("node:path");
 const distDir = process.argv[2];
 const targetModel = "qwen3:1.7b";
 const targetSize = "about 1.4 GB";
+const targetLocalContextTokens = 8192;
+const targetDefaultMaxTokens = 4096;
 
 function patchFile(filePath, replacements) {
   const original = fs.readFileSync(filePath, "utf8");
@@ -272,6 +274,8 @@ for (const entry of fs.readdirSync(distDir, { withFileTypes: true })) {
   if (/^defaults-.*\.mjs$/.test(entry.name)) {
     patchFile(fullPath, [
       [/const OLLAMA_DEFAULT_MODEL = "[^"]+";/, `const OLLAMA_DEFAULT_MODEL = "${targetModel}";`],
+      [/const OLLAMA_LOCAL_CONTEXT_TOKENS = [^;]+;/, `const OLLAMA_LOCAL_CONTEXT_TOKENS = ${targetLocalContextTokens};`],
+      [/const OLLAMA_DEFAULT_MAX_TOKENS = [^;]+;/, `const OLLAMA_DEFAULT_MAX_TOKENS = ${targetDefaultMaxTokens};`],
     ]);
   } else if (/^setup\.runtime-.*\.mjs$/.test(entry.name)) {
     patchFile(fullPath, [
@@ -445,6 +449,11 @@ start_local_ollama_if_installed() {
   mkdir -p "$install_root/ollama/models" "$install_root/logs"
   OLLAMA_HOST="127.0.0.1:11434" \
     OLLAMA_MODELS="$install_root/ollama/models" \
+    OLLAMA_FLASH_ATTENTION="1" \
+    OLLAMA_KV_CACHE_TYPE="q8_0" \
+    OLLAMA_CONTEXT_LENGTH="8192" \
+    OLLAMA_NUM_PARALLEL="1" \
+    OLLAMA_MAX_LOADED_MODELS="1" \
     nohup "$ollama_bin" serve 9>&- >> "$install_root/logs/ollama.log" 2>&1 </dev/null &
 }
 

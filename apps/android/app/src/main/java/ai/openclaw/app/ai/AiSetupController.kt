@@ -736,7 +736,7 @@ internal class AiSetupController(
 
   private suspend fun requestVerification(connection: AiGatewayConnection): AiSetupVerification =
     parseAiSetupVerification(
-      transport.request(connection, GatewayMethod.OpenclawSetupVerify.rawValue, aiSetupVerifyParams(connection.defaultAgentId), SETUP_REQUEST_TIMEOUT_MS),
+      transport.request(connection, GatewayMethod.OpenclawSetupVerify.rawValue, aiSetupVerifyParams(connection.defaultAgentId), SETUP_VERIFY_TIMEOUT_MS),
       json,
     ) ?: error("Malformed setup verification")
 
@@ -1028,6 +1028,7 @@ internal class AiSetupController(
   private companion object {
     const val OWNER_ID = "ai-setup"
     const val SETUP_REQUEST_TIMEOUT_MS = 60_000L
+    const val SETUP_VERIFY_TIMEOUT_MS = 120_000L
     const val PREPARE_MODEL_LIST_RETRIES = 4
     const val PREPARE_MODEL_LIST_RETRY_MS = 800L
   }

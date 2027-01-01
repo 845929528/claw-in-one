@@ -33,7 +33,17 @@ test("start-gateway patches OpenClaw Ollama defaults to qwen3:1.7b before plugin
   try {
     const defaultsPath = path.join(tmpDir, "defaults-DS-fC1eu.mjs");
     const setupRuntimePath = path.join(tmpDir, "setup.runtime-CF0JzBp3.mjs");
-    fs.writeFileSync(defaultsPath, 'const OLLAMA_DEFAULT_MODEL = "gemma4";\n', "utf8");
+    fs.writeFileSync(
+      defaultsPath,
+      [
+        'const OLLAMA_DEFAULT_MODEL = "gemma4";',
+        "const OLLAMA_DEFAULT_CONTEXT_WINDOW = 128e3;",
+        "const OLLAMA_LOCAL_CONTEXT_TOKENS = 32768;",
+        "const OLLAMA_DEFAULT_MAX_TOKENS = 8192;",
+        "",
+      ].join("\n"),
+      "utf8",
+    );
     fs.writeFileSync(
       setupRuntimePath,
       [
@@ -44,14 +54,19 @@ test("start-gateway patches OpenClaw Ollama defaults to qwen3:1.7b before plugin
       "utf8",
     );
 
+    const expectedDefaults = [
+      'const OLLAMA_DEFAULT_MODEL = "qwen3:1.7b";',
+      "const OLLAMA_DEFAULT_CONTEXT_WINDOW = 128e3;",
+      "const OLLAMA_LOCAL_CONTEXT_TOKENS = 8192;",
+      "const OLLAMA_DEFAULT_MAX_TOKENS = 4096;",
+      "",
+    ].join("\n");
+
     execFileSync(process.execPath, ["-", tmpDir], {
       input: script,
       stdio: ["pipe", "pipe", "pipe"],
     });
-    assert.equal(
-      fs.readFileSync(defaultsPath, "utf8"),
-      'const OLLAMA_DEFAULT_MODEL = "qwen3:1.7b";\n',
-    );
+    assert.equal(fs.readFileSync(defaultsPath, "utf8"), expectedDefaults);
     assert.equal(
       fs.readFileSync(setupRuntimePath, "utf8"),
       [
@@ -70,10 +85,7 @@ test("start-gateway patches OpenClaw Ollama defaults to qwen3:1.7b before plugin
       input: script,
       stdio: ["pipe", "pipe", "pipe"],
     });
-    assert.equal(
-      fs.readFileSync(defaultsPath, "utf8"),
-      'const OLLAMA_DEFAULT_MODEL = "qwen3:1.7b";\n',
-    );
+    assert.equal(fs.readFileSync(defaultsPath, "utf8"), expectedDefaults);
     assert.equal(
       fs.readFileSync(setupRuntimePath, "utf8"),
       [
@@ -89,4 +101,14 @@ test("start-gateway patches OpenClaw Ollama defaults to qwen3:1.7b before plugin
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("start-gateway launches local ollama serve with mobile low-memory KV cache settings and closed lock fd", () => {
+  const startGateway = fs.readFileSync(path.join(root, "bootstrap/start-gateway.sh"), "utf8");
+  assert.match(startGateway, /OLLAMA_FLASH_ATTENTION="1"/);
+  assert.match(startGateway, /OLLAMA_KV_CACHE_TYPE="q8_0"/);
+  assert.match(startGateway, /OLLAMA_CONTEXT_LENGTH="8192"/);
+  assert.match(startGateway, /OLLAMA_NUM_PARALLEL="1"/);
+  assert.match(startGateway, /OLLAMA_MAX_LOADED_MODELS="1"/);
+  assert.match(startGateway, /nohup "\$ollama_bin" serve 9>&-/);
 });
