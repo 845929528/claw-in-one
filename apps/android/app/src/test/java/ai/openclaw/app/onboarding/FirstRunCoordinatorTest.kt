@@ -1,7 +1,12 @@
 package ai.openclaw.app.onboarding
 
+import ai.openclaw.app.GatewayConnectionDisplay
+import ai.openclaw.app.GatewayConnectionProblem
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FirstRunCoordinatorTest {
@@ -20,4 +25,67 @@ class FirstRunCoordinatorTest {
 
       assertEquals(listOf("discarded", "published", "monitor-reset"), events)
     }
+
+  @Test
+  fun pairingStatusIgnoresStaleCachedSetupCodeUntilFreshPairingCompletes() {
+    assertFalse(
+      shouldAcceptPairingStatus(
+        gatewayStartRequested = false,
+        pairingCommandSequence = null,
+        statusCommandSequence = 5,
+      ),
+    )
+    assertFalse(
+      shouldAcceptPairingStatus(
+        gatewayStartRequested = true,
+        pairingCommandSequence = 6,
+        statusCommandSequence = 5,
+      ),
+    )
+    assertTrue(
+      shouldAcceptPairingStatus(
+        gatewayStartRequested = true,
+        pairingCommandSequence = 6,
+        statusCommandSequence = 6,
+      ),
+    )
+    assertTrue(
+      shouldAcceptPairingStatus(
+        gatewayStartRequested = true,
+        pairingCommandSequence = null,
+        statusCommandSequence = 6,
+      ),
+    )
+  }
+
+  @Test
+  fun connectionFailureDetailExtractsProblemsAndGatewayErrors() {
+    assertNull(formatGatewayConnectionFailureDetail(GatewayConnectionDisplay(false, "Connecting…", null)))
+    assertNull(formatGatewayConnectionFailureDetail(GatewayConnectionDisplay(false, "Offline", null)))
+    assertEquals(
+      "Gateway error: SSLHandshakeException",
+      formatGatewayConnectionFailureDetail(
+        GatewayConnectionDisplay(false, "Gateway error: SSLHandshakeException", null),
+      ),
+    )
+    assertEquals(
+      "UNAUTHORIZED: bootstrap token expired",
+      formatGatewayConnectionFailureDetail(
+        GatewayConnectionDisplay(
+          isConnected = false,
+          statusText = "bootstrap token expired",
+          problem =
+            GatewayConnectionProblem(
+              code = "UNAUTHORIZED",
+              message = "bootstrap token expired",
+              reason = null,
+              requestId = null,
+              recommendedNextStep = null,
+              pauseReconnect = true,
+              retryable = false,
+            ),
+        ),
+      ),
+    )
+  }
 }

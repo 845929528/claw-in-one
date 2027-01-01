@@ -68,6 +68,7 @@ internal sealed interface FirstRunFailure {
   data class GatewayPairing(
     val exitCode: Int?,
     val timedOut: Boolean = false,
+    val detail: String? = null,
   ) : FirstRunFailure
 
   data object GatewayPortForwarding : FirstRunFailure

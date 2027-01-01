@@ -778,13 +778,17 @@ private fun failureBody(failure: FirstRunFailure): String =
         "The local service rejected this setup plan (exit \$code). Refresh its saved plan and try again.",
         failure.exitCode,
       )
-    is FirstRunFailure.GatewayPairing ->
-      failure.exitCode?.let { nativeString("The local Gateway stopped with exit code \$code. Try again.", it) }
-        ?: if (failure.timedOut) {
-          nativeString("Timed out waiting for the local Gateway connection (127.0.0.1:18789). If a VPN is active, turn it off or bypass ClawInOne and Terminal, then try again.")
-        } else {
-          nativeString("The local Gateway returned an invalid connection response. Try again.")
-        }
+    is FirstRunFailure.GatewayPairing -> {
+      val base =
+        failure.exitCode?.let { nativeString("The local Gateway stopped with exit code \$code. Try again.", it) }
+          ?: if (failure.timedOut) {
+            nativeString("Timed out waiting for the local Gateway connection (127.0.0.1:18789). If a VPN is active, turn it off or bypass ClawInOne and Terminal, then try again.")
+          } else {
+            nativeString("The local Gateway returned an invalid connection response. Try again.")
+          }
+      val detail = failure.detail?.trim()?.takeIf(String::isNotEmpty)
+      if (detail == null) base else "$base\n\n$detail"
+    }
     FirstRunFailure.GatewayPortForwarding ->
       nativeString("Approve Terminal's OpenClaw port-forwarding request, then return here and try again. The port is exposed only on this device.")
   }

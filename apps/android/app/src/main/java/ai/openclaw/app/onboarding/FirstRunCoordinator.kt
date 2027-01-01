@@ -1,5 +1,6 @@
 package ai.openclaw.app.onboarding
 
+import ai.openclaw.app.GatewayConnectionDisplay
 import ai.openclaw.app.ai.AiSetupState
 import ai.openclaw.app.bootstrap.BootstrapDeliveryController
 import ai.openclaw.app.bootstrap.BootstrapDeliveryState
@@ -12,6 +13,7 @@ import ai.openclaw.app.eligibility.DeviceEligibilitySnapshot
 import ai.openclaw.app.supervisor.SupervisorControlController
 import ai.openclaw.app.supervisor.SupervisorControlRepository
 import ai.openclaw.app.supervisor.SupervisorControlState
+import ai.openclaw.app.supervisor.SupervisorOperation
 import ai.openclaw.app.supervisor.SupervisorStatusStage
 import android.content.Context
 import kotlinx.coroutines.CoroutineScope
@@ -26,7 +28,38 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-private const val DEFAULT_GATEWAY_CONNECT_TIMEOUT_MS = 20_000L
+private const val DEFAULT_GATEWAY_CONNECT_TIMEOUT_MS = 45_000L
+
+internal fun formatGatewayConnectionFailureDetail(display: GatewayConnectionDisplay): String? {
+  val problem = display.problem
+  if (problem != null) {
+    val message = problem.message.trim()
+    val code = problem.code?.trim().orEmpty()
+    return when {
+      code.isNotEmpty() && message.isNotEmpty() -> "$code: $message"
+      message.isNotEmpty() -> message
+      code.isNotEmpty() -> code
+      else -> null
+    }
+  }
+  val status = display.statusText.trim()
+  return status.takeIf {
+    it.startsWith("Gateway error:") ||
+      it.startsWith("Failed:") ||
+      it == "Connected (operator offline)" ||
+      it == "Reconnecting…"
+  }
+}
+
+internal fun shouldAcceptPairingStatus(
+  gatewayStartRequested: Boolean,
+  pairingCommandSequence: Long?,
+  statusCommandSequence: Long,
+): Boolean {
+  if (!gatewayStartRequested) return false
+  val minSequence = pairingCommandSequence ?: return true
+  return statusCommandSequence >= minSequence
+}
 
 internal class FirstRunCoordinator(
   context: Context,
@@ -41,12 +74,16 @@ internal class FirstRunCoordinator(
   onboardingReceipt: StateFlow<OnboardingReceipt?>,
   private val connectGateway: suspend (String) -> FirstRunGatewayConnectResult,
   private val completeOnboarding: (OnboardingReceipt) -> Unit,
+  private val gatewayConnectionDisplay: StateFlow<GatewayConnectionDisplay>? = null,
   private val gatewayConnectTimeoutMs: Long = DEFAULT_GATEWAY_CONNECT_TIMEOUT_MS,
 ) {
   private val appContext = context.applicationContext
   private val supervisorPresent = MutableStateFlow(supervisorRepository.load() != null)
   private val gatewayFailure = MutableStateFlow<FirstRunFailure?>(null)
-  private var gatewayStartRequested = false
+  @Volatile private var gatewayStartRequested = false
+  @Volatile private var pairingCommandSequence: Long? = null
+  @Volatile private var connectStartedForFreshPairing = false
+  @Volatile private var lastGatewayErrorDetail: String? = null
   private var consumedSetupCode: String? = null
   private var clearedSetupCode: String? = null
   private var gatewayConnectWatchdog: Job? = null
@@ -122,27 +159,70 @@ internal class FirstRunCoordinator(
         .filter { it }
         .collect { BootstrapHandoffService.start(appContext) }
     }
+    gatewayConnectionDisplay?.let { displayFlow ->
+      scope.launch {
+        displayFlow.collect { display ->
+          if (!connectStartedForFreshPairing) return@collect
+          if (display.isConnected) {
+            lastGatewayErrorDetail = null
+            return@collect
+          }
+          val detail = formatGatewayConnectionFailureDetail(display)
+          if (detail != null) {
+            lastGatewayErrorDetail = detail
+          }
+          val problem = display.problem
+          if (problem != null && problem.pauseReconnect && !problem.canAutoRetry) {
+            failGatewayConnect(detail = detail, timedOut = false)
+          }
+        }
+      }
+    }
     scope.launch {
       combine(supervisorControl.state, gatewayConnected) { supervisor, connected ->
         supervisor to connected
       }.collect { (supervisor, connected) ->
+        if (
+          supervisor is SupervisorControlState.Waiting &&
+          supervisor.command.operation == SupervisorOperation.RequestGatewayPairing
+        ) {
+          pairingCommandSequence = maxOf(pairingCommandSequence ?: 0L, supervisor.sequence)
+          return@collect
+        }
         val status = (supervisor as? SupervisorControlState.Status)?.value ?: return@collect
         if (status.stage != SupervisorStatusStage.GatewayPairingReady) return@collect
+        if (
+          !shouldAcceptPairingStatus(
+            gatewayStartRequested = gatewayStartRequested,
+            pairingCommandSequence = pairingCommandSequence,
+            statusCommandSequence = status.commandSequence,
+          )
+        ) {
+          return@collect
+        }
         val setupCode = status.setupCode
         if (setupCode == null) {
-          gatewayFailure.value = FirstRunFailure.GatewayPairing(exitCode = null)
+          failGatewayConnect(detail = null, timedOut = false)
         } else if (!connected && setupCode != consumedSetupCode) {
+          lastGatewayErrorDetail = null
           when (connectGateway(setupCode)) {
             FirstRunGatewayConnectResult.Started -> {
               consumedSetupCode = setupCode
+              connectStartedForFreshPairing = true
               gatewayFailure.value = null
+              startGatewayConnectWatchdog()
             }
             FirstRunGatewayConnectResult.InvalidSetup ->
-              gatewayFailure.value = FirstRunFailure.GatewayPairing(exitCode = null)
-            FirstRunGatewayConnectResult.PortForwardingRequired ->
+              failGatewayConnect(detail = null, timedOut = false)
+            FirstRunGatewayConnectResult.PortForwardingRequired -> {
+              cancelGatewayConnectWatchdog()
+              connectStartedForFreshPairing = false
               gatewayFailure.value = FirstRunFailure.GatewayPortForwarding
+            }
           }
         } else if (connected && setupCode != clearedSetupCode) {
+          cancelGatewayConnectWatchdog()
+          connectStartedForFreshPairing = false
           clearedSetupCode = setupCode
           supervisorControl.resume()
         }
@@ -155,34 +235,74 @@ internal class FirstRunCoordinator(
             current.step is EnvironmentSetupStep.ConnectingGateway &&
             !current.step.starting
         if (!waitingForGateway) {
-          gatewayConnectWatchdog?.cancel()
-          gatewayConnectWatchdog = null
-        } else if (gatewayConnectWatchdog?.isActive != true) {
-          gatewayConnectWatchdog =
-            scope.launch {
-              delay(gatewayConnectTimeoutMs)
-              val latest = state.value
-              if (
-                latest is FirstRunState.EnvironmentSetup &&
-                latest.step is EnvironmentSetupStep.ConnectingGateway &&
-                !latest.step.starting
-              ) {
-                gatewayStartRequested = false
-                consumedSetupCode = null
-                clearedSetupCode = null
-                gatewayFailure.value = FirstRunFailure.GatewayPairing(exitCode = null, timedOut = true)
-              }
-            }
+          cancelGatewayConnectWatchdog()
+        } else if (connectStartedForFreshPairing) {
+          startGatewayConnectWatchdog()
         }
         when {
           current is FirstRunState.Finalizing -> completeOnboarding(OnboardingReceipt.create(current.evidence))
-          waitingForGateway && !gatewayStartRequested -> {
-            gatewayStartRequested = true
-            gatewayFailure.value = null
-            supervisorControl.requestGatewayPairing()
-          }
+          waitingForGateway && !gatewayStartRequested -> requestFreshGatewayPairing()
         }
       }
+    }
+  }
+
+  private fun requestFreshGatewayPairing() {
+    val currentSeq = (supervisorControl.state.value as? SupervisorControlState.Status)?.value?.commandSequence
+    cancelGatewayConnectWatchdog()
+    gatewayFailure.value = null
+    consumedSetupCode = null
+    clearedSetupCode = null
+    connectStartedForFreshPairing = false
+    lastGatewayErrorDetail = null
+    pairingCommandSequence = currentSeq?.plus(1L)
+    gatewayStartRequested = true
+    supervisorControl.requestGatewayPairing()
+  }
+
+  private fun startGatewayConnectWatchdog() {
+    if (gatewayConnectWatchdog?.isActive == true) return
+    gatewayConnectWatchdog =
+      scope.launch {
+        delay(gatewayConnectTimeoutMs)
+        val latest = state.value
+        if (
+          latest is FirstRunState.EnvironmentSetup &&
+          latest.step is EnvironmentSetupStep.ConnectingGateway &&
+          !latest.step.starting &&
+          connectStartedForFreshPairing
+        ) {
+          failGatewayConnect(detail = lastGatewayErrorDetail, timedOut = true)
+        }
+      }
+  }
+
+  private fun cancelGatewayConnectWatchdog() {
+    gatewayConnectWatchdog?.cancel()
+    gatewayConnectWatchdog = null
+  }
+
+  private fun failGatewayConnect(
+    detail: String?,
+    timedOut: Boolean,
+  ) {
+    cancelGatewayConnectWatchdog()
+    gatewayStartRequested = false
+    pairingCommandSequence = null
+    connectStartedForFreshPairing = false
+    consumedSetupCode = null
+    clearedSetupCode = null
+    gatewayFailure.value = FirstRunFailure.GatewayPairing(exitCode = null, timedOut = timedOut, detail = detail)
+  }
+
+  internal fun reportGatewayConnectFailure(detail: String) {
+    val current = state.value
+    if (current == FirstRunState.Completed) return
+    if (
+      current is FirstRunState.EnvironmentSetup &&
+      current.step is EnvironmentSetupStep.ConnectingGateway
+    ) {
+      failGatewayConnect(detail = detail.trim().takeIf(String::isNotEmpty), timedOut = false)
     }
   }
 
@@ -194,11 +314,16 @@ internal class FirstRunCoordinator(
     if (supervisorPresent.value) {
       val environment = state.value as? FirstRunState.EnvironmentSetup
       if (environment?.step is EnvironmentSetupStep.ConnectingGateway) {
-        gatewayStartRequested = false
-        consumedSetupCode = null
-        clearedSetupCode = null
-        gatewayConnectWatchdog?.cancel()
-        gatewayConnectWatchdog = null
+        if (!gatewayStartRequested) {
+          consumedSetupCode = null
+          clearedSetupCode = null
+          pairingCommandSequence = null
+          connectStartedForFreshPairing = false
+          lastGatewayErrorDetail = null
+          cancelGatewayConnectWatchdog()
+          supervisorControl.resume()
+        }
+        return
       }
       supervisorControl.resume()
     } else {
@@ -240,24 +365,9 @@ internal class FirstRunCoordinator(
           is FirstRunFailure.Supervisor -> supervisorControl.resume()
           is FirstRunFailure.Setup -> supervisorControl.retryCapabilities(current.failure.planId)
           is FirstRunFailure.SetupPlanRejected -> supervisorControl.resume()
-          is FirstRunFailure.GatewayPairing -> {
-            gatewayConnectWatchdog?.cancel()
-            gatewayConnectWatchdog = null
-            gatewayFailure.value = null
-            consumedSetupCode = null
-            clearedSetupCode = null
-            gatewayStartRequested = true
-            supervisorControl.requestGatewayPairing()
-          }
-          FirstRunFailure.GatewayPortForwarding -> {
-            gatewayConnectWatchdog?.cancel()
-            gatewayConnectWatchdog = null
-            gatewayFailure.value = null
-            consumedSetupCode = null
-            clearedSetupCode = null
-            gatewayStartRequested = true
-            supervisorControl.requestGatewayPairing()
-          }
+          is FirstRunFailure.GatewayPairing,
+          FirstRunFailure.GatewayPortForwarding,
+          -> requestFreshGatewayPairing()
         }
       else -> resume()
     }

@@ -206,6 +206,20 @@ class SetupRouteTest {
   }
 
   @Test
+  fun `gateway pairing timeout appends live connection error detail`() {
+    val failure =
+      FirstRunFailure.GatewayPairing(
+        exitCode = null,
+        timedOut = true,
+        detail = "UNAUTHORIZED: bootstrap token expired",
+      )
+    val copy = firstRunCopy(FirstRunState.Failed(failure))
+
+    assertTrue(copy.body.contains("127.0.0.1:18789"))
+    assertTrue(copy.body.contains("UNAUTHORIZED: bootstrap token expired"))
+  }
+
+  @Test
   fun `device preparation screens expose both About phone and Developer options`() {
     val devCopy =
       firstRunCopy(

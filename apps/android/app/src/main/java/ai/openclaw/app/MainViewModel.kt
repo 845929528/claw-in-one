@@ -697,6 +697,7 @@ class MainViewModel private constructor(
       onboardingReceipt = onboardingReceipt,
       connectGateway = ::connectFirstRunGateway,
       completeOnboarding = ::completeOnboarding,
+      gatewayConnectionDisplay = gatewayConnectionDisplay,
     )
   }
   val appearanceThemeMode: StateFlow<AppearanceThemeMode> = prefs.appearanceThemeMode
@@ -913,26 +914,56 @@ class MainViewModel private constructor(
     chatComposerState.removeAttachmentOwners(matches)
   }
 
-  private fun installSupervisorGatewayPairing(pairing: LocalGatewayPairing) {
+  private fun installSupervisorGatewayPairing(
+    pairing: LocalGatewayPairing,
+    reportFailureToFirstRun: Boolean = false,
+  ) {
     resumeNodeServiceForConnection()
     val operation = gatewayConfigOperationSeq.incrementAndGet()
     // Pairing touches encrypted prefs, identity files, caches, and sockets; keep the complete
     // authenticated replacement off the Compose thread.
     viewModelScope.launch(Dispatchers.Default) {
       gatewayConfigOperationMutex.withLock {
-        if (operation != gatewayConfigOperationSeq.get()) return@withLock
-        val existingPairing = prefs.localGatewayPairing.pairing.value
-        if (existingPairing != null && !resetGatewaySetupAuth(existingPairing.stableId)) return@launch
-        if (operation != gatewayConfigOperationSeq.get()) return@launch
-        if (!prefs.localGatewayPairing.replace(pairing)) return@launch
-        val runtime = ensureRuntime()
-        runtime.connectLocalGateway(
-          NodeRuntime.GatewayConnectAuth(
-            token = pairing.credentials.token,
-            bootstrapToken = pairing.credentials.bootstrapToken,
-            password = pairing.credentials.password,
-          ),
-        )
+        try {
+          if (operation != gatewayConfigOperationSeq.get()) return@withLock
+          val existingPairing = prefs.localGatewayPairing.pairing.value
+          if (existingPairing != null) {
+            var reset = resetGatewaySetupAuth(existingPairing.stableId)
+            if (!reset && operation == gatewayConfigOperationSeq.get()) {
+              // Retry once if foreground reconnect bumped gatewayLifecycleIntentSeq concurrently.
+              reset = resetGatewaySetupAuth(existingPairing.stableId)
+            }
+            if (!reset) {
+              if (reportFailureToFirstRun && operation == gatewayConfigOperationSeq.get()) {
+                firstRunCoordinator.reportGatewayConnectFailure("Failed to reset previous local Gateway pairing auth.")
+              }
+              return@withLock
+            }
+          }
+          if (operation != gatewayConfigOperationSeq.get()) return@withLock
+          if (!prefs.localGatewayPairing.replace(pairing)) {
+            if (reportFailureToFirstRun && operation == gatewayConfigOperationSeq.get()) {
+              firstRunCoordinator.reportGatewayConnectFailure("Failed to save the new local Gateway pairing.")
+            }
+            return@withLock
+          }
+          val runtime = ensureRuntime()
+          runtime.connectLocalGateway(
+            NodeRuntime.GatewayConnectAuth(
+              token = pairing.credentials.token,
+              bootstrapToken = pairing.credentials.bootstrapToken,
+              password = pairing.credentials.password,
+            ),
+          )
+        } catch (cancelled: CancellationException) {
+          throw cancelled
+        } catch (error: Throwable) {
+          if (reportFailureToFirstRun && operation == gatewayConfigOperationSeq.get()) {
+            firstRunCoordinator.reportGatewayConnectFailure(
+              error.message?.trim()?.takeIf(String::isNotEmpty) ?: error::class.java.simpleName,
+            )
+          }
+        }
       }
     }
   }
@@ -942,7 +973,7 @@ class MainViewModel private constructor(
       FirstRunGatewayPreparation.InvalidSetup -> FirstRunGatewayConnectResult.InvalidSetup
       FirstRunGatewayPreparation.PortForwardingRequired -> FirstRunGatewayConnectResult.PortForwardingRequired
       is FirstRunGatewayPreparation.Ready -> {
-        installSupervisorGatewayPairing(preparation.pairing)
+        installSupervisorGatewayPairing(preparation.pairing, reportFailureToFirstRun = true)
         FirstRunGatewayConnectResult.Started
       }
     }
