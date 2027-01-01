@@ -158,7 +158,7 @@ internal class FirstRunCoordinator(
       bootstrapHandoff.state.collect { handoff ->
         if (handoff is BootstrapHandoffState.Ready) {
           supervisorPresent.value = supervisorRepository.load() != null
-          supervisorControl.resume()
+          supervisorControl.observe()
         }
       }
     }
@@ -268,7 +268,13 @@ internal class FirstRunCoordinator(
   }
 
   private fun requestFreshGatewayPairing() {
-    val currentSeq = (supervisorControl.state.value as? SupervisorControlState.Status)?.value?.commandSequence
+    val statusSeq = (supervisorControl.state.value as? SupervisorControlState.Status)?.value?.commandSequence
+    val issuedSeq = supervisorControl.lastIssuedCommandSequence()
+    val currentSeq =
+      when {
+        statusSeq != null && issuedSeq != null -> maxOf(statusSeq, issuedSeq)
+        else -> issuedSeq ?: statusSeq
+      }
     cancelGatewayConnectWatchdog()
     gatewayFailure.value = null
     consumedSetupCode = null

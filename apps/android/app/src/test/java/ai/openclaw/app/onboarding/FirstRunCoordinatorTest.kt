@@ -104,4 +104,27 @@ class FirstRunCoordinatorTest {
     assertTrue(detail.contains("supervisor.lock"))
     assertTrue(detail.contains("ollama serve"))
   }
+
+  @Test
+  fun resumePreservesActiveNonProbeSupervisorOperations() {
+    assertFalse(ai.openclaw.app.supervisor.shouldPreserveActiveOperationOnResume(false, null))
+    assertFalse(
+      ai.openclaw.app.supervisor.shouldPreserveActiveOperationOnResume(
+        isMonitoring = true,
+        activeOperation = ai.openclaw.app.supervisor.SupervisorOperation.Probe,
+      ),
+    )
+    assertTrue(
+      ai.openclaw.app.supervisor.shouldPreserveActiveOperationOnResume(
+        isMonitoring = true,
+        activeOperation = ai.openclaw.app.supervisor.SupervisorOperation.RequestGatewayPairing,
+      ),
+    )
+    assertTrue(
+      ai.openclaw.app.supervisor.shouldPreserveActiveOperationOnResume(
+        isMonitoring = true,
+        activeOperation = ai.openclaw.app.supervisor.SupervisorOperation.ApplyCapabilities,
+      ),
+    )
+  }
 }

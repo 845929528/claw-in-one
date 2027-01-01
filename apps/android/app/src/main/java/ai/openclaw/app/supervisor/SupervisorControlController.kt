@@ -70,10 +70,13 @@ internal class SupervisorControlController(
       Thread(runnable, "claw-in-one-supervisor-control").apply { isDaemon = true }
     }
   private var operation: Future<*>? = null
+  @Volatile private var activeOperation: SupervisorOperation? = null
   private val _state = MutableStateFlow<SupervisorControlState>(SupervisorControlState.Stopped)
   val state: StateFlow<SupervisorControlState> = _state.asStateFlow()
   private val _isMonitoring = MutableStateFlow(false)
   val isMonitoring: StateFlow<Boolean> = _isMonitoring.asStateFlow()
+
+  internal fun lastIssuedCommandSequence(): Long? = repository.load()?.lastCommandSequence
 
   /** Inspect/rejoin the current operation without cancelling an active monitor. */
   @Synchronized
@@ -95,12 +98,16 @@ internal class SupervisorControlController(
         ),
     )
     if (_isMonitoring.value || repository.load()?.pendingCommandSequence != null) return false
-    startOperation { _, activeGeneration -> issueAndMonitor(command, activeGeneration) }
+    startOperation(command.operation) { _, activeGeneration -> issueAndMonitor(command, activeGeneration) }
     return true
   }
 
+  @Synchronized
   fun resume() {
-    startOperation { session, activeGeneration ->
+    if (shouldPreserveActiveOperationOnResume(_isMonitoring.value, activeOperation)) {
+      return
+    }
+    startOperation(SupervisorOperation.Probe) { session, activeGeneration ->
       val pending = session.pendingCommandSequence
       if (pending != null && session.pendingCommand?.operation != SupervisorOperation.Probe) {
         val command = checkNotNull(session.pendingCommand)
@@ -113,7 +120,7 @@ internal class SupervisorControlController(
 
   fun applyCapabilities(capabilities: Set<DevelopmentCapability>) {
     val planId = ByteArray(16).also(SecureRandom()::nextBytes).toHex()
-    startOperation { _, activeGeneration ->
+    startOperation(SupervisorOperation.ApplyCapabilities) { _, activeGeneration ->
       issueAndMonitor(
         SupervisorCommand.applyCapabilities(planId, capabilities),
         activeGeneration,
@@ -122,7 +129,7 @@ internal class SupervisorControlController(
   }
 
   fun retryCapabilities(planId: String) {
-    startOperation { _, activeGeneration ->
+    startOperation(SupervisorOperation.RetryCapabilities) { _, activeGeneration ->
       issueAndMonitor(SupervisorCommand.retryCapabilities(planId), activeGeneration)
     }
   }
@@ -131,19 +138,19 @@ internal class SupervisorControlController(
     planId: String,
     capability: DevelopmentCapability,
   ) {
-    startOperation { _, activeGeneration ->
+    startOperation(SupervisorOperation.SkipCapability) { _, activeGeneration ->
       issueAndMonitor(SupervisorCommand.skipCapability(planId, capability), activeGeneration)
     }
   }
 
   fun ensureGateway() {
-    startOperation { _, activeGeneration ->
+    startOperation(SupervisorOperation.EnsureGateway) { _, activeGeneration ->
       issueAndMonitor(SupervisorCommand.EnsureGateway, activeGeneration)
     }
   }
 
   fun requestGatewayPairing() {
-    startOperation { _, activeGeneration ->
+    startOperation(SupervisorOperation.RequestGatewayPairing) { _, activeGeneration ->
       issueAndMonitor(SupervisorCommand.RequestGatewayPairing, activeGeneration)
     }
   }
@@ -153,12 +160,14 @@ internal class SupervisorControlController(
     generation.incrementAndGet()
     operation?.cancel(true)
     operation = null
+    activeOperation = null
     _isMonitoring.value = false
     _state.value = SupervisorControlState.Stopped
   }
 
   @Synchronized
   private fun startOperation(
+    operationType: SupervisorOperation,
     block: SupervisorControlController.(SupervisorControlSession, Long) -> SupervisorControlState,
   ) {
     val activeGeneration = generation.incrementAndGet()
@@ -167,9 +176,11 @@ internal class SupervisorControlController(
     if (session == null) {
       _state.value = SupervisorControlState.Missing
       operation = null
+      activeOperation = null
       _isMonitoring.value = false
       return
     }
+    activeOperation = operationType
     _isMonitoring.value = true
     operation =
       executor.submit {
@@ -182,6 +193,7 @@ internal class SupervisorControlController(
         synchronized(this) {
           if (generation.get() == activeGeneration) {
             _state.value = finalState
+            activeOperation = null
             _isMonitoring.value = false
           }
         }
@@ -207,6 +219,9 @@ internal class SupervisorControlController(
     sequence: Long,
     activeGeneration: Long,
   ): SupervisorControlState {
+    synchronized(this) {
+      if (generation.get() == activeGeneration) activeOperation = command.operation
+    }
     val startedAt = nowEpochSeconds()
     var latestStatus = repository.load()?.lastStatus()
     publish(SupervisorControlState.Waiting(command, sequence, latestStatus), activeGeneration)
@@ -306,5 +321,10 @@ internal fun SupervisorCommand.isTerminalAt(stage: SupervisorStatusStage): Boole
       stage == SupervisorStatusStage.GatewayPairingReady ||
         stage == SupervisorStatusStage.GatewayPairingFailed
   }
+
+internal fun shouldPreserveActiveOperationOnResume(
+  isMonitoring: Boolean,
+  activeOperation: SupervisorOperation?,
+): Boolean = isMonitoring && activeOperation != null && activeOperation != SupervisorOperation.Probe
 
 private fun ByteArray.toHex(): String = joinToString(separator = "") { byte -> "%02x".format(byte.toInt() and 0xff) }
