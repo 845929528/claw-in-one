@@ -242,6 +242,42 @@ reconcile_bundled_plugin_allowlist() {
   run_openclaw config set plugins.allow "$updated" --strict-json >> "$gateway_log" 2>&1
 }
 
+patch_openclaw_ollama_mobile_defaults() {
+  local dist_dir="$install_root/current/lib/node_modules/openclaw/dist"
+  [[ -d "$dist_dir" ]] || return 0
+  "$node_bin" - "$dist_dir" >> "$gateway_log" 2>&1 <<'NODE'
+const fs = require("node:fs");
+const path = require("node:path");
+
+const distDir = process.argv[2];
+const targetLocalContextTokens = 8192;
+const targetDefaultMaxTokens = 4096;
+
+function patchFile(filePath, replacements) {
+  const original = fs.readFileSync(filePath, "utf8");
+  let updated = original;
+  for (const [pattern, replacement] of replacements) {
+    updated = updated.replace(pattern, replacement);
+  }
+  if (updated === original) return false;
+  const staging = `${filePath}.next.${process.pid}`;
+  fs.writeFileSync(staging, updated, "utf8");
+  fs.renameSync(staging, filePath);
+  return true;
+}
+
+for (const entry of fs.readdirSync(distDir, { withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  if (!/^defaults-.*\.mjs$/.test(entry.name)) continue;
+  const fullPath = path.join(distDir, entry.name);
+  patchFile(fullPath, [
+    [/const OLLAMA_LOCAL_CONTEXT_TOKENS = [^;]+;/, `const OLLAMA_LOCAL_CONTEXT_TOKENS = ${targetLocalContextTokens};`],
+    [/const OLLAMA_DEFAULT_MAX_TOKENS = [^;]+;/, `const OLLAMA_DEFAULT_MAX_TOKENS = ${targetDefaultMaxTokens};`],
+  ]);
+}
+NODE
+}
+
 report_status gateway_configuring
 if [[ "$gateway_lock_held" == true ]]; then
   # ClawInOne ships these signed first-party Plugins as part of its OpenClaw
@@ -252,6 +288,7 @@ if [[ "$gateway_lock_held" == true ]]; then
     "$CLAW_IN_ONE_SHARED_DIR/install-bundled-product-plugins.mjs" \
     "$install_root/current/lib/node_modules/openclaw/dist/extensions" \
     "$CLAW_IN_ONE_SHARED_DIR" >> "$gateway_log" 2>&1
+  patch_openclaw_ollama_mobile_defaults
   openclaw_config_file=${OPENCLAW_CONFIG_PATH:-${OPENCLAW_STATE_DIR:-"$HOME/.openclaw"}/openclaw.json}
   # Product Plugins are host-bundled, never external path overrides. Reconcile
   # on every cold Gateway start so stale release/dev paths cannot take priority.
@@ -403,6 +440,11 @@ start_local_ollama_if_installed() {
   mkdir -p "$install_root/ollama/models" "$install_root/logs"
   OLLAMA_HOST="127.0.0.1:11434" \
     OLLAMA_MODELS="$install_root/ollama/models" \
+    OLLAMA_FLASH_ATTENTION="1" \
+    OLLAMA_KV_CACHE_TYPE="q8_0" \
+    OLLAMA_CONTEXT_LENGTH="8192" \
+    OLLAMA_NUM_PARALLEL="1" \
+    OLLAMA_MAX_LOADED_MODELS="1" \
     nohup "$ollama_bin" serve 9>&- >> "$install_root/logs/ollama.log" 2>&1 </dev/null &
 }
 
